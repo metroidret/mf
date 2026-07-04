@@ -122,7 +122,8 @@ void GunshipEndInit(void) {
 
 void GunshipEndWaiting(void)
 {
-    if ((--gCurrentSprite.work1 << 0x18) == 0)
+    gCurrentSprite.work1--;
+    if (gCurrentSprite.work1 == 0)
     {
         gCurrentSprite.pose = SPRITE_POSE_IDLE;
         PlayMusic(MUSIC_FINAL_ORDER, 0xE); //todo: use enum value
@@ -138,7 +139,8 @@ void GunshipEndMovingUp(void)
 
     if (gCurrentSprite.work1 != 0)
     {
-        if ((--gCurrentSprite.work1 << 0x18) == 0)
+        gCurrentSprite.work1--;
+        if (gCurrentSprite.work1 == 0)
         {
             SoundPlay_3b1c(SOUND_249); //todo: use enum value
         }
@@ -228,7 +230,7 @@ void GunshipEndEntering(void)
     if (gCurrentSprite.work1 < 0x70)
     {
         gCurrentSprite.work1++;
-        if (((gCurrentSprite.work1) & 1) != 0)
+        if ((gCurrentSprite.work1) & 1)
         {
             gCurrentSprite.yPosition += 1;
         }
@@ -310,7 +312,8 @@ void GunshipEndWaitingForSamus(void)
 
 void GunshipEndLockingSamus(void)
 {
-    if ((--gCurrentSprite.work1 << 0x18) == 0)
+    gCurrentSprite.work1--;
+    if (gCurrentSprite.work1 == 0)
     {
         gCurrentSprite.pose = GUNSHIPEND_POSE_MOVINGSAMUSUP;
         gCurrentSprite.work1 = 0x3B;
@@ -320,8 +323,8 @@ void GunshipEndLockingSamus(void)
 
 void GunshipEndMovingSamusUp(void)
 {
-    if ((--gCurrentSprite.work1 << 0x18) == 0)
-    {
+    gCurrentSprite.work1--;
+    if (gCurrentSprite.work1 == 0)    {
         gCurrentSprite.pose = GUNSHIPEND_POSE_STARTINGENGINE1;
         gDisableDrawingSamusAndScrollingFlag = 1;
         return;
@@ -433,7 +436,7 @@ void GunshipEndTakingOff(void)
         }
         else if (gCurrentSprite.work1 >= 48)
         {
-            gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/64);
+            gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/32);
             gCurrentSprite.work1 += 4;
         }
         else if (gCurrentSprite.work1 >= 32)
@@ -464,8 +467,7 @@ void GunshipEndDone(void)
 }
 
 
-//https://decomp.me/scratch/md50L (95.38%)
-//todo: match code and extract palette array
+//todo: extract palette array
 void GunshipEndBottomIdle(void)
 {
     const u16* pPal;
@@ -473,7 +475,6 @@ void GunshipEndBottomIdle(void)
     gCurrentSprite.work3++;
     if (!(gCurrentSprite.work3 & 7))
     {
-        // This DMA section feels wrong but matches with warnings
         pPal = unk2F474E_palette_array[gCurrentSprite.work1];
         DMA3_COPY_16(
             pPal,
@@ -489,7 +490,7 @@ void GunshipEndBottomIdle(void)
             }
             else
             {
-                gCurrentSprite.work2 = gCurrentSprite.work1;
+                gCurrentSprite.work2 = 0;
                 gCurrentSprite.work1 = 1;
             }
         }
