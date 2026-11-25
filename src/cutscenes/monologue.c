@@ -127,56 +127,56 @@ boolu32 CutsceneProcess(void)
 
     finished = FALSE;
 
-    switch (gCurrentCutscene - 1)
+    switch (gCurrentCutscene)
     {
-        case CUTSCENE_MONOLOGUE_INTRO - 1:
-        case CUTSCENE_MONOLOGUE_END - 1:
+        case CUTSCENE_MONOLOGUE_INTRO:
+        case CUTSCENE_MONOLOGUE_END:
             if (CutsceneInternalMonologue(0))
                 finished = TRUE;
             break;
 
-        case CUTSCENE_ELEVATOR_MONOLOGUE_REMIND - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_REMIND:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_ELEVATOR_MONOLOGUE_TRUST - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_TRUST:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_ELEVATOR_MONOLOGUE_SA_X - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_SA_X:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_ELEVATOR_MONOLOGUE_ANIMALS - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_ANIMALS:
             if (CutsceneElevatorMonologue(TRUE))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_ELEVATOR_MONOLOGUE_INCIDENT - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_INCIDENT:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_MONOLOGUE_FEDERATION - 1:
+        case CUTSCENE_MONOLOGUE_FEDERATION:
             if (CutsceneFederationMonologue(0))
                 finished = TRUE;
             break;
     
-        case CUTSCENE_SECRET_CONVERSATION - 1:
+        case CUTSCENE_SECRET_CONVERSATION:
             if (CutsceneSecretConversation())
                 finished = TRUE;
             break;
     
-        case CUTSCENE_RESTRICTED_LAB_DETACHING - 1:
-        case CUTSCENE_RESTRICTED_LAB_DETACHING_DYING - 1:
+        case CUTSCENE_RESTRICTED_LAB_DETACHING:
+        case CUTSCENE_RESTRICTED_LAB_DETACHING_DYING:
             if (CutsceneRestrictedLabDetaching())
                 finished = TRUE;
             break;
     
-        case CUTSCENE_BSL_EXPLODING - 1:
+        case CUTSCENE_BSL_EXPLODING:
             if (CutsceneBslExploding())
                 finished = TRUE;
             break;
