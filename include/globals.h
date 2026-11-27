@@ -10,6 +10,7 @@
 #include "structs/cutscene.h"
 #include "structs/game_over.h"
 #include "structs/monologue.h"
+#include "structs/misc_cutscene.h"
 
 struct InGameData {
     u8 clipdataCode[640];
@@ -25,6 +26,7 @@ union NonGameplayRam {
     struct EndingData ending;
     struct GameOverData gameOver;
     struct MonologueData monologue;
+    struct MiscCutsceneData miscCutscene;
     u8 size[1344];
 };
 
@@ -38,6 +40,7 @@ extern union NonGameplayRam gNonGameplayRam;
 #define ENDING_DATA gNonGameplayRam.ending
 #define GAME_OVER_DATA gNonGameplayRam.gameOver
 #define MONOLOGUE_DATA gNonGameplayRam.monologue
+#define MISC_CUTSCENE_DATA gNonGameplayRam.miscCutscene
 
 extern u8 gSpriteGfxBackup[0x8000];
 

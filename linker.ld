@@ -509,6 +509,7 @@ SECTIONS {
         asm/disasm_0x080997a4.o(.text);
 
         src/cutscenes/monologue.o(.text);
+        src/cutscenes/secret_conversation.o(.text);
 
         asm/disasm_0x0809994c.o(.text);
 

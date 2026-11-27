@@ -28017,10 +28017,66 @@
 		"size": 4
 	},
 	{
-		"path": "Blob_675098_682fac.bin",
-		"count": "0xDF14",
+		"path": "secret_conversation/background.gfx.lz",
+		"count": "0x9F7",
 		"addr": {
 			"us": "0x675098"
+		},
+		"size": 4
+	},
+	{
+		"path": "secret_conversation/background.pal",
+		"count": "0x50",
+		"addr": {
+			"us": "0x677874"
+		},
+		"size": 2
+	},
+	{
+		"path": "secret_conversation/foreground.tm.lz",
+		"count": "0xBF",
+		"addr": {
+			"us": "0x677914"
+		},
+		"size": 4
+	},
+	{
+		"path": "secret_conversation/animated_bg.pal",
+		"count": "0x40",
+		"addr": {
+			"us": "0x677C10"
+		},
+		"size": 2
+	},
+	{
+		"path": "secret_conversation/background.tm.lz",
+		"count": "0x133",
+		"addr": {
+			"us": "0x677C90"
+		},
+		"size": 4
+	},
+	{
+		"path": "secret_conversation/object.gfx.lz",
+		"count": "0x1D3",
+		"addr": {
+			"us": "0x67815C"
+		},
+		"size": 4
+	},
+	{
+		"path": "secret_conversation/object.pal",
+		"count": "0x20",
+		"addr": {
+			"us": "0x6788A8"
+		},
+		"size": 2
+	},
+	{
+		"path": "Blob_679420_682fac.bin",
+		"count": "0x9B8C",
+		"addr": {
+			"us": "0x679420"
 		},
 		"size": 1
 	},
