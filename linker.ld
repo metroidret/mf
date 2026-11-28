@@ -188,6 +188,7 @@ SECTIONS {
         . = 0x00001232; gBg3YPosition = .;
         . = 0x00001234; gUnk_3001234 = .;
         . = 0x00001236; gUnk_3001236 = .;
+        . = 0x00001238; gCutsceneOamAffineIndex = .;
         . = 0x00001242; gDemoState = .;
         . = 0x00001243; gPoseLock = .;
         . = 0x00001244; gSamusData = .;
@@ -502,6 +503,10 @@ SECTIONS {
         src/cutscenes/died_from_sr388_collision.o(.text);
 
         asm/disasm_0x08097dd0.o(.text);
+
+        src/cutscenes/special_cutscene.o(.text);
+
+        asm/disasm_0x080997a4.o(.text);
 
         src/cutscenes/monologue.o(.text);
 

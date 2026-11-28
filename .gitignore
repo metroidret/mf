@@ -20,5 +20,7 @@ include/**/*.s
 tools/*.txt
 tools/agbcc
 .vscode
+.zed
 
 err.log
+.clangd

@@ -22,15 +22,16 @@ struct SpecialCutsceneOam {
     u8 unk_17;
     boolu32 isDrawn : 1;
     u32 affineMode : 2;         // Can't be u8
-    u8 unk_18_3 : 2;
-    u8 unk_18_5 : 1;
-    u8 unk_19;
-    u8 unk_1A_0 : 2;
-    u8 priority : 2;
-    u8 unk_1A_4 : 4;
+    u32 objMode : 2;
+    u32 mosaic : 1;
+    u32 xFlip : 1;
+    u32 yFlip : 1;
+    u32 tileNumber : 10;
+    u32 priority : 2;
+    u32 palette : 4;
     u8 unk_1B;
     const struct FrameData* pOam;  // 0x1C
-    void* pFunction;               // 0x20
+    void (*pFunction)(struct SpecialCutsceneOam*);               // 0x20
 };
 
 struct CutsceneData {
@@ -65,7 +66,7 @@ struct CutsceneData {
     u8 unk_212;
     u8 unk_213;
     u8 subStage;
-    u8 unk_215;
+    u8 numberOfProcessedOam;
     s8 unk_216;
     s8 unk_217;
     u8 unk_218;
@@ -74,5 +75,7 @@ struct CutsceneData {
     u8 hBlankCode[80];
     u8* hBlankCodePointer;
 };
+
+extern u8 gCutsceneOamAffineIndex;
 
 #endif /* CUTSCENE_STRUCT_H */

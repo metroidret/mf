@@ -27513,14 +27513,6 @@
     "size": 4
   },
   {
-    "path": "Blob_63a184_63a19c.bin",
-    "count": "0x18",
-    "addr": {
-      "us": "0x63A184"
-    },
-    "size": 1
-  },
-  {
     "path": "new_file_intro/sr388_surface_bg_0.gfx.lz",
     "count": "0x2AE",
     "addr": {
