@@ -32945,5 +32945,3 @@ const struct FrameData sOam_6793f8[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-static const u8 sBlob_679420_682fac[] = INCBIN_U8("data/Blob_679420_682fac.bin");
-

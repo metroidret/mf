@@ -3,6 +3,8 @@
 #include "globals.h"
 #include "new_file_intro.h"
 
+#include "cutscenes/restricted_lab_detaching.h"
+
 #include "data/cutscene_data.h"
 
 void CutsceneMonologueProcessCursor(struct MonologueOam* pOam);

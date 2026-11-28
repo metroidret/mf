@@ -510,8 +510,9 @@ SECTIONS {
 
         src/cutscenes/monologue.o(.text);
         src/cutscenes/secret_conversation.o(.text);
+        src/cutscenes/restricted_lab_detaching.o(.text);
 
-        asm/disasm_0x0809994c.o(.text);
+        asm/disasm_0x0809c1c8.o(.text);
 
         src/sa_x_close_up.o(.text);
         src/menus/game_over.o(.text);
@@ -1094,6 +1095,7 @@ SECTIONS {
         src/data/projectile_data.o(.rodata);
         src/data/menus/title_screen.o(.rodata);
         src/data/cutscene_data.o(.rodata);
+        src/data/cutscenes/restricted_lab_detaching_data.o(.rodata);
         src/data/text_data.o(.rodata);
         src/data/sa_x_close_up.o(.rodata);
         src/data/menus/game_over_data.o(.rodata);
