@@ -9,14 +9,14 @@ void unk_99940(void); // For V-blank callback
 
 /**
  * @brief 9741c | a8 | Main handler for the died on SR388 collision cutscene
- * 
+ *
  */
 boolu32 DiedOnSr388CollisionHandler(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (gSubGameMode1)
     {
         case 0:
@@ -54,7 +54,7 @@ boolu32 DiedOnSr388CollisionHandler(void)
 
 /**
  * @brief 974c4 | 1f4 | Setup for the died on SR388 collision cutscene
- * 
+ *
  */
 void DiedOnSr388CollisionInit(void)
 {
@@ -123,16 +123,16 @@ void DiedOnSr388CollisionInit(void)
 
 /**
  * @brief 976b8 | 1b8 | Processes the died on SR388 collision cutscene
- * 
+ *
  */
 boolu32 DiedOnSr388CollisionProcess(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     APPLY_DELTA_TIME_INC(CUTSCENE_DATA.timer);
-    
+
     switch (CUTSCENE_DATA.subStage)
     {
         case DIED_ON_SR388_COLLISION_SUBSTAGE_FADE_IN:
@@ -153,11 +153,11 @@ boolu32 DiedOnSr388CollisionProcess(void)
 
         case DIED_ON_SR388_COLLISION_SUBSTAGE_BSL_FALLING:
             CUTSCENE_DATA.timer = 0;
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case DIED_ON_SR388_COLLISION_SUBSTAGE_EXPLOSION_INIT:
             if (CUTSCENE_DATA.timer == DELTA_TIME)
             {
@@ -173,7 +173,7 @@ boolu32 DiedOnSr388CollisionProcess(void)
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = DIED_ON_SR388_COLLISION_SUBSTAGE_EXPLOSION;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
@@ -194,11 +194,11 @@ boolu32 DiedOnSr388CollisionProcess(void)
                 gWrittenToBldy = BLDY_MAX_VALUE;
                 CUTSCENE_DATA.subStage = DIED_ON_SR388_COLLISION_SUBSTAGE_FADE_OUT;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case DIED_ON_SR388_COLLISION_SUBSTAGE_FADE_OUT:
             if (gWrittenToBldalpha_Eva < BLDALPHA_MAX_VALUE)
             {
@@ -212,15 +212,15 @@ boolu32 DiedOnSr388CollisionProcess(void)
             else
             {
                 WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_INCREASE_EFFECT);
-                
-                if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.25f)) 
+
+                if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.25f))
                 {
                     CUTSCENE_DATA.timer = 0;
                     CUTSCENE_DATA.subStage = DIED_ON_SR388_COLLISION_SUBSTAGE_FADE_IN;
                     finished = TRUE;
                 }
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
@@ -231,7 +231,7 @@ boolu32 DiedOnSr388CollisionProcess(void)
 
 /**
  * @brief 97870 | 88 | Handler for the died on SR388 collision cutscene
- * 
+ *
  */
 boolu32 DiedOnSr388Collision(void)
 {
@@ -245,13 +245,13 @@ boolu32 DiedOnSr388Collision(void)
             DiedOnSr388CollisionInit();
             CUTSCENE_DATA.stage = DIED_ON_SR388_COLLISION_STAGE_PROCESS;
             break;
-            
+
         case DIED_ON_SR388_COLLISION_STAGE_FADE_IN:
             SpecialCutsceneFadeIn();
             if (gWrittenToBldy == 0)
                 CUTSCENE_DATA.stage = DIED_ON_SR388_COLLISION_STAGE_PROCESS;
             break;
-            
+
         case DIED_ON_SR388_COLLISION_STAGE_PROCESS:
             if (DiedOnSr388CollisionProcess())
             {
@@ -260,7 +260,7 @@ boolu32 DiedOnSr388Collision(void)
                 CUTSCENE_DATA.stage = DIED_ON_SR388_COLLISION_STAGE_FADE_OUT;
             }
             break;
-    
+
         case DIED_ON_SR388_COLLISION_STAGE_FADE_OUT:
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
@@ -271,18 +271,18 @@ boolu32 DiedOnSr388Collision(void)
                 CUTSCENE_DATA.stage = DIED_ON_SR388_COLLISION_STAGE_INIT;
                 finished = TRUE;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 978f8 | d8 | Processes the BSL in the died on SR388 collision cutscene
- * 
+ *
  */
 void DiedOnSr388CollisionProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 {
@@ -305,7 +305,7 @@ void DiedOnSr388CollisionProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
         pOam->xPosition = pOam->spawnX - (pOam->unk_A / 5);
         pOam->yPosition = pOam->spawnY + (pOam->unk_A / 5);
-        
+
         if (pOam->yPosition > SCREEN_Y_MIDDLE)
         {
             pOam->unk_A = 0;
@@ -314,7 +314,7 @@ void DiedOnSr388CollisionProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
         if (pOam->type == DIED_ON_SR388_COLLISION_OAM_TYPE_FALLING_BSL)
             pOam->scaling -= Q_8_8(0.005);
-        else 
+        else
             pOam->scaling -= Q_8_8(0.01);
     }
     else if (pOam->stage == 2)
@@ -347,7 +347,7 @@ void DiedOnSr388CollisionProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 979d0 | 30 | Processes the BSL debris in the died on SR388 collision cutscene
- * 
+ *
  */
 void DiedOnSr388CollisionProcessReentryDebris(struct SpecialCutsceneOam* pOam)
 {
@@ -366,7 +366,7 @@ void DiedOnSr388CollisionProcessReentryDebris(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 97a00 | 200 | Spawns a new OAM for the died on SR388 collision cutscene
- * 
+ *
  */
 u8 DiedOnSr388CollisionSetupOam(DiedOnSr388CollisionOamType type, s16 xPosition, s16 yPosition, u8 descendingSearch)
 {
@@ -413,7 +413,7 @@ u8 DiedOnSr388CollisionSetupOam(DiedOnSr388CollisionOamType type, s16 xPosition,
     else if (type == DIED_ON_SR388_COLLISION_OAM_TYPE_REENTRY_PLASMA)
     {
         CUTSCENE_DATA.oam[slot].scaling = Q_8_8(2);
-        CUTSCENE_DATA.oam[slot].unk_18_3 = 1;
+        CUTSCENE_DATA.oam[slot].objMode = 1;
         CUTSCENE_DATA.oam[slot].priority = 2;
         CUTSCENE_DATA.oam[slot].affineMode = OAM_AFFINE_MODE_AFFINE;
         CUTSCENE_DATA.oam[slot].pOam = sEndingBslReentryPlasmaOam;
@@ -431,7 +431,7 @@ u8 DiedOnSr388CollisionSetupOam(DiedOnSr388CollisionOamType type, s16 xPosition,
 
 /**
  * @brief 97c00 | d8 | V-blank for the died on SR388 collision cutscene
- * 
+ *
  */
 void DiedOnSr388CollisionVBlank(void)
 {
@@ -450,13 +450,13 @@ void DiedOnSr388CollisionVBlank(void)
     if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
     {
         CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));   
+        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
 /**
  * @brief 97cd8 | 94 | Unused V-blank for the died on SR388 collision cutscene
- * 
+ *
  */
 void DiedOnSr388CollisionVBlank_Unused(void)
 {
@@ -475,7 +475,7 @@ void DiedOnSr388CollisionVBlank_Unused(void)
 
 /**
  * @brief 97d6c | 60 | Returns slot, X and Y position of an OAM
- * 
+ *
  */
 u8 DiedOnSr388CollisionGetPositionAndSlotOfOamByType(DiedOnSr388CollisionOamType type, s16* pXPosition, s16* pYPosition)
 {
@@ -487,7 +487,7 @@ u8 DiedOnSr388CollisionGetPositionAndSlotOfOamByType(DiedOnSr388CollisionOamType
         {
             *pXPosition = CUTSCENE_DATA.oam[slot].xPosition;
             *pYPosition = CUTSCENE_DATA.oam[slot].yPosition;
-        
+
             return slot;
         }
     }
@@ -495,16 +495,15 @@ u8 DiedOnSr388CollisionGetPositionAndSlotOfOamByType(DiedOnSr388CollisionOamType
     // Default values if not found
     *pXPosition = 300;
     *pYPosition = 200;
-        
+
     return ARRAY_SIZE(CUTSCENE_DATA.oam);
 }
 
 /**
  * @brief 97dcc | 4 | Empty function
- * 
+ *
  */
 void unk_97dcc(void)
 {
     return;
 }
-

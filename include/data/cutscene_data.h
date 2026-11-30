@@ -462,6 +462,9 @@ extern const u32 sEndingShipFrontTilemap[199];
 extern const u32 sEndingSpaceExplosionTilemap[387];
 extern const u32 sEndingSr388Tilemap[368];
 
+extern const u8 sCutsceneOamXFlipOffsets[3][4];
+extern const u8 sCutsceneOamYFlipOffsets[3][4];
+
 extern const u16 sCutsceneTextNone[2];
 
 extern const u32 sIntroSr388SurfaceBgGfx0[686];

@@ -31572,7 +31572,29 @@ const u32 sEndingShipFrontTilemap[199] = INCBIN_U32("data/ending_cutscene/ship_f
 const u32 sEndingSpaceExplosionTilemap[387] = INCBIN_U32("data/ending_cutscene/space_explosion.tm.lz");
 const u32 sEndingSr388Tilemap[368] = INCBIN_U32("data/ending_cutscene/sr388.tm.lz");
 
-static const u8 sBlob_63a184_63a19c[] = INCBIN_U8("data/Blob_63a184_63a19c.bin");
+const u8 sCutsceneOamXFlipOffsets[3][4] = {
+    [0] = {
+        1, 2, 4, 8
+    },
+    [1] = {
+        2, 4, 4, 8
+    },
+    [2] = {
+        1, 1, 2, 4
+    }
+};
+
+const u8 sCutsceneOamYFlipOffsets[3][4] = {
+    [0] = {
+        1, 2, 4, 8
+    },
+    [1] = {
+        1, 1, 2, 4
+    },
+    [2] = {
+        2, 4, 4, 8
+    }
+};
 
 const u16 sCutsceneTextNone[2] = {
     CHAR_TERMINATOR, CHAR_TERMINATOR
