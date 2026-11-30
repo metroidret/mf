@@ -2,7 +2,7 @@
 #include "globals.h"
 #include "audio.h"
 
-#include "data/cutscene_data.h"
+#include "data/cutscenes/secret_conversation_data.h"
 
 void unk_9db70(); // Empty OAM handler
 
