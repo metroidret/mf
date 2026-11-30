@@ -5,46 +5,46 @@
 
 #include "gba/memory.h"
 
-extern const u32 sRestrictedLabDetachingGfx_679420[4331];
-extern const u32 sRestrictedLabDetachingGfx_67d7cc[3128];
+extern const u32 sRestrictedLabDetachingBgGfx[4331];
+extern const u32 sRestrictedLabDetachingObjGfx[3128];
 
-extern const struct FrameData sOam_680d54[2];
-extern const struct FrameData sOam_680d64[2];
-extern const struct FrameData sOam_680d74[2];
-extern const struct FrameData sOam_680d84[2];
-extern const struct FrameData sOam_680d94[2];
-extern const struct FrameData sOam_680da4[5];
-extern const struct FrameData sOam_680dcc[6];
-extern const struct FrameData sOam_680dfc[6];
-extern const struct FrameData sOam_680e2c[2];
-extern const struct FrameData sOam_680e3c[2];
-extern const struct FrameData sOam_680e4c[2];
-extern const struct FrameData sOam_680e5c[2];
-extern const struct FrameData sOam_680e6c[2];
-extern const struct FrameData sOam_680e7c[2];
-extern const struct FrameData sOam_680e8c[2];
-extern const struct FrameData sOam_680e9c[2];
-extern const struct FrameData sOam_680eac[2];
-extern const struct FrameData sOam_680ebc[2];
-extern const struct FrameData sOam_680ecc[12];
-extern const struct FrameData sOam_680f2c[2];
-extern const struct FrameData sOam_680f3c[7];
-extern const struct FrameData sOam_680f74[5];
-extern const struct FrameData sOam_680f9c[5];
-extern const struct FrameData sOam_680fc4[5];
-extern const struct FrameData sOam_680fec[2];
-extern const struct FrameData sOam_680ffc[2];
-extern const struct FrameData sOam_68100c[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_Side1[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_Side2[2];
+extern const struct FrameData sRestrictedLabDetachingLabOam_Detaching[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_Below[2];
+extern const struct FrameData sRestrictedLabDetachingLabOam_FallingBelow[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_FarFlashing[5];
+extern const struct FrameData sRestrictedLabDetachingBslLightOam[6];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_1[6];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_2[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_3[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_4[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_5[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_6[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_7[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_8[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_9[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_10[2];
+extern const struct FrameData sRestrictedLabDetachingDebrisOam_11[2];
+extern const struct FrameData sRestrictedLabDetachingExplosionOam_Big[12];
+extern const struct FrameData sRestrictedLabDetachingBslOam_Above[2];
+extern const struct FrameData sRestrictedLabDetachingExplosionOam_Small[7];
+extern const struct FrameData sRestrictedLabDetachingSmokeParticleOam[5];
+extern const struct FrameData sRestrictedLabDetachingExplosionParticleOam[5];
+extern const struct FrameData sRestrictedLabDetachingFlamesOam[5];
+extern const struct FrameData sRestrictedLabDetachingLabOam_FallingAbove[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_SidePreDetachment[2];
+extern const struct FrameData sRestrictedLabDetachingBslOam_Far[2];
 
-extern const u16 sRestrictedLabDetachingPal_68101c[16 * PAL_ROW];
-extern const u16 sRestrictedLabDetachingPal_68121c[16 * PAL_ROW];
-extern const u16 sRestrictedLabDetachingPal_68141c[16 * PAL_ROW];
-extern const u16 sRestrictedLabDetachingPal_68161c[16 * PAL_ROW];
-extern const u16 sRestrictedLabDetachingPal_68181c[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingExplosionFlashPal[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingObjPal[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingBslLightsPal_1[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingBslLightsPal_2[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingBslLightsPal_3[16 * PAL_ROW];
 
-extern const u32 sRestrictedLabDetachingTilemap_681a1c[418];
-extern const u32 sRestrictedLabDetachingTilemap_6820a4[318];
+extern const u32 sRestrictedLabDetachingExplosionFlashTilemap[418];
+extern const u32 sRestrictedLabDetachingSpaceTilemap[318];
 
-extern const u16 sRestrictedLabDetachingPal_68259c[16 * PAL_ROW];
+extern const u16 sRestrictedLabDetachingBgPal[16 * PAL_ROW];
 
 #endif /* RESTRICTED_LAB_DETACHING_DATA_H */

@@ -28073,7 +28073,7 @@
 		"size": 2
 	},
 	{
-		"path": "restricted_lab_detaching/679420.gfx.lz",
+		"path": "restricted_lab_detaching/background.gfx.lz",
 		"count": "0x10EB",
 		"addr": {
 			"us": "0x679420"
@@ -28081,7 +28081,7 @@
 		"size": 4
 	},
 	{
-		"path": "restricted_lab_detaching/67d7cc.gfx.lz",
+		"path": "restricted_lab_detaching/object.gfx.lz",
 		"count": "0xC38",
 		"addr": {
 			"us": "0x67D7CC"
@@ -28089,7 +28089,7 @@
 		"size": 4
 	},
 	{
-		"path": "restricted_lab_detaching/68101c.pal",
+		"path": "restricted_lab_detaching/explosion_flash.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68101C"
@@ -28097,7 +28097,7 @@
 		"size": 2
 	},
 	{
-		"path": "restricted_lab_detaching/68121c.pal",
+		"path": "restricted_lab_detaching/object.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68121C"
@@ -28105,7 +28105,7 @@
 		"size": 2
 	},
 	{
-		"path": "restricted_lab_detaching/68141c.pal",
+		"path": "restricted_lab_detaching/bsl_lights_1.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68141C"
@@ -28113,7 +28113,7 @@
 		"size": 2
 	},
   {
-		"path": "restricted_lab_detaching/68161c.pal",
+		"path": "restricted_lab_detaching/bsl_lights_2.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68161C"
@@ -28121,7 +28121,7 @@
 		"size": 2
 	},
   {
-		"path": "restricted_lab_detaching/68181c.pal",
+		"path": "restricted_lab_detaching/bsl_lights_3.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68181C"
@@ -28129,7 +28129,7 @@
 		"size": 2
 	},
 	{
-		"path": "restricted_lab_detaching/681a1c.tm.lz",
+		"path": "restricted_lab_detaching/explosion_flash.tm.lz",
 		"count": "0x1A2",
 		"addr": {
 			"us": "0x681A1C"
@@ -28137,7 +28137,7 @@
 		"size": 4
 	},
 	{
-		"path": "restricted_lab_detaching/6820a4.tm.lz",
+		"path": "restricted_lab_detaching/space.tm.lz",
 		"count": "0x13E",
 		"addr": {
 			"us": "0x6820A4"
@@ -28145,7 +28145,7 @@
 		"size": 4
 	},
 	{
-		"path": "restricted_lab_detaching/68259c.pal",
+		"path": "restricted_lab_detaching/background.pal",
 		"count": "0x100",
 		"addr": {
 			"us": "0x68259C"

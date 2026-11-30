@@ -4,8 +4,8 @@
 
 #include "gba/memory.h"
 
-const u32 sRestrictedLabDetachingGfx_679420[4331] = INCBIN_U32("data/restricted_lab_detaching/679420.gfx.lz");
-const u32 sRestrictedLabDetachingGfx_67d7cc[3128] = INCBIN_U32("data/restricted_lab_detaching/67d7cc.gfx.lz");
+const u32 sRestrictedLabDetachingBgGfx[4331] = INCBIN_U32("data/restricted_lab_detaching/background.gfx.lz");
+const u32 sRestrictedLabDetachingObjGfx[3128] = INCBIN_U32("data/restricted_lab_detaching/object.gfx.lz");
 
 static const u16 sOamFrame_6808ac[OAM_DATA_SIZE(1)] = {
 	1,
@@ -451,7 +451,7 @@ static const u16 sOamFrame_680d32[OAM_DATA_SIZE(5)] = {
 	OAM_ENTRY(0, -64, OAM_DIMS_64x64, OAM_NO_FLIP, 392, 7, 1),
 };
 
-const struct FrameData sOam_680d54[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_Side1[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680aee,
 		.timer = 255
@@ -459,7 +459,7 @@ const struct FrameData sOam_680d54[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680d64[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_Side2[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b08,
 		.timer = 255
@@ -467,7 +467,7 @@ const struct FrameData sOam_680d64[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680d74[2] = {
+const struct FrameData sRestrictedLabDetachingLabOam_Detaching[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b1c,
 		.timer = 255
@@ -475,7 +475,7 @@ const struct FrameData sOam_680d74[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680d84[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_Below[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b24,
 		.timer = 4
@@ -483,7 +483,7 @@ const struct FrameData sOam_680d84[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680d94[2] = {
+const struct FrameData sRestrictedLabDetachingLabOam_FallingBelow[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b2c,
 		.timer = 4
@@ -491,7 +491,7 @@ const struct FrameData sOam_680d94[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680da4[5] = {
+const struct FrameData sRestrictedLabDetachingBslOam_FarFlashing[5] = {
 	[0] = {
 		.pFrame = sOamFrame_680b34,
 		.timer = 2
@@ -511,7 +511,7 @@ const struct FrameData sOam_680da4[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680dcc[6] = {
+const struct FrameData sRestrictedLabDetachingBslLightOam[6] = {
 	[0] = {
 		.pFrame = sOamFrame_680bc4,
 		.timer = 8
@@ -535,7 +535,7 @@ const struct FrameData sOam_680dcc[6] = {
 	[5] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680dfc[6] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_1[6] = {
 	[0] = {
 		.pFrame = sOamFrame_680b7c,
 		.timer = 4
@@ -559,7 +559,7 @@ const struct FrameData sOam_680dfc[6] = {
 	[5] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e2c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_2[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b54,
 		.timer = 4
@@ -567,7 +567,7 @@ const struct FrameData sOam_680e2c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e3c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_3[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b5c,
 		.timer = 4
@@ -575,7 +575,7 @@ const struct FrameData sOam_680e3c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e4c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_4[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b64,
 		.timer = 4
@@ -583,7 +583,7 @@ const struct FrameData sOam_680e4c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e5c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_5[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b6c,
 		.timer = 4
@@ -591,7 +591,7 @@ const struct FrameData sOam_680e5c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e6c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_6[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680b74,
 		.timer = 4
@@ -599,7 +599,7 @@ const struct FrameData sOam_680e6c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e7c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_7[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680ba4,
 		.timer = 4
@@ -607,7 +607,7 @@ const struct FrameData sOam_680e7c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e8c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_8[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680bac,
 		.timer = 4
@@ -615,7 +615,7 @@ const struct FrameData sOam_680e8c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680e9c[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_9[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680bb4,
 		.timer = 4
@@ -623,7 +623,7 @@ const struct FrameData sOam_680e9c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680eac[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_10[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680bbc,
 		.timer = 4
@@ -631,7 +631,7 @@ const struct FrameData sOam_680eac[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680ebc[2] = {
+const struct FrameData sRestrictedLabDetachingDebrisOam_11[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680bcc,
 		.timer = 4
@@ -639,7 +639,7 @@ const struct FrameData sOam_680ebc[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680ecc[12] = {
+const struct FrameData sRestrictedLabDetachingExplosionOam_Big[12] = {
 	[0] = {
 		.pFrame = sOamFrame_6808b4,
 		.timer = 4
@@ -687,7 +687,7 @@ const struct FrameData sOam_680ecc[12] = {
 	[11] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680f2c[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_Above[2] = {
 	[0] = {
 		.pFrame = sOamFrame_6808ac,
 		.timer = 4
@@ -695,7 +695,7 @@ const struct FrameData sOam_680f2c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680f3c[7] = {
+const struct FrameData sRestrictedLabDetachingExplosionOam_Small[7] = {
 	[0] = {
 		.pFrame = sOamFrame_680c92,
 		.timer = 5
@@ -723,7 +723,7 @@ const struct FrameData sOam_680f3c[7] = {
 	[6] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680f74[5] = {
+const struct FrameData sRestrictedLabDetachingSmokeParticleOam[5] = {
 	[0] = {
 		.pFrame = sOamFrame_680cc2,
 		.timer = 4
@@ -743,7 +743,7 @@ const struct FrameData sOam_680f74[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680f9c[5] = {
+const struct FrameData sRestrictedLabDetachingExplosionParticleOam[5] = {
 	[0] = {
 		.pFrame = sOamFrame_680ce2,
 		.timer = 4
@@ -763,7 +763,7 @@ const struct FrameData sOam_680f9c[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680fc4[5] = {
+const struct FrameData sRestrictedLabDetachingFlamesOam[5] = {
 	[0] = {
 		.pFrame = sOamFrame_680d02,
 		.timer = 4
@@ -783,7 +783,7 @@ const struct FrameData sOam_680fc4[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680fec[2] = {
+const struct FrameData sRestrictedLabDetachingLabOam_FallingAbove[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680d22,
 		.timer = 4
@@ -791,7 +791,7 @@ const struct FrameData sOam_680fec[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_680ffc[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_SidePreDetachment[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680d32,
 		.timer = 4
@@ -799,7 +799,7 @@ const struct FrameData sOam_680ffc[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_68100c[2] = {
+const struct FrameData sRestrictedLabDetachingBslOam_Far[2] = {
 	[0] = {
 		.pFrame = sOamFrame_680d2a,
 		.timer = 4
@@ -807,16 +807,16 @@ const struct FrameData sOam_68100c[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const u16 sRestrictedLabDetachingPal_68101c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68101c.pal");
-const u16 sRestrictedLabDetachingPal_68121c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68121c.pal");
-const u16 sRestrictedLabDetachingPal_68141c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68141c.pal");
-const u16 sRestrictedLabDetachingPal_68161c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68161c.pal");
-const u16 sRestrictedLabDetachingPal_68181c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68181c.pal");
+const u16 sRestrictedLabDetachingExplosionFlashPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/explosion_flash.pal");
+const u16 sRestrictedLabDetachingObjPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/object.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_1[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_1.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_2[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_2.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_3[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_3.pal");
 
-const u32 sRestrictedLabDetachingTilemap_681a1c[418] = INCBIN_U32("data/restricted_lab_detaching/681a1c.tm.lz");
-const u32 sRestrictedLabDetachingTilemap_6820a4[318] = INCBIN_U32("data/restricted_lab_detaching/6820a4.tm.lz");
+const u32 sRestrictedLabDetachingExplosionFlashTilemap[418] = INCBIN_U32("data/restricted_lab_detaching/explosion_flash.tm.lz");
+const u32 sRestrictedLabDetachingSpaceTilemap[318] = INCBIN_U32("data/restricted_lab_detaching/space.tm.lz");
 
-const u16 sRestrictedLabDetachingPal_68259c[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/68259c.pal");
+const u16 sRestrictedLabDetachingBgPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/background.pal");
 
 static const u8 sBlob_68279c_682fac[] = INCBIN_U8("data/Blob_68279c_682fac.bin");
 
