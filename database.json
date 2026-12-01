@@ -27897,133 +27897,269 @@
     "size": 2
   },
   {
-		"path": "monologue/elevator_bg_sectors",
-		"count": "0xB0",
-		"addr": {
-			"us": "0x6638C0"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_obj_power_suit.pal",
-		"count": "0x60",
-		"addr": {
-			"us": "0x663A20"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_bg_main_deck.gfx.lz",
-		"count": "0xF5B",
-		"addr": {
-			"us": "0x663EAC"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/elevator_obj_varia_suit.gfx.lz",
-		"count": "0xAD3",
-		"addr": {
-			"us": "0x667C18"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/elevator_bg_main_deck.pal",
-		"count": "0xB0",
-		"addr": {
-			"us": "0x66AA68"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_obj_varia_suit.pal",
-		"count": "0x60",
-		"addr": {
-			"us": "0x66ABC8"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_bg_main_deck.tm.lz",
-		"count": "0x227",
-		"addr": {
-			"us": "0x66AC88"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/elevator_bg_restricted_lab.gfx.lz",
-		"count": "0xDBD",
-		"addr": {
-			"us": "0x66B524"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/elevator_obj_gravity_suit.gfx.lz",
-		"count": "0xAD2",
-		"addr": {
-			"us": "0x66EC18"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/elevator_bg_restricted_lab.pal",
-		"count": "0xB0",
-		"addr": {
-			"us": "0x671A04"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_obj_gravity_suit.pal",
-		"count": "0x60",
-		"addr": {
-			"us": "0x671B64"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/elevator_bg_restricted_lab.tm.lz",
-		"count": "0x227",
-		"addr": {
-			"us": "0x671C24"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/federation_monologue_bg.gfx.lz",
-		"count": "0x926",
-		"addr": {
-			"us": "0x6724C0"
-		},
-		"size": 4
-	},
-	{
-		"path": "monologue/federation_monologue_bg.pal",
-		"count": "0xC0",
-		"addr": {
-			"us": "0x674958"
-		},
-		"size": 2
-	},
-	{
-		"path": "monologue/federation_monologue_bg.tm.lz",
-		"count": "0x170",
-		"addr": {
-			"us": "0x674AD8"
-		},
-		"size": 4
-	},
-	{
-		"path": "Blob_675098_682fac.bin",
-		"count": "0xDF14",
-		"addr": {
-			"us": "0x675098"
-		},
-		"size": 1
-	},
+    "path": "monologue/elevator_bg_sectors",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x6638C0"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_power_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x663A20"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.gfx.lz",
+    "count": "0xF5B",
+    "addr": {
+      "us": "0x663EAC"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_obj_varia_suit.gfx.lz",
+    "count": "0xAD3",
+    "addr": {
+      "us": "0x667C18"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.pal",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x66AA68"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_varia_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x66ABC8"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x66AC88"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.gfx.lz",
+    "count": "0xDBD",
+    "addr": {
+      "us": "0x66B524"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_obj_gravity_suit.gfx.lz",
+    "count": "0xAD2",
+    "addr": {
+      "us": "0x66EC18"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.pal",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x671A04"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_gravity_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x671B64"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x671C24"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/federation_monologue_bg.gfx.lz",
+    "count": "0x926",
+    "addr": {
+      "us": "0x6724C0"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/federation_monologue_bg.pal",
+    "count": "0xC0",
+    "addr": {
+      "us": "0x674958"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/federation_monologue_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x674AD8"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.gfx.lz",
+    "count": "0x9F7",
+    "addr": {
+      "us": "0x675098"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.pal",
+    "count": "0x50",
+    "addr": {
+      "us": "0x677874"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/federation_dispatch/foreground.tm.lz",
+    "count": "0xBF",
+    "addr": {
+      "us": "0x677914"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/animated_bg.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x677C10"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.tm.lz",
+    "count": "0x133",
+    "addr": {
+      "us": "0x677C90"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/object.gfx.lz",
+    "count": "0x1D3",
+    "addr": {
+      "us": "0x67815C"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/object.pal",
+    "count": "0x20",
+    "addr": {
+      "us": "0x6788A8"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/background.gfx.lz",
+    "count": "0x10EB",
+    "addr": {
+      "us": "0x679420"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/object.gfx.lz",
+    "count": "0xC38",
+    "addr": {
+      "us": "0x67D7CC"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/explosion_flash.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68101C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/object.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68121C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_1.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68141C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_2.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68161C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_3.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68181C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/explosion_flash.tm.lz",
+    "count": "0x1A2",
+    "addr": {
+      "us": "0x681A1C"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/space.tm.lz",
+    "count": "0x13E",
+    "addr": {
+      "us": "0x6820A4"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/background.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68259C"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_68279c_682fac.bin",
+    "count": "0x810",
+    "addr": {
+      "us": "0x68279C"
+    },
+    "size": 1
+  },
   {
     "path": "text_characters.gfx",
     "count": "0x30000",

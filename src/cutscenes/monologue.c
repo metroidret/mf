@@ -3,6 +3,8 @@
 #include "globals.h"
 #include "new_file_intro.h"
 
+#include "cutscenes/restricted_lab_detaching.h"
+
 #include "data/cutscene_data.h"
 
 void CutsceneMonologueProcessCursor(struct MonologueOam* pOam);
@@ -10,14 +12,14 @@ void unk_9d09c(struct MonologueOam* pOam);
 
 /**
  * @brief 9994c | 78 | Main handler for a cutscene
- * 
+ *
  */
 boolu32 CutsceneHandler(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (gSubGameMode1)
     {
         case 0:
@@ -31,12 +33,12 @@ boolu32 CutsceneHandler(void)
             else
                 gSubGameMode1++;
             break;
-        
+
         case 2:
             if (CutsceneProcess())
                 gSubGameMode1++;
             break;
-        
+
         case 3:
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
@@ -55,7 +57,7 @@ boolu32 CutsceneHandler(void)
 
 /**
  * @brief 999c4 | 120 | Setup for a cutscene
- * 
+ *
  */
 void CutsceneInit(void)
 {
@@ -101,7 +103,7 @@ void CutsceneInit(void)
 
 /**
  * @brief 99ae4 | 14 | V-blank for a cutscene
- * 
+ *
  */
 void CutsceneVBlank(void)
 {
@@ -110,7 +112,7 @@ void CutsceneVBlank(void)
 
 /**
  * @brief 99af8 | c | V-blank for the cutscene setup
- * 
+ *
  */
 void CutsceneInitVBlank(void)
 {
@@ -119,7 +121,7 @@ void CutsceneInitVBlank(void)
 
 /**
  * @brief 99b04 | a8 | Processes a cutscene
- * 
+ *
  */
 boolu32 CutsceneProcess(void)
 {
@@ -127,56 +129,56 @@ boolu32 CutsceneProcess(void)
 
     finished = FALSE;
 
-    switch (gCurrentCutscene - 1)
+    switch (gCurrentCutscene)
     {
-        case CUTSCENE_MONOLOGUE_INTRO - 1:
-        case CUTSCENE_MONOLOGUE_END - 1:
+        case CUTSCENE_MONOLOGUE_INTRO:
+        case CUTSCENE_MONOLOGUE_END:
             if (CutsceneInternalMonologue(0))
                 finished = TRUE;
             break;
 
-        case CUTSCENE_ELEVATOR_MONOLOGUE_REMIND - 1:
+        case CUTSCENE_ELEVATOR_MONOLOGUE_REMIND:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_ELEVATOR_MONOLOGUE_TRUST - 1:
+
+        case CUTSCENE_ELEVATOR_MONOLOGUE_TRUST:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_ELEVATOR_MONOLOGUE_SA_X - 1:
+
+        case CUTSCENE_ELEVATOR_MONOLOGUE_SA_X:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_ELEVATOR_MONOLOGUE_ANIMALS - 1:
+
+        case CUTSCENE_ELEVATOR_MONOLOGUE_ANIMALS:
             if (CutsceneElevatorMonologue(TRUE))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_ELEVATOR_MONOLOGUE_INCIDENT - 1:
+
+        case CUTSCENE_ELEVATOR_MONOLOGUE_INCIDENT:
             if (CutsceneElevatorMonologue(FALSE))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_MONOLOGUE_FEDERATION - 1:
+
+        case CUTSCENE_MONOLOGUE_FEDERATION:
             if (CutsceneFederationMonologue(0))
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_SECRET_CONVERSATION - 1:
-            if (CutsceneSecretConversation())
+
+        case CUTSCENE_FEDERATION_DISPATCH:
+            if (CutsceneFederationDispatch())
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_RESTRICTED_LAB_DETACHING - 1:
-        case CUTSCENE_RESTRICTED_LAB_DETACHING_DYING - 1:
+
+        case CUTSCENE_RESTRICTED_LAB_DETACHING:
+        case CUTSCENE_RESTRICTED_LAB_DETACHING_DYING:
             if (CutsceneRestrictedLabDetaching())
                 finished = TRUE;
             break;
-    
-        case CUTSCENE_BSL_EXPLODING - 1:
+
+        case CUTSCENE_BSL_EXPLODING:
             if (CutsceneBslExploding())
                 finished = TRUE;
             break;
@@ -192,7 +194,7 @@ boolu32 CutsceneProcess(void)
 
 /**
  * @brief 99bac | 8c | Processes an elevator monologue cutscene
- * 
+ *
  */
 boolu32 CutsceneElevatorMonologue(boolu8 movingDown)
 {
@@ -206,13 +208,13 @@ boolu32 CutsceneElevatorMonologue(boolu8 movingDown)
             MONOLOGUE_DATA.stage = 1;
             CutsceneElevatorMonologueInit(movingDown);
             break;
-        
+
         case 1:
             CutsceneMonologueFadeIn();
             if (gWrittenToBldy == 0)
                 MONOLOGUE_DATA.stage++;
             break;
-        
+
         case 2:
             if (CutsceneElevatorMonologueProcess())
             {
@@ -221,7 +223,7 @@ boolu32 CutsceneElevatorMonologue(boolu8 movingDown)
                 WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
             }
             break;
-        
+
         case 3:
             CutsceneMonologueFadeOut();
             if (gWrittenToBldy == BLDY_MAX_VALUE)
@@ -234,7 +236,7 @@ boolu32 CutsceneElevatorMonologue(boolu8 movingDown)
 
 /**
  * @brief 99c38 | 22c | Setup for an elevator monologue cutscene
- * 
+ *
  */
 void CutsceneElevatorMonologueInit(boolu8 movingDown)
 {
@@ -263,7 +265,7 @@ void CutsceneElevatorMonologueInit(boolu8 movingDown)
     DMA3_COPY_32(sMonologueBgPalPointers[gCurrentCutscene - 1], PALRAM_BASE, 11 * PAL_ROW_SIZE / sizeof(u32));
 
     WRITE_16(REG_BG0VOFS, 4);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 25, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG1CNT, CREATE_BGCNT(0, 27, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(0, 26, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
@@ -291,14 +293,14 @@ void CutsceneElevatorMonologueInit(boolu8 movingDown)
 
 /**
  * @brief 99e64 | 3c | Processes an elevator monologue cutscene
- * 
+ *
  */
 boolu32 CutsceneElevatorMonologueProcess(void)
 {
     boolu32 finished;
 
     finished = CutsceneMonologueProcessSpecialTextCharacters();
-    
+
     switch (MONOLOGUE_DATA.unk_17)
     {
         case 0:
@@ -310,7 +312,7 @@ boolu32 CutsceneElevatorMonologueProcess(void)
             CutsceneMonologueProcessText();
             break;
     }
-    
+
     CutsceneMonologueProcessOam();
     CutsceneMonologueDrawAllOam();
 
@@ -319,7 +321,7 @@ boolu32 CutsceneElevatorMonologueProcess(void)
 
 /**
  * @brief 99ea0 | 1e8 | Spawns a new OAM for an elevator monologue cutscene
- * 
+ *
  */
 u8 CutsceneElevatorMonologueSetupOam(ElevatorMonologueOamType type, s16 xPosition, s16 yPosition)
 {
@@ -333,7 +335,7 @@ u8 CutsceneElevatorMonologueSetupOam(ElevatorMonologueOamType type, s16 xPositio
 
     if (slot >= ARRAY_SIZE(MONOLOGUE_DATA.oam))
         return ARRAY_SIZE(MONOLOGUE_DATA.oam);
-    
+
     CutsceneMonologueResetOam(slot);
 
     MONOLOGUE_DATA.oam[slot].xPosition = xPosition;
@@ -373,13 +375,13 @@ u8 CutsceneElevatorMonologueSetupOam(ElevatorMonologueOamType type, s16 xPositio
         MONOLOGUE_DATA.oam[slot].pOam = sMonologueOamPointers[gCurrentCutscene - 1][1];
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneProcessElevatorScrollingDown;
     }
-    
+
     return slot;
 }
 
 /**
  * @brief 9a088 | 120 | Processes the scrolling in an elevator monologue (going up)
- * 
+ *
  */
 void CutsceneProcessElevatorScrollingUp(struct MonologueOam* pOam)
 {
@@ -449,7 +451,7 @@ void CutsceneProcessElevatorScrollingUp(struct MonologueOam* pOam)
 
 /**
  * @brief 9a1a8 | 120 | Processes the scrolling in an elevator monologue (going down)
- * 
+ *
  */
 void CutsceneProcessElevatorScrollingDown(struct MonologueOam* pOam)
 {
@@ -516,24 +518,24 @@ void CutsceneProcessElevatorScrollingDown(struct MonologueOam* pOam)
         WRITE_16(REG_BG1VOFS, MONOLOGUE_DATA.unk_14 += 3);
     }
 }
- 
+
 /**
  * @brief 9a2c8 | 54 | V-blank for an elevator monologue
- * 
+ *
  */
 void CutsceneElevatorMonologueVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     unk_9cc4c();
-    
+
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     WRITE_16(REG_BLDY, gWrittenToBldy);
 }
 
 /**
  * @brief 9a31c | c | V-blank for the elevator monologue setup
- * 
+ *
  */
 void CutsceneElevatorMonologueInitVBlank(void)
 {
@@ -542,27 +544,27 @@ void CutsceneElevatorMonologueInitVBlank(void)
 
 /**
  * @brief 9a328 | 84 | Handler for an internal monologue
- * 
+ *
  */
 boolu32 CutsceneInternalMonologue(u8 arg0)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (MONOLOGUE_DATA.stage)
     {
         case 0:
             MONOLOGUE_DATA.stage = 1;
             CutsceneInternalMonologueInit(arg0);
             break;
-        
+
         case 1:
             CutsceneMonologueFadeIn();
             if (gWrittenToBldy == 0)
                 MONOLOGUE_DATA.stage++;
             break;
-        
+
         case 2:
             if (CutsceneInternalMonologueProcess())
             {
@@ -570,20 +572,20 @@ boolu32 CutsceneInternalMonologue(u8 arg0)
                 WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
             }
             break;
-        
+
         case 3:
             CutsceneMonologueFadeOut();
             if (gWrittenToBldy == BLDY_MAX_VALUE)
                 finished = TRUE;
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 9a3ac | 13c | Setup for an internal monologue cutscene
- * 
+ *
  */
 void CutsceneInternalMonologueInit(u8 arg0)
 {
@@ -591,70 +593,70 @@ void CutsceneInternalMonologueInit(u8 arg0)
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
-    
+
     CallbackSetVBlank(unk_9a63c);
-    
+
     WRITE_16(REG_DISPCNT, 0);
-    
+
     LZ77UncompVram(sMonologueTextCursorGfx, VRAM_OBJ + 0x7C00);
-    
+
     DMA3_COPY_32(sMonologueTextCursorPal, PALRAM_OBJ + 15 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
-    
+
     LZ77UncompWram(sCutsceneTextTilemap, EWRAM_BASE);
-    
+
     DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0xC800, 0x800 / sizeof(u32));
     DMA3_COPY_32(sMonologueBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
 
     SET_BACKDROP_COLOR(COLOR_BLACK);
-    
+
     WRITE_16(REG_BG0VOFS, 4);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 25, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_OBJ);
-    
+
     gWrittenToBldy--;
 
     CutsceneInternalMonologueSetupOam(INTERNAL_MONOLOGUE_OAM_TYPE_CURSOR, 12, 16);
-    
+
     MONOLOGUE_DATA.monologueId = gCurrentCutscene - 1;
     MONOLOGUE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_DATA.monologueId];
-    
+
     CutsceneMonologueDrawAllOam();
-    
+
     CallbackSetVBlank(CutsceneInternalMonologueVBlank);
 }
 
 /**
  * @brief 9a4e8 | 3c | Processes an internal monologue cutscene
- * 
+ *
  */
 boolu32 CutsceneInternalMonologueProcess(void)
 {
     boolu32 finished;
 
     finished = CutsceneMonologueProcessSpecialTextCharacters();
-    
+
     switch (MONOLOGUE_DATA.unk_17)
     {
         case 0:
             MONOLOGUE_DATA.unk_17 = 100;
             break;
-        
+
         case 1:
             MONOLOGUE_DATA.unk_17 = 100;
             CutsceneMonologueProcessText();
             break;
     }
-    
+
     CutsceneMonologueProcessOam();
     CutsceneMonologueDrawAllOam();
-    
+
     return finished;
 }
 
 /**
  * @brief 9a524 | e0 | Spawns an OAM for an internal monologue cutscene
- * 
+ *
  */
 u8 CutsceneInternalMonologueSetupOam(InternalMonologueOamType type, s16 xPosition, s16 yPosition)
 {
@@ -668,14 +670,14 @@ u8 CutsceneInternalMonologueSetupOam(InternalMonologueOamType type, s16 xPositio
 
     if (slot >= ARRAY_SIZE(MONOLOGUE_DATA.oam))
         return ARRAY_SIZE(MONOLOGUE_DATA.oam);
-    
+
     CutsceneMonologueResetOam(slot);
-    
+
     MONOLOGUE_DATA.oam[slot].xPosition = xPosition;
     MONOLOGUE_DATA.oam[slot].yPosition = yPosition;
     MONOLOGUE_DATA.oam[slot].type = type;
     MONOLOGUE_DATA.oam[slot].isDrawn = TRUE;
-    
+
     if (type == INTERNAL_MONOLOGUE_OAM_TYPE_CURSOR)
     {
         MONOLOGUE_DATA.oam[slot].priority = 2;
@@ -684,26 +686,26 @@ u8 CutsceneInternalMonologueSetupOam(InternalMonologueOamType type, s16 xPositio
         MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam;
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneMonologueProcessCursor;
     }
-    
+
     return slot;
 }
 
 /**
  * @brief 9a604 | 38 | V-blank for an internal monologue cutscene
- * 
+ *
  */
 void CutsceneInternalMonologueVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     unk_9cc4c();
-    
+
     WRITE_16(REG_BLDY, gWrittenToBldy);
 }
 
 /**
  * @brief 9a63c | c | V-blank for an internal monologue setup
- * 
+ *
  */
 void unk_9a63c(void)
 {
@@ -712,27 +714,27 @@ void unk_9a63c(void)
 
 /**
  * @brief 9a648 | 84 | Handler for the federation monologue cutscene
- * 
+ *
  */
 boolu32 CutsceneFederationMonologue(u8 arg0)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (MONOLOGUE_DATA.stage)
     {
         case 0:
             MONOLOGUE_DATA.stage = 1;
             CutsceneFederationMonologueInit(arg0);
             break;
-        
+
         case 1:
             CutsceneMonologueFadeIn();
             if (gWrittenToBldy == 0)
                 MONOLOGUE_DATA.stage++;
             break;
-        
+
         case 2:
             if (CutsceneFederationMonologueProcess())
             {
@@ -740,20 +742,20 @@ boolu32 CutsceneFederationMonologue(u8 arg0)
                 WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
             }
             break;
-        
+
         case 3:
             CutsceneMonologueFadeOut();
             if (gWrittenToBldy == BLDY_MAX_VALUE)
                 finished = TRUE;
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 9a6cc | 17c | Setup for the federation monologue cutscene
- * 
+ *
  */
 void CutsceneFederationMonologueInit(u8 arg0)
 {
@@ -763,73 +765,73 @@ void CutsceneFederationMonologueInit(u8 arg0)
     WRITE_16(REG_IME, TRUE);
 
     CallbackSetVBlank(CutsceneFederationMonologueInitVBlank);
-    
+
     WRITE_16(REG_DISPCNT, 0);
-    
+
     LZ77UncompVram(sMonologueTextCursorGfx, VRAM_OBJ + 0x7C00);
-    
+
     DMA3_COPY_32(sMonologueTextCursorPal, PALRAM_OBJ + 15 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
-    
+
     LZ77UncompVram(sFederationMonologueBgGfx, VRAM_BASE);
     LZ77UncompVram(sFederationMonologueBgTilemap, VRAM_BASE + 0xD000);
     LZ77UncompWram(sCutsceneTextTilemap, EWRAM_BASE);
-    
+
     DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0xC800, 0x800 / sizeof(u32));
     DMA3_COPY_32(sFederationMonologueBgPal, PALRAM_BASE, 12 * PAL_ROW_SIZE / sizeof(u32));
     DMA3_COPY_32(sCutsceneTextPal, PALRAM_BASE + 12 * PAL_ROW_SIZE, 4 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     SET_BACKDROP_COLOR(COLOR_BLACK);
-    
+
     WRITE_16(REG_BG0VOFS, 4);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 25, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(0, 26, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
-    
+
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG2 | DCNT_OBJ);
-    
+
     gWrittenToBldy--;
-    
+
     CutsceneFederationMonologueSetupOam(FEDERATION_MONOLOGUE_OAM_TYPE_CURSOR, 12, 16);
-    
+
     MONOLOGUE_DATA.monologueId = gCurrentCutscene - 1;
     MONOLOGUE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_DATA.monologueId];
-    
+
     CutsceneMonologueDrawAllOam();
-    
+
     CallbackSetVBlank(CutsceneFederationMonologueVBlank);
 }
 
 /**
  * @brief 9a848 | 3c | Processes the federation monologue cutscene
- * 
+ *
  */
 boolu32 CutsceneFederationMonologueProcess(void)
 {
     boolu32 finished;
 
     finished = CutsceneMonologueProcessSpecialTextCharacters();
-    
+
     switch (MONOLOGUE_DATA.unk_17)
     {
         case 0:
             MONOLOGUE_DATA.unk_17 = 100;
             break;
-        
+
         case 1:
             MONOLOGUE_DATA.unk_17 = 100;
             CutsceneMonologueProcessText();
             break;
     }
-    
+
     CutsceneMonologueProcessOam();
     CutsceneMonologueDrawAllOam();
-    
+
     return finished;
 }
 
 /**
  * @brief 9a884 | e0 | Spawns an OAM for the federation monologue cutscene
- * 
+ *
  */
 u8 CutsceneFederationMonologueSetupOam(FederationMonologueOamType type, s16 xPosition, s16 yPosition)
 {
@@ -843,14 +845,14 @@ u8 CutsceneFederationMonologueSetupOam(FederationMonologueOamType type, s16 xPos
 
     if (slot >= ARRAY_SIZE(MONOLOGUE_DATA.oam))
         return ARRAY_SIZE(MONOLOGUE_DATA.oam);
-    
+
     CutsceneMonologueResetOam(slot);
-    
+
     MONOLOGUE_DATA.oam[slot].xPosition = xPosition;
     MONOLOGUE_DATA.oam[slot].yPosition = yPosition;
     MONOLOGUE_DATA.oam[slot].type = type;
     MONOLOGUE_DATA.oam[slot].isDrawn = TRUE;
-    
+
     if (type == FEDERATION_MONOLOGUE_OAM_TYPE_CURSOR)
     {
         MONOLOGUE_DATA.oam[slot].priority = 0;
@@ -859,26 +861,26 @@ u8 CutsceneFederationMonologueSetupOam(FederationMonologueOamType type, s16 xPos
         MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam;
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneMonologueProcessCursor;
     }
-    
+
     return slot;
 }
 
 /**
  * @brief 9a964 | 38 | V-blank for the federation monologue cutscene
- * 
+ *
  */
 void CutsceneFederationMonologueVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     unk_9cc4c();
-    
+
     WRITE_16(REG_BLDY, gWrittenToBldy);
 }
 
 /**
  * @brief 9a99c | c | V-blank for the federation monologue setup
- * 
+ *
  */
 void CutsceneFederationMonologueInitVBlank(void)
 {

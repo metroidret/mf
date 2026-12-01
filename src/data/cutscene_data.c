@@ -32215,14 +32215,9 @@ const struct FrameData sMonologueElevatorCrossmemberOam_3[2] = {
 
 const u16 sMonologueElevatorBgPal_RestrictedLab[11 * PAL_ROW] = INCBIN_U16("data/monologue/elevator_bg_restricted_lab.pal");
 const u16 sMonologueElevatorObjPal_GravitySuit[6 * PAL_ROW] = INCBIN_U16("data/monologue/elevator_obj_gravity_suit.pal");
-
 const u32 sMonologueElevatorTilemap_RestrictedLab[551] = INCBIN_U32("data/monologue/elevator_bg_restricted_lab.tm.lz");
 
 const u32 sFederationMonologueBgGfx[2342] = INCBIN_U32("data/monologue/federation_monologue_bg.gfx.lz");
-
 const u16 sFederationMonologueBgPal[12 * PAL_ROW] = INCBIN_U16("data/monologue/federation_monologue_bg.pal");
-
 const u32 sFederationMonologueBgTilemap[368] = INCBIN_U32("data/monologue/federation_monologue_bg.tm.lz");
-
-static const u8 sBlob_675098_682fac[] = INCBIN_U8("data/Blob_675098_682fac.bin");
 
