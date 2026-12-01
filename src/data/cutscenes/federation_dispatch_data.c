@@ -1,16 +1,16 @@
-#include "data/cutscenes/secret_conversation_data.h"
+#include "data/cutscenes/federation_dispatch_data.h"
 #include "macros.h"
 #include "oam.h"
 
 #include "gba/memory.h"
 
-const u32 sSecretConversationBgGfx[2551] = INCBIN_U32("data/secret_conversation/background.gfx.lz");
-const u16 sSecretConversationBgPal[5 * PAL_ROW] = INCBIN_U16("data/secret_conversation/background.pal");
-const u32 sSecretConversationTilemap_Foreground[191] = INCBIN_U32("data/secret_conversation/foreground.tm.lz");
-const u16 sSecretConversationAnimatedBgPal[4 * PAL_ROW] = INCBIN_U16("data/secret_conversation/animated_bg.pal");
-const u32 sSecretConversationTilemap_Background[307] = INCBIN_U32("data/secret_conversation/background.tm.lz");
-const u32 sSecretConversationObjGfx[467] = INCBIN_U32("data/secret_conversation/object.gfx.lz");
-const u16 sSecretConversationObjPal[2 * PAL_ROW] = INCBIN_U16("data/secret_conversation/object.pal");
+const u32 sFederationDispatchBgGfx[2551] = INCBIN_U32("data/cutscene/federation_dispatch/background.gfx.lz");
+const u16 sFederationDispatchBgPal[5 * PAL_ROW] = INCBIN_U16("data/cutscene/federation_dispatch/background.pal");
+const u32 sFederationDispatchTilemap_Foreground[191] = INCBIN_U32("data/cutscene/federation_dispatch/foreground.tm.lz");
+const u16 sFederationDispatchAnimatedBgPal[4 * PAL_ROW] = INCBIN_U16("data/cutscene/federation_dispatch/animated_bg.pal");
+const u32 sFederationDispatchTilemap_Background[307] = INCBIN_U32("data/cutscene/federation_dispatch/background.tm.lz");
+const u32 sFederationDispatchObjGfx[467] = INCBIN_U32("data/cutscene/federation_dispatch/object.gfx.lz");
+const u16 sFederationDispatchObjPal[2 * PAL_ROW] = INCBIN_U16("data/cutscene/federation_dispatch/object.pal");
 
 static const u16 sOamFrame_6788e8[OAM_DATA_SIZE(6)] = {
 	6,
@@ -520,7 +520,7 @@ static const u16 sOamFrame_67920a[OAM_DATA_SIZE(19)] = {
 	OAM_ENTRY(16, 4, OAM_DIMS_16x16, OAM_NO_FLIP, 594, 8, 0),
 };
 
-const struct FrameData sSecretConversationNavigationPanelOam_BlueGlow[5] = {
+const struct FrameData sFederationDispatchNavigationPanelOam_BlueGlow[5] = {
 	[0] = {
 		.pFrame = sOamFrame_678b88,
 		.timer = 16
@@ -540,7 +540,7 @@ const struct FrameData sSecretConversationNavigationPanelOam_BlueGlow[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sSecretConversationNavigationPanelOam_GreenGlow[5] = {
+const struct FrameData sFederationDispatchNavigationPanelOam_GreenGlow[5] = {
 	[0] = {
 		.pFrame = sOamFrame_678b3a,
 		.timer = 16
@@ -560,7 +560,7 @@ const struct FrameData sSecretConversationNavigationPanelOam_GreenGlow[5] = {
 	[4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sSecretConversationNavigationScreenOam_Activating[8] = {
+const struct FrameData sFederationDispatchNavigationScreenOam_Activating[8] = {
 	[0] = {
 		.pFrame = sOamFrame_678c6a,
 		.timer = 3
@@ -624,7 +624,7 @@ const struct FrameData sOam_679310[8] = {
 	[7] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sSecretConversationNavigationScreenOam_DisplayingText[7] = {
+const struct FrameData sFederationDispatchNavigationScreenOam_DisplayingText[7] = {
 	[0] = {
 		.pFrame = sOamFrame_678fc6,
 		.timer = 8
@@ -664,7 +664,7 @@ const struct FrameData sOam_679388[3] = {
 	[2] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sSecretConversationNavigationPanelOam[2] = {
+const struct FrameData sFederationDispatchNavigationPanelOam[2] = {
 	[0] = {
 		.pFrame = sOamFrame_6788e8,
 		.timer = 255
@@ -672,7 +672,7 @@ const struct FrameData sSecretConversationNavigationPanelOam[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sSecretConversationNavigationPadOam[2] = {
+const struct FrameData sFederationDispatchNavigationPadOam[2] = {
 	[0] = {
 		.pFrame = sOamFrame_67890e,
 		.timer = 255

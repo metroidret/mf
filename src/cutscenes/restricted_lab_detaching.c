@@ -343,11 +343,7 @@ void CutsceneRestrictedLabDetachingProcessBslAbove(struct MiscCutsceneOam* pOam)
             pOam->work1 = 0;
     }
 
-    if ((u16)(pOam->xPosition + 16) > 306 || pOam->yPosition < -50 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 290, -50, 176);
 }
 
 /**
@@ -647,11 +643,7 @@ void CutsceneRestrictedLabDetachingProcessDebris(struct MiscCutsceneOam* pOam)
         pOam->yPosition = ((pOam->work0 * pOam->work2) >> 6) + pOam->workY;
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -673,11 +665,7 @@ void CutsceneRestrictedLabDetachingProcessBslFar(struct MiscCutsceneOam* pOam)
         pOam->yPosition = ((pOam->work0 * pOam->work2) >> 6) + pOam->workY;
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -722,11 +710,7 @@ void CutsceneRestrictedLabDetachingProcessLabFallingBelow(struct MiscCutsceneOam
         DMA3_COPY_32(&sRestrictedLabDetachingBslLightsPal_2[pOam->work1 * PAL_ROW], PALRAM_OBJ + PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -768,11 +752,7 @@ void CutsceneRestrictedLabDetachingProcessBslBelow(struct MiscCutsceneOam* pOam)
         DMA3_COPY_32(&sRestrictedLabDetachingBslLightsPal_1[pOam->work1 * PAL_ROW], PALRAM_OBJ, PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -834,11 +814,7 @@ void CutsceneRestrictedLabDetachingProcessLabFallingAbove(struct MiscCutsceneOam
         DMA3_COPY_32(&sRestrictedLabDetachingBslLightsPal_3[pOam->work1 * PAL_ROW], PALRAM_OBJ + 3 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -869,11 +845,7 @@ void CutsceneRestrictedLabDetachingProcessFlames(struct MiscCutsceneOam* pOam)
             pOam->scaling = Q_8_8(1.f / 128);
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 }
 
 /**
@@ -962,11 +934,7 @@ void CutsceneRestrictedLabDetachingProcessParticle(struct MiscCutsceneOam* pOam)
         pOam->yPosition = ((pOam->work0 * pOam->work2) >> 6) + pOam->workY;
     }
 
-    if ((u16)(pOam->xPosition + 16) > 272 || pOam->yPosition < -16 || pOam->yPosition > 176)
-    {
-        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;
-        pOam->isDrawn = FALSE;
-    }
+    CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(-16, 256, -16, 176);
 
     frame = &pOam->pOam[pOam->currentAnimationFrame];
     if (frame[0].timer == pOam->animationDurationCounter && frame[1].timer == 0)

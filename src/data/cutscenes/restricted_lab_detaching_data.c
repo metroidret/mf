@@ -4,8 +4,8 @@
 
 #include "gba/memory.h"
 
-const u32 sRestrictedLabDetachingBgGfx[4331] = INCBIN_U32("data/restricted_lab_detaching/background.gfx.lz");
-const u32 sRestrictedLabDetachingObjGfx[3128] = INCBIN_U32("data/restricted_lab_detaching/object.gfx.lz");
+const u32 sRestrictedLabDetachingBgGfx[4331] = INCBIN_U32("data/cutscene/restricted_lab_detaching/background.gfx.lz");
+const u32 sRestrictedLabDetachingObjGfx[3128] = INCBIN_U32("data/cutscene/restricted_lab_detaching/object.gfx.lz");
 
 static const u16 sOamFrame_6808ac[OAM_DATA_SIZE(1)] = {
 	1,
@@ -807,16 +807,16 @@ const struct FrameData sRestrictedLabDetachingBslOam_Far[2] = {
 	[1] = FRAME_DATA_TERMINATOR
 };
 
-const u16 sRestrictedLabDetachingExplosionFlashPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/explosion_flash.pal");
-const u16 sRestrictedLabDetachingObjPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/object.pal");
-const u16 sRestrictedLabDetachingBslLightsPal_1[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_1.pal");
-const u16 sRestrictedLabDetachingBslLightsPal_2[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_2.pal");
-const u16 sRestrictedLabDetachingBslLightsPal_3[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/bsl_lights_3.pal");
+const u16 sRestrictedLabDetachingExplosionFlashPal[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/explosion_flash.pal");
+const u16 sRestrictedLabDetachingObjPal[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/object.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_1[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/bsl_lights_1.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_2[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/bsl_lights_2.pal");
+const u16 sRestrictedLabDetachingBslLightsPal_3[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/bsl_lights_3.pal");
 
-const u32 sRestrictedLabDetachingExplosionFlashTilemap[418] = INCBIN_U32("data/restricted_lab_detaching/explosion_flash.tm.lz");
-const u32 sRestrictedLabDetachingSpaceTilemap[318] = INCBIN_U32("data/restricted_lab_detaching/space.tm.lz");
+const u32 sRestrictedLabDetachingExplosionFlashTilemap[418] = INCBIN_U32("data/cutscene/restricted_lab_detaching/explosion_flash.tm.lz");
+const u32 sRestrictedLabDetachingSpaceTilemap[318] = INCBIN_U32("data/cutscene/restricted_lab_detaching/space.tm.lz");
 
-const u16 sRestrictedLabDetachingBgPal[16 * PAL_ROW] = INCBIN_U16("data/restricted_lab_detaching/background.pal");
+const u16 sRestrictedLabDetachingBgPal[16 * PAL_ROW] = INCBIN_U16("data/cutscene/restricted_lab_detaching/background.pal");
 
 static const u8 sBlob_68279c_682fac[] = INCBIN_U8("data/Blob_68279c_682fac.bin");
 

@@ -519,7 +519,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .download = FALSE,
         .skippable = FALSE
     },
-    [EVENT_SECRET_CONVERSATION] = {
+    [EVENT_FEDERATION_DISPATCH] = {
         .area = UCHAR_MAX,
         .room = UCHAR_MAX,
         .xStart = UCHAR_MAX,
@@ -531,7 +531,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .download = FALSE,
         .skippable = TRUE
     },
-    [EVENT_SECRET_CONVERSATION_OVER] = {
+    [EVENT_FEDERATION_DISPATCH_OVER] = {
         .area = AREA_MAIN_DECK,
         .room = 30,
         .xStart = UCHAR_MAX,
@@ -1663,7 +1663,7 @@ const u8 sEvent_57608A[13] = {
     0x00,
 };
 
-// TODO: Use enum for cutscene 
+// TODO: Use enum for cutscene
 const struct MonologueEvent sMonologueEvents[6] = {
     {
         .event = EVENT_NAVIGATION_ROOM_BEFORE_ELEVATOR,

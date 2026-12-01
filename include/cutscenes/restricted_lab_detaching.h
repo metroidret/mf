@@ -5,6 +5,15 @@
 
 #include "structs/misc_cutscene.h"
 
+#define CUTSCENE_RESTRICTED_LAB_DETACHING_KILL_OAM_OUTSIDE_BOUNDS(left, right, lower, upper)							\
+{																														\
+    if (pOam->xPosition < (left) || pOam->xPosition > (right) || pOam->yPosition < (lower) || pOam->yPosition > (upper))\
+    {																													\
+        pOam->type = RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE;															\
+        pOam->isDrawn = FALSE;																							\
+    }																													\
+}
+
 MAKE_ENUM(u8, RestrictedLabDetachingOamType) {
 	RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE,
 	RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_SIDE_1,

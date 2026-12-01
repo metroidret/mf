@@ -291,14 +291,14 @@ const struct NavigationRoomHatchLockEvent sNavigationRoomHatchLockEvents[89] = {
         )
     },
     {
-        .event = EVENT_SECRET_CONVERSATION,
+        .event = EVENT_FEDERATION_DISPATCH,
         NAV_HATCHES(
             NAV_HATCH(NAV_ROOM_SECTOR_6_ROOM_2, HATCH_LEFT) |
             NAV_HATCH(NAV_ROOM_SECTOR_6_ROOM_2, HATCH_RIGHT)
         )
     },
     {
-        .event = EVENT_SECRET_CONVERSATION_OVER,
+        .event = EVENT_FEDERATION_DISPATCH_OVER,
         NAV_HATCHES(
             NAV_HATCH(NAV_ROOM_SECTOR_6_ROOM_2, HATCH_LEFT) |
             NAV_HATCH(NAV_ROOM_SECTOR_6_ROOM_2, HATCH_RIGHT)
