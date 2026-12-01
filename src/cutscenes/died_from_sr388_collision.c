@@ -3,9 +3,9 @@
 
 #include "constants/audio.h"
 
-#include "data/cutscene_data.h"
+#include "cutscenes/special_cutscene.h"
 
-void unk_99940(void); // For V-blank callback
+#include "data/cutscene_data.h"
 
 /**
  * @brief 9741c | a8 | Main handler for the died on SR388 collision cutscene
@@ -63,7 +63,7 @@ void DiedOnSr388CollisionInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
