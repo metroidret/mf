@@ -7,6 +7,8 @@
 #include "constants/text.h"
 #include "constants/new_file_intro.h"
 
+#include "cutscenes/special_cutscene.h"
+
 #include "structs/cutscene.h"
 
 #include "data/cutscene_data.h"
@@ -18,9 +20,6 @@
 #include "data/projectile_data.h"
 #include "data/audio.h"
 #include "types.h"
-
-void unk_99940(void); // For V-blank callback
-u8 SpecialCutsceneGetRandomNumber(void);
 
 static const u16* sMonologueTextPointersJapanese[19];
 static const u16* sMonologueTextPointersEnglish[19];
@@ -686,7 +685,7 @@ void NewFileIntroSamusShipFlyingInit(void)
 {
     u16 i;
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -876,7 +875,7 @@ boolu32 NewFileIntroSamusShipFlying(void)
  */
 void NewFileIntroSamusFaintingInit(void)
 {
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -1064,7 +1063,7 @@ void NewFileIntroSamusDriftingInit(void)
 {
     u16 i;
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -1166,7 +1165,7 @@ void NewFileIntroSamusLosingConsciousnessInit(void)
 {
     u16 i;
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, 0x030016a0, 720); // TODO: Find out what 16a0 is
 
@@ -1240,7 +1239,7 @@ void NewFileIntroSamusDriftingIntoAsteroidsInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
 
@@ -2333,7 +2332,7 @@ void NewFileIntroSr388PreviewInit(void)
 {
     u16 i;
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -2343,7 +2342,7 @@ void NewFileIntroSr388PreviewInit(void)
     DMA3_COPY_32(sNextPageArrowGfx, VRAM_OBJ + 0x7FE0, 8);
     DMA3_COPY_32(sNextPageArrowPal, PALRAM_OBJ + 0x1E0, PAL_ROW_SIZE / sizeof(u32));
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     for (i = 0; i < ARRAY_SIZE(sIntroSr388SurfaceBgGfxPointers); i++)
         LZ77UncompVram(sIntroSr388SurfaceBgGfxPointers[i], VRAM_BASE + i * 0x1000);
@@ -2920,7 +2919,7 @@ void NewFileIntroSr388PreviewVBlank(void)
  */
 void NewFileIntroInSr388Init(void)
 {
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -4793,7 +4792,7 @@ void NewFileIntroSamusGettingCuredInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     pText2 = CUTSCENE_DATA.pText2; // Preserve second text pointer
 
@@ -4966,7 +4965,7 @@ void NewFileIntroSamusGettingCuredNervousSystemHblank(void)
  */
 void NewFileIntroSamusGettingCuredNervousSystemInit(void)
 {
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
 
@@ -5974,7 +5973,7 @@ void NewFileIntroSamusFoundInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -6633,7 +6632,7 @@ void NewFileIntroSamusCuredInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     pText2 = CUTSCENE_DATA.pText2;
 
@@ -7152,7 +7151,7 @@ void NewFileIntroArrivingAtBslInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -8471,7 +8470,7 @@ void NewFileIntroLandingOnBslInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 

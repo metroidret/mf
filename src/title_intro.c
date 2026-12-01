@@ -2,6 +2,8 @@
 #include "new_file_intro.h"
 #include "globals.h"
 
+#include "cutscenes/special_cutscene.h"
+
 #include "data/audio.h"
 #include "data/generic_data.h"
 #include "data/cutscene_data.h"
@@ -9,10 +11,7 @@
 
 // V-blank callbacks
 void unk_93884(void);
-void unk_99940(void);
 void TitleIntroShipAlertAndDraftingVBlank(void);
-
-u8 SpecialCutsceneGetRandomNumber(void);
 
 /**
  * @brief 9209c | 1a0 | Unused intro setup function
@@ -29,7 +28,7 @@ void unk_9209c(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -240,7 +239,7 @@ void TitleIntroShipAlertInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
 
@@ -396,7 +395,7 @@ void TitleIntroSamusDriftingOutInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
 

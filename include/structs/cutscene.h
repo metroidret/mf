@@ -78,4 +78,11 @@ struct CutsceneData {
 
 extern u8 gCutsceneOamAffineIndex;
 
+union SpecialCutsceneRandomNumber {
+    u16 whole;
+    u8 split[2];
+};
+
+extern union SpecialCutsceneRandomNumber gSpecialCutsceneRandomNumber;
+
 #endif /* CUTSCENE_STRUCT_H */

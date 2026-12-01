@@ -1167,7 +1167,7 @@ IntroSpaceViewInit: @ 0x08093980
 	strh r0, [r2]
 	movs r0, #1
 	strh r0, [r3]
-	ldr r0, _08093B24 @ =unk_99940
+	ldr r0, _08093B24 @ =SpecialCutsceneInitVBlank
 	bl CallbackSetVBlank
 	movs r0, #0x80
 	lsls r0, r0, #0x11
@@ -1339,7 +1339,7 @@ _08093B14: .4byte 0x04000004
 _08093B18: .4byte 0x0000FFEF
 _08093B1C: .4byte 0x04000200
 _08093B20: .4byte 0x0000FFFD
-_08093B24: .4byte unk_99940
+_08093B24: .4byte SpecialCutsceneInitVBlank
 _08093B28: .4byte 0x040000D4
 _08093B2C: .4byte gNonGameplayRam
 _08093B30: .4byte 0x85000150
@@ -1831,7 +1831,7 @@ IntroFlyingViewInit: @ 0x08093F4C
 	strh r0, [r2]
 	movs r0, #1
 	strh r0, [r3]
-	ldr r0, _08094090 @ =unk_99940
+	ldr r0, _08094090 @ =SpecialCutsceneInitVBlank
 	bl CallbackSetVBlank
 	movs r5, #0
 	str r5, [sp]
@@ -1960,7 +1960,7 @@ _08094080: .4byte 0x04000004
 _08094084: .4byte 0x0000FFEF
 _08094088: .4byte 0x04000200
 _0809408C: .4byte 0x0000FFFD
-_08094090: .4byte unk_99940
+_08094090: .4byte SpecialCutsceneInitVBlank
 _08094094: .4byte 0x040000D4
 _08094098: .4byte 0x030016A0
 _0809409C: .4byte 0x850000B4
