@@ -509,6 +509,7 @@ SECTIONS {
         src/cutscenes/monologue.o(.text);
         src/cutscenes/federation_dispatch.o(.text);
         src/cutscenes/restricted_lab_detaching.o(.text);
+        src/cutscenes/bsl_exploding.o(.text);
 
         asm/disasm_0x0809c1c8.o(.text);
 

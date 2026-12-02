@@ -26,15 +26,15 @@ extern const struct FrameData sRestrictedLabDetachingDebrisOam_8[2];
 extern const struct FrameData sRestrictedLabDetachingDebrisOam_9[2];
 extern const struct FrameData sRestrictedLabDetachingDebrisOam_10[2];
 extern const struct FrameData sRestrictedLabDetachingDebrisOam_11[2];
-extern const struct FrameData sRestrictedLabDetachingExplosionOam_Big[12];
+extern const struct FrameData sBslExplodingExplosionOam[12];
 extern const struct FrameData sRestrictedLabDetachingBslOam_Above[2];
 extern const struct FrameData sRestrictedLabDetachingExplosionOam_Small[7];
 extern const struct FrameData sRestrictedLabDetachingSmokeParticleOam[5];
 extern const struct FrameData sRestrictedLabDetachingExplosionParticleOam[5];
 extern const struct FrameData sRestrictedLabDetachingFlamesOam[5];
 extern const struct FrameData sRestrictedLabDetachingLabOam_FallingAbove[2];
-extern const struct FrameData sRestrictedLabDetachingBslOam_SidePreDetachment[2];
-extern const struct FrameData sRestrictedLabDetachingBslOam_Far[2];
+extern const struct FrameData sBslExplodingBslOam_CloseUp[2];
+extern const struct FrameData sBslExplodingBslOam_Far[2];
 
 extern const u16 sRestrictedLabDetachingExplosionFlashPal[16 * PAL_ROW];
 extern const u16 sRestrictedLabDetachingObjPal[16 * PAL_ROW];
@@ -46,5 +46,10 @@ extern const u32 sRestrictedLabDetachingExplosionFlashTilemap[418];
 extern const u32 sRestrictedLabDetachingSpaceTilemap[318];
 
 extern const u16 sRestrictedLabDetachingBgPal[16 * PAL_ROW];
+
+extern const u8 sMiscCutsceneOamXFlipOffsets[3][4];
+
+extern const u32 sBslExplodingLightBeamsThroughCracksTilemap[277];
+extern const u32 sBslExplodingBslCloseUpSpaceTilemap[236];
 
 #endif /* RESTRICTED_LAB_DETACHING_DATA_H */
