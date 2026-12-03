@@ -28153,12 +28153,20 @@
     "size": 2
   },
   {
-    "path": "Blob_68279c_682fac.bin",
-    "count": "0x810",
+    "path": "cutscene/bsl_exploding/light_beams_through_cracks.tm.lz",
+    "count": "0x115",
     "addr": {
-      "us": "0x68279C"
+      "us": "0x6827A8"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "cutscene/bsl_exploding/bsl_close_up_space.tm.lz",
+    "count": "0xEC",
+    "addr": {
+      "us": "0x682BFC"
+    },
+    "size": 4
   },
   {
     "path": "text_characters.gfx",
