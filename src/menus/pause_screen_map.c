@@ -84,13 +84,13 @@ void PauseScreenMapHandler(void)
         
         if (gChangedInput & KEY_R)
         {
-            PAUSE_SCREEN_DATA.unk_28.unk_0 = 6;
+            PAUSE_SCREEN_SUB_STATE.state = 6;
             PAUSE_SCREEN_DATA.timer = 0;
             PAUSE_SCREEN_DATA.subMenuStage = 0;
             action = 3;
         }
         else if (gChangedInput & KEY_L) {
-            PAUSE_SCREEN_DATA.unk_28.unk_0 = 0xB;
+            PAUSE_SCREEN_SUB_STATE.state = 0xB;
             PAUSE_SCREEN_DATA.timer = 0;
             PAUSE_SCREEN_DATA.subMenuStage = 0;
             action = 3;
@@ -108,11 +108,11 @@ void PauseScreenMapHandler(void)
         }
         else if (action == 2)
         {
-            if (PAUSE_SCREEN_DATA.unk_1 == 4)
+            if (PAUSE_SCREEN_DATA.objectiveTextBoxStage == 4)
                 action = 1;
-            else if (PAUSE_SCREEN_DATA.unk_1 == 5)
+            else if (PAUSE_SCREEN_DATA.objectiveTextBoxStage == 5)
                 action = 2;
-            else if (PAUSE_SCREEN_DATA.unk_1 == 9)
+            else if (PAUSE_SCREEN_DATA.objectiveTextBoxStage == 9)
                 action = 1;
             
             PauseScreenUpdateObjectiveTextBox(action);
@@ -120,7 +120,7 @@ void PauseScreenMapHandler(void)
     }
     else
     {
-        if ((gChangedInput & KEY_SELECT) && PAUSE_SCREEN_DATA.unk_274 != 0)
+        if ((gChangedInput & KEY_SELECT) && PAUSE_SCREEN_DATA.tankDisplayMode != 0)
             PauseScreenMapDrawIgtAndTanks(TRUE);
     }
 }
@@ -389,10 +389,10 @@ void unk_75988(boolu8 arg0)
     if (PAUSE_SCREEN_DATA.mapTopBorder > PAUSE_SCREEN_DATA.mapBottomBorder)
         PAUSE_SCREEN_DATA.mapBottomBorder = PAUSE_SCREEN_DATA.mapTopBorder;
 
-    PAUSE_SCREEN_DATA.unk_25A = PAUSE_SCREEN_DATA.mapRightBorder;
-    PAUSE_SCREEN_DATA.unk_25B = PAUSE_SCREEN_DATA.mapLeftBorder;
-    PAUSE_SCREEN_DATA.unk_25C = PAUSE_SCREEN_DATA.mapTopBorder;
-    PAUSE_SCREEN_DATA.unk_25D = PAUSE_SCREEN_DATA.mapBottomBorder;
+    PAUSE_SCREEN_DATA.mapRightEdge = PAUSE_SCREEN_DATA.mapRightBorder;
+    PAUSE_SCREEN_DATA.mapLeftEdge = PAUSE_SCREEN_DATA.mapLeftBorder;
+    PAUSE_SCREEN_DATA.mapTopEdge = PAUSE_SCREEN_DATA.mapTopBorder;
+    PAUSE_SCREEN_DATA.mapBottomEdge = PAUSE_SCREEN_DATA.mapBottomBorder;
     
     if (arg0)
     {
@@ -556,14 +556,14 @@ void PauseScreenMapDrawIgtAndTanks(boolu8 arg0)
 
     if (arg0)
     {
-        if (PAUSE_SCREEN_DATA.unk_274 == 1)
+        if (PAUSE_SCREEN_DATA.tankDisplayMode == 1)
         {
-            PAUSE_SCREEN_DATA.unk_274 = 2;
+            PAUSE_SCREEN_DATA.tankDisplayMode = 2;
             flag = TRUE;
         }
-        else if (PAUSE_SCREEN_DATA.unk_274 == 2)
+        else if (PAUSE_SCREEN_DATA.tankDisplayMode == 2)
         {
-            PAUSE_SCREEN_DATA.unk_274 = 1;
+            PAUSE_SCREEN_DATA.tankDisplayMode = 1;
             flag = FALSE;
         }
         else
@@ -573,7 +573,7 @@ void PauseScreenMapDrawIgtAndTanks(boolu8 arg0)
     }
     else
     {
-        PAUSE_SCREEN_DATA.unk_274 = 1;
+        PAUSE_SCREEN_DATA.tankDisplayMode = 1;
         flag = FALSE;
     }
 
@@ -726,24 +726,24 @@ bools32 PauseScreenMapDownload(void)
 
                 PAUSE_SCREEN_DATA.downloadMapStage++;
                 PAUSE_SCREEN_DATA.downloadMapTimer = 0;
-                PAUSE_SCREEN_DATA.unk_232 = 0;
-                PAUSE_SCREEN_DATA.unk_234 = 0x80;
+                PAUSE_SCREEN_DATA.downloadMapScanLineRow = 0;
+                PAUSE_SCREEN_DATA.downloadMapTrailingLine = 0x80;
             }
             break;
 
         case 1:
-            PAUSE_SCREEN_DATA.downloadMapCurrentLine = 0;
+            PAUSE_SCREEN_DATA.downloadMapCurrentRow = 0;
 
             if (gBackgroundPositions.bg[3].y < 0x200)
             {
-                PAUSE_SCREEN_DATA.downloadMapCurrentLine = 0x20 - DIV_SHIFT(0x200 - gBackgroundPositions.bg[3].y, 8);
+                PAUSE_SCREEN_DATA.downloadMapCurrentRow = 0x20 - DIV_SHIFT(0x200 - gBackgroundPositions.bg[3].y, 8);
             }
             else if (gBackgroundPositions.bg[3].y > 0x200)
             {
-                PAUSE_SCREEN_DATA.downloadMapCurrentLine = DIV_SHIFT(gBackgroundPositions.bg[3].y - 0x200, 8);
+                PAUSE_SCREEN_DATA.downloadMapCurrentRow = DIV_SHIFT(gBackgroundPositions.bg[3].y - 0x200, 8);
             }
 
-            PAUSE_SCREEN_DATA.unk_232 = 0;
+            PAUSE_SCREEN_DATA.downloadMapScanLineRow = 0;
             SoundPlay(SOUND_11B);
             PAUSE_SCREEN_DATA.downloadMapStage++;
             PAUSE_SCREEN_DATA.downloadMapTimer = 0;
@@ -754,15 +754,15 @@ bools32 PauseScreenMapDownload(void)
 
             if (PAUSE_SCREEN_DATA.downloadMapTimer > CONVERT_SECONDS(7/60.f))
             {
-                if (PAUSE_SCREEN_DATA.unk_232 <= 0x13)
+                if (PAUSE_SCREEN_DATA.downloadMapScanLineRow <= 0x13)
                 {
-                    DMA3_COPY_16(&gMinimapData_Visited[PAUSE_SCREEN_DATA.downloadMapCurrentLine * MINIMAP_DIM],
-                        VRAM_BASE + 0xE000 + (PAUSE_SCREEN_DATA.downloadMapCurrentLine * MINIMAP_DIM * sizeof(u16)), MINIMAP_DIM);
+                    DMA3_COPY_16(&gMinimapData_Visited[PAUSE_SCREEN_DATA.downloadMapCurrentRow * MINIMAP_DIM],
+                        VRAM_BASE + 0xE000 + (PAUSE_SCREEN_DATA.downloadMapCurrentRow * MINIMAP_DIM * sizeof(u16)), MINIMAP_DIM);
 
-                    PAUSE_SCREEN_DATA.unk_232++;
-                    PAUSE_SCREEN_DATA.downloadMapCurrentLine++;
-                    if (PAUSE_SCREEN_DATA.downloadMapCurrentLine >= MINIMAP_DIM)
-                        PAUSE_SCREEN_DATA.downloadMapCurrentLine = 0;
+                    PAUSE_SCREEN_DATA.downloadMapScanLineRow++;
+                    PAUSE_SCREEN_DATA.downloadMapCurrentRow++;
+                    if (PAUSE_SCREEN_DATA.downloadMapCurrentRow >= MINIMAP_DIM)
+                        PAUSE_SCREEN_DATA.downloadMapCurrentRow = 0;
                 }
                 else
                 {
@@ -775,12 +775,12 @@ bools32 PauseScreenMapDownload(void)
             if (i)
             {
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_DOWNLOAD_SCAN_LINE_LEADING].yPosition =
-                    (PAUSE_SCREEN_DATA.unk_232 * 8) + PAUSE_SCREEN_DATA.downloadMapTimer - 5;
-                PAUSE_SCREEN_DATA.unk_234++;
-                if (PAUSE_SCREEN_DATA.unk_234 > 3)
-                    PAUSE_SCREEN_DATA.unk_234 = 0;
+                    (PAUSE_SCREEN_DATA.downloadMapScanLineRow * 8) + PAUSE_SCREEN_DATA.downloadMapTimer - 5;
+                PAUSE_SCREEN_DATA.downloadMapTrailingLine++;
+                if (PAUSE_SCREEN_DATA.downloadMapTrailingLine > 3)
+                    PAUSE_SCREEN_DATA.downloadMapTrailingLine = 0;
 
-                i = PAUSE_SCREEN_DATA.unk_234;
+                i = PAUSE_SCREEN_DATA.downloadMapTrailingLine;
                 PAUSE_SCREEN_DATA.oam[sUnk_79bebc[i]].yPosition = PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_DOWNLOAD_SCAN_LINE_LEADING].yPosition - 1;
                 if (i < 3)
                 {

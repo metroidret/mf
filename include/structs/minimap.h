@@ -26,8 +26,8 @@ extern u32 gVisitedMinimapTiles[MAX_AMOUNT_OF_AREAS * (MINIMAP_SIZE / 32)];
 #define gVisitedMinimapTiles CAST_TO_ARRAY(u32, [MAX_AMOUNT_OF_AREAS * (MINIMAP_SIZE / 32)], EWRAM_BASE + 0x37C00)
 #endif // USE_EWRAM_SYMBOLS
 
-extern u8 gMinimapX; // 3000031
-extern u8 gMinimapY; // 3000032
+extern u8 gMinimapX;
+extern u8 gMinimapY;
 
 extern u8 gMinimapUpdateFlag;
 

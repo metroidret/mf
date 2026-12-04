@@ -1498,7 +1498,7 @@ void EndingProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
     {
         pOam->xPosition = 290;
     }
-    else if (*CUTSCENE_DATA.pText == CHAR_NEW_LINE)
+    else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
     {
         pOam->xPosition = CUTSCENE_DATA.unk_C * 8 + CUTSCENE_DATA.unk_212 + 14;
         pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 132;

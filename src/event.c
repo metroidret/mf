@@ -192,7 +192,7 @@ u8 EventCheckPlayCutsceneDuringTransition(u8 dstRoom)
                 if (sMonologueEvents[i].cutscene == 0x9)
                 {
                     EventSet(gEventCounter + 1);
-                    gPreviousNavigationConversation = -2;
+                    gPreviousNavConversation = -2;
                     gUnk_3000b85 = 0;
                 }
 
@@ -299,7 +299,7 @@ void EventCheckRoomHasEventTrigger(u8 room)
 
         if (sEventLocationAndNavigationInfo[i].navConversation != 0)
         {
-            gPreviousNavigationConversation = sEventLocationAndNavigationInfo[i].navConversation;
+            gPreviousNavConversation = sEventLocationAndNavigationInfo[i].navConversation;
             return;
         }
 
@@ -307,7 +307,7 @@ void EventCheckRoomHasEventTrigger(u8 room)
         {
             if (sEventLocationAndNavigationInfo[i].navConversation != 0)
             {
-                gPreviousNavigationConversation = sEventLocationAndNavigationInfo[i].navConversation;
+                gPreviousNavConversation = sEventLocationAndNavigationInfo[i].navConversation;
                 break;
             }
             i--;

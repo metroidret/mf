@@ -12,6 +12,26 @@
 #include "structs/event.h"
 #include "structs/samus.h"
 
+u16** sNavConversationTextPointers[LANGUAGE_COUNT] = {
+    [LANGUAGE_JAPANESE] = (u16**)0x879CE10,
+    [LANGUAGE_HIRAGANA] = (u16**)0x879D194,
+    [LANGUAGE_ENGLISH] = (u16**)0x879D50C,
+    [LANGUAGE_GERMAN] = (u16**)0x879D890,
+    [LANGUAGE_FRENCH] = (u16**)0x879DC14,
+    [LANGUAGE_ITALIAN] = (u16**)0x879DF98,
+    [LANGUAGE_SPANISH] = (u16**)0x879E31C
+};
+
+u16** sPauseScreenTextPointers[LANGUAGE_COUNT] = {
+    [LANGUAGE_JAPANESE] = (u16**)0x879CFD8,
+    [LANGUAGE_HIRAGANA] = (u16**)0x879D35C,
+    [LANGUAGE_ENGLISH] = (u16**)0x879D6D4,
+    [LANGUAGE_GERMAN] = (u16**)0x879DA58,
+    [LANGUAGE_FRENCH] = (u16**)0x879DDDC,
+    [LANGUAGE_ITALIAN] = (u16**)0x879E160,
+    [LANGUAGE_SPANISH] = (u16**)0x879E4E4
+};
+
 static u32 sArray_79c128[9] = {
     [0] = UINT_MAX ^ (UINT_MAX << 0 * sizeof(u32)),
     [1] = UINT_MAX ^ (UINT_MAX << 1 * sizeof(u32)),
@@ -36,8 +56,6 @@ static u32 sArray_79c14c[9] = {
     [8] = UINT_MAX
 };
 
-static u8 sBlob_79c170_79c27c[] = INCBIN_U8("data/Blob_79c170_79c27c.bin");
-
  /**
  * @brief 79118 | 24 | Gets the width of a text character
  * 
@@ -53,7 +71,7 @@ u32 TextGetCharacterWidth(u16 idx)
  * @brief 7913c | 1cc | Draws a text character
  * 
  */
-void TextDrawCharacter(u16 charId, u32* dst, u8 width, u8 indent, u8 color) 
+void TextDrawCharacter(u16 charId, u32* dst, u8 width, u8 indent, u8 color)
 {
     u32 pixel1;  
     u32 pixel2;
@@ -314,7 +332,7 @@ static void TextDrawLocationTextCharacters(u8 param_1, const u16** ppText)
     {
         dst = EWRAM_BASE + 0x800;
 
-        while (**ppText != CHAR_NEW_LINE)
+        while (**ppText != CHAR_NEWLINE)
             *ppText += 1;
 
         *ppText += 1;
@@ -326,11 +344,11 @@ static void TextDrawLocationTextCharacters(u8 param_1, const u16** ppText)
 
     indent = 0;
 
-    while (**ppText != CHAR_TERMINATOR && **ppText != CHAR_NEW_LINE)
+    while (**ppText != CHAR_TERMINATOR && **ppText != CHAR_NEWLINE)
     {
         drawFlag = TRUE;
 
-        if ((**ppText & CHAR_MASK) == CHAR_WIDTH_MASK)
+        if ((**ppText & CHAR_MASK) == CHAR_GAP_MASK)
         {
             width = **ppText & 0xFF;
             drawFlag = FALSE;
@@ -500,14 +518,14 @@ void TextClearGraphics(u8 action)
 {
     if (action == 1)
     {
-        if (PAUSE_SCREEN_DATA.unk_18)
+        if (PAUSE_SCREEN_DATA.textBox != NAV_TEXT_BOX_BOTTOM)
             action = 5;
         else 
             action = 3;
     }
     else if (action == 2)
     {
-        if (PAUSE_SCREEN_DATA.unk_18)
+        if (PAUSE_SCREEN_DATA.textBox != NAV_TEXT_BOX_BOTTOM)
             action = 6;
         else 
             action = 4;

@@ -1,6 +1,7 @@
 #include "data/event_data.h"
 #include "macros.h"
 #include "constants/connection.h"
+#include "constants/menus/pause_screen.h"
 
 const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVENT_END] = {
     [EVENT_NONE] = {
@@ -10,7 +11,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_QUARANTINE_BAY,
+        .navConversation = NAV_CONV_GO_TO_QUARANTINE_BAY,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_0,
         .download = FALSE,
         .skippable = FALSE
@@ -22,7 +23,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_QUARANTINE_BAY_IS_AHEAD,
+        .navConversation = NAV_CONV_QUARANTINE_BAY_IS_AHEAD,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_16,
         .download = FALSE,
         .skippable = FALSE
@@ -34,7 +35,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_3,
+        .navConversation = NAV_CONV_3,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -46,7 +47,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_UNLOCKED_LEVEL_0_HATCHES,
+        .navConversation = NAV_CONV_UNLOCKED_LEVEL_0_HATCHES,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_16,
         .download = FALSE,
         .skippable = FALSE
@@ -58,7 +59,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_MISSILES_DATA_ROOM,
+        .navConversation = NAV_CONV_GO_TO_MISSILES_DATA_ROOM,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_9,
         .download = FALSE,
         .skippable = FALSE
@@ -70,7 +71,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_MISSILES_DATA_ROOM_JUST_AHEAD,
+        .navConversation = NAV_CONV_MISSILES_DATA_ROOM_JUST_AHEAD,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_32,
         .download = FALSE,
         .skippable = TRUE
@@ -82,7 +83,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -94,7 +95,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_7,
+        .navConversation = NAV_CONV_7,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -106,7 +107,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -118,7 +119,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FIND_WAY_TO_ARACHNUS,
+        .navConversation = NAV_CONV_FIND_WAY_TO_ARACHNUS,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_32,
         .download = FALSE,
         .skippable = FALSE
@@ -130,7 +131,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_9,
+        .navConversation = NAV_CONV_9,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -142,7 +143,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_SRX1,
+        .navConversation = NAV_CONV_GO_TO_SRX1,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -154,7 +155,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -166,7 +167,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -178,7 +179,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_CLEAR_ATMOSPHERIC_STABILIZERS,
+        .navConversation = NAV_CONV_CLEAR_ATMOSPHERIC_STABILIZERS,
         .navRoom = NAV_ROOM_SECTOR_1_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -190,7 +191,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_STILL_ONE_ATMOSPHERIC_STABILIZER_LEFT,
+        .navConversation = NAV_CONV_STILL_ONE_ATMOSPHERIC_STABILIZER_LEFT,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -202,7 +203,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -214,7 +215,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_TRO1,
+        .navConversation = NAV_CONV_GO_TO_TRO1,
         .navRoom = NAV_ROOM_SECTOR_1_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -226,7 +227,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FIND_SECURITY_ROOM_AND_DOWNLOAD_BOMBS,
+        .navConversation = NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_BOMBS,
         .navRoom = NAV_ROOM_SECTOR_2_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -238,7 +239,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -250,7 +251,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_LEVEL_1_UNLOCKED_GO_DOWNLOAD_BOMBS,
+        .navConversation = NAV_CONV_LEVEL_1_UNLOCKED_GO_DOWNLOAD_BOMBS,
         .navRoom = NAV_ROOM_SECTOR_2_ROOM_2,
         .download = FALSE,
         .skippable = TRUE
@@ -262,7 +263,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -274,7 +275,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_16,
+        .navConversation = NAV_CONV_16,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -286,7 +287,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 18,
         .yEnd = 12,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -298,7 +299,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -310,7 +311,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -322,7 +323,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -334,7 +335,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_AQA1,
+        .navConversation = NAV_CONV_GO_TO_AQA1,
         .navRoom = NAV_ROOM_SECTOR_2_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -346,7 +347,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_DEFEAT_SERRIS,
+        .navConversation = NAV_CONV_GO_DEFEAT_SERRIS,
         .navRoom = NAV_ROOM_SECTOR_4_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -358,7 +359,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_19,
+        .navConversation = NAV_CONV_19,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -370,7 +371,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_EMPTY,
+        .navConversation = NAV_CONV_EMPTY,
         .navRoom = NAV_ROOM_SECTOR_4_ROOM_2,
         .download = FALSE,
         .skippable = TRUE
@@ -382,7 +383,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -394,7 +395,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -406,7 +407,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_PYR1,
+        .navConversation = NAV_CONV_GO_TO_PYR1,
         .navRoom = NAV_ROOM_SECTOR_4_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -418,7 +419,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FIND_SECURITY_ROOM_AND_DOWNLOAD_SUPER_MISSILES,
+        .navConversation = NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_SUPER_MISSILES,
         .navRoom = NAV_ROOM_SECTOR_3_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -430,7 +431,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -442,7 +443,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_LEVEL_2_UNLOCKED_GO_DOWNLOAD_SUPER_MISSILES,
+        .navConversation = NAV_CONV_LEVEL_2_UNLOCKED_GO_DOWNLOAD_SUPER_MISSILES,
         .navRoom = NAV_ROOM_SECTOR_3_ROOM_2,
         .download = FALSE,
         .skippable = TRUE
@@ -454,7 +455,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -466,7 +467,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_24,
+        .navConversation = NAV_CONV_24,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -478,7 +479,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 11,
         .yEnd = 11,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -490,7 +491,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -502,7 +503,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_NOC1,
+        .navConversation = NAV_CONV_GO_TO_NOC1,
         .navRoom = NAV_ROOM_SECTOR_3_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -514,7 +515,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -526,7 +527,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FEDERATION_MONITOR_SAMUS,
+        .navConversation = NAV_CONV_FEDERATION_MONITOR_SAMUS,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = TRUE
@@ -538,7 +539,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -550,7 +551,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_NOC1_AFTER_FEDERATION,
+        .navConversation = NAV_CONV_GO_TO_NOC1_AFTER_FEDERATION,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = TRUE
@@ -562,7 +563,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -574,7 +575,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_DOWNLOAD_VARIA_SUIT,
+        .navConversation = NAV_CONV_GO_DOWNLOAD_VARIA_SUIT,
         .navRoom = NAV_ROOM_SECTOR_6_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -586,7 +587,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 10,
         .xEnd = 9,
         .yEnd = 11,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -598,7 +599,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -610,7 +611,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_29,
+        .navConversation = NAV_CONV_29,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -622,7 +623,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -634,7 +635,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 16,
         .yEnd = 10,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -646,7 +647,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_ARC1,
+        .navConversation = NAV_CONV_GO_TO_ARC1,
         .navRoom = NAV_ROOM_SECTOR_6_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -658,7 +659,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FIND_SECURITY_ROOM_AND_DOWNLOAD_ICE_MISSILES,
+        .navConversation = NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_ICE_MISSILES,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -670,7 +671,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -682,7 +683,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_LEVEL_3_UNLOCKED_GO_DOWNLOAD_ICE_MISSILES,
+        .navConversation = NAV_CONV_LEVEL_3_UNLOCKED_GO_DOWNLOAD_ICE_MISSILES,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = TRUE
@@ -694,7 +695,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -706,7 +707,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_33,
+        .navConversation = NAV_CONV_33,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -718,7 +719,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_THE_MAIN_BOILER,
+        .navConversation = NAV_CONV_GO_TO_THE_MAIN_BOILER,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -730,7 +731,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -742,7 +743,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_35,
+        .navConversation = NAV_CONV_35,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -754,7 +755,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_THE_HABITATION_DECK,
+        .navConversation = NAV_CONV_GO_TO_THE_HABITATION_DECK,
         .navRoom = NAV_ROOM_SECTOR_3_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -766,7 +767,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_37,
+        .navConversation = NAV_CONV_37,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -778,7 +779,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_ARC2,
+        .navConversation = NAV_CONV_GO_TO_ARC2,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -790,7 +791,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_DOWNLOAD_POWER_BOMBS,
+        .navConversation = NAV_CONV_GO_DOWNLOAD_POWER_BOMBS,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -802,7 +803,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_40,
+        .navConversation = NAV_CONV_40,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -814,7 +815,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 54,
         .yEnd = 11,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -826,7 +827,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -838,7 +839,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_RETURN_TO_YOUR_SHIP,
+        .navConversation = NAV_CONV_RETURN_TO_YOUR_SHIP,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -850,7 +851,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -862,7 +863,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_REACTIVATE_THE_AUXILIARY_POWER_SYSTEM,
+        .navConversation = NAV_CONV_REACTIVATE_THE_AUXILIARY_POWER_SYSTEM,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = TRUE
@@ -874,7 +875,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -886,7 +887,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -898,7 +899,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_43,
+        .navConversation = NAV_CONV_43,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -910,7 +911,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FIND_SOURCE_OF_VEGETATION,
+        .navConversation = NAV_CONV_FIND_SOURCE_OF_VEGETATION,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -922,7 +923,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 10,
         .xEnd = 10,
         .yEnd = 21,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -934,7 +935,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -946,7 +947,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -958,7 +959,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_ARC3,
+        .navConversation = NAV_CONV_GO_TO_ARC3,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -970,7 +971,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_DEFEAT_NIGHTMARE,
+        .navConversation = NAV_CONV_DEFEAT_NIGHTMARE,
         .navRoom = NAV_ROOM_SECTOR_5_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -982,7 +983,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -994,7 +995,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_47,
+        .navConversation = NAV_CONV_47,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = TRUE
@@ -1006,7 +1007,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1018,7 +1019,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_SECRET_MESSAGE,
+        .navConversation = NAV_CONV_SECRET_MESSAGE,
         .navRoom = NAV_ROOM_SECTOR_4_ROOM_2,
         .download = FALSE,
         .skippable = TRUE
@@ -1030,7 +1031,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1042,7 +1043,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = TRUE,
         .skippable = FALSE
@@ -1054,7 +1055,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_NOC2,
+        .navConversation = NAV_CONV_GO_TO_NOC2,
         .navRoom = NAV_ROOM_SECTOR_4_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -1066,7 +1067,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_DEFEAT_BOX_2,
+        .navConversation = NAV_CONV_DEFEAT_BOX_2,
         .navRoom = NAV_ROOM_SECTOR_6_ROOM_2,
         .download = FALSE,
         .skippable = FALSE
@@ -1078,7 +1079,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 15,
         .yEnd = 11,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1090,7 +1091,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 2,
         .xEnd = 16,
         .yEnd = 11,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1102,7 +1103,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1114,7 +1115,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = 22,
         .xEnd = 16,
         .yEnd = 31,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1126,7 +1127,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1138,7 +1139,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1150,7 +1151,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_METROID_BREEDING_PROGRAM,
+        .navConversation = NAV_CONV_METROID_BREEDING_PROGRAM,
         .navRoom = NAV_ROOM_MAIN_DECK_ROOM_66,
         .download = FALSE,
         .skippable = FALSE
@@ -1162,7 +1163,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1174,7 +1175,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_FEDERATION_ON_THEIR_WAY,
+        .navConversation = NAV_CONV_FEDERATION_ON_THEIR_WAY,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -1186,7 +1187,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1198,7 +1199,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_OPERATIONS_ROOM,
+        .navConversation = NAV_CONV_GO_TO_OPERATIONS_ROOM,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = FALSE
@@ -1210,7 +1211,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GO_TO_OPERATIONS_ROOM_2,
+        .navConversation = NAV_CONV_GO_TO_OPERATIONS_ROOM_2,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = TRUE
@@ -1222,7 +1223,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1234,7 +1235,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1246,7 +1247,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_55,
+        .navConversation = NAV_CONV_55,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1258,7 +1259,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_GET_OUT_BEFORE_IMPACT_UNUSED,
+        .navConversation = NAV_CONV_GET_OUT_BEFORE_IMPACT_UNUSED,
         .navRoom = NAV_ROOM_ANY,
         .download = FALSE,
         .skippable = TRUE
@@ -1270,7 +1271,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1282,7 +1283,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1294,7 +1295,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1306,7 +1307,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_NONE,
+        .navConversation = NAV_CONV_NONE,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1318,7 +1319,7 @@ const struct EventLocationAndNavigationInfo sEventLocationAndNavigationInfo[EVEN
         .yStart = UCHAR_MAX,
         .xEnd = UCHAR_MAX,
         .yEnd = UCHAR_MAX,
-        .navConversation = NAV_CONVO_THEY_LENT_ME_A_HAND,
+        .navConversation = NAV_CONV_THEY_LENT_ME_A_HAND,
         .navRoom = NAV_ROOM_NONE,
         .download = FALSE,
         .skippable = FALSE
@@ -1602,7 +1603,7 @@ const u8 sNavigationRoomLocations[NAV_ROOM_COUNT][2] = {
     },
 };
 
-const u8 sNavigationTargetLocationAreas[NAV_TARGET_LOC_END] = {
+const u8 sNavTargetLocationAreas[NAV_TARGET_LOC_COUNT] = {
     [NAV_TARGET_LOC_NONE] = AREA_MAIN_DECK,
     [NAV_TARGET_LOC_OPERATIONS_DECK] = AREA_MAIN_DECK,
     [NAV_TARGET_LOC_DOCKING_BAYS] = AREA_MAIN_DECK,
@@ -1615,52 +1616,52 @@ const u8 sNavigationTargetLocationAreas[NAV_TARGET_LOC_END] = {
     [NAV_TARGET_LOC_SECTOR_3] = AREA_SECTOR_3,
     [NAV_TARGET_LOC_SECTOR_4] = AREA_SECTOR_4,
     [NAV_TARGET_LOC_SECTOR_5] = AREA_SECTOR_5,
-    [NAV_TARGET_LOC_SECTOR_6] = AREA_SECTOR_6,
+    [NAV_TARGET_LOC_SECTOR_6] = AREA_SECTOR_6
 };
 
-const u8 sEvent_576073[AREA_END] = {
-    [AREA_MAIN_DECK] = 0,
-    [AREA_SECTOR_1] = 7,
-    [AREA_SECTOR_2] = 8,
-    [AREA_SECTOR_3] = 9,
-    [AREA_SECTOR_4] = 10,
-    [AREA_SECTOR_5] = 11,
-    [AREA_SECTOR_6] = 12,
-    [AREA_TEST_1] = 0,
-    [AREA_TEST_2] = 0,
-    [AREA_TEST_3] = 0,
+const u8 sSectorNavTargetLocations[AREA_END] = {
+    [AREA_MAIN_DECK] = NAV_TARGET_LOC_NONE,
+    [AREA_SECTOR_1] = NAV_TARGET_LOC_SECTOR_1,
+    [AREA_SECTOR_2] = NAV_TARGET_LOC_SECTOR_2,
+    [AREA_SECTOR_3] = NAV_TARGET_LOC_SECTOR_3,
+    [AREA_SECTOR_4] = NAV_TARGET_LOC_SECTOR_4,
+    [AREA_SECTOR_5] = NAV_TARGET_LOC_SECTOR_5,
+    [AREA_SECTOR_6] = NAV_TARGET_LOC_SECTOR_6,
+    [AREA_TEST_1] = NAV_TARGET_LOC_NONE,
+    [AREA_TEST_2] = NAV_TARGET_LOC_NONE,
+    [AREA_TEST_3] = NAV_TARGET_LOC_NONE
 };
 
-const u8 sEvent_57607D[13] = {
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    0x12,
-    0x0C,
-    0x18,
-    0x06,
-    0x1E,
-    0x00,
+const s8 sBslDiagramSectorAngles[NAV_TARGET_LOC_COUNT] = {
+    [NAV_TARGET_LOC_NONE] = -1,
+    [NAV_TARGET_LOC_OPERATIONS_DECK] = -1,
+    [NAV_TARGET_LOC_DOCKING_BAYS] = -1,
+    [NAV_TARGET_LOC_HABITATION_DECK] = -1,
+    [NAV_TARGET_LOC_MAIN_DECK] = -1,
+    [NAV_TARGET_LOC_REACTOR_SILO] = -1,
+    [NAV_TARGET_LOC_RESTRICTED_LAB] = -1,
+    [NAV_TARGET_LOC_SECTOR_1] = (BSL_DIAGRAM_ANGLES / 6) * 3,
+    [NAV_TARGET_LOC_SECTOR_2] = (BSL_DIAGRAM_ANGLES / 6) * 2,
+    [NAV_TARGET_LOC_SECTOR_3] = (BSL_DIAGRAM_ANGLES / 6) * 4,
+    [NAV_TARGET_LOC_SECTOR_4] = (BSL_DIAGRAM_ANGLES / 6) * 1,
+    [NAV_TARGET_LOC_SECTOR_5] = (BSL_DIAGRAM_ANGLES / 6) * 5,
+    [NAV_TARGET_LOC_SECTOR_6] = (BSL_DIAGRAM_ANGLES / 6) * 0,
 };
 
-const u8 sEvent_57608A[13] = {
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    UCHAR_MAX,
-    0x12,
-    0x18,
-    0x0C,
-    0x1E,
-    0x06,
-    0x00,
+const s8 sBslDiagramTargetAngles[NAV_TARGET_LOC_COUNT] = {
+    [NAV_TARGET_LOC_NONE] = -1,
+    [NAV_TARGET_LOC_OPERATIONS_DECK] = -1,
+    [NAV_TARGET_LOC_DOCKING_BAYS] = -1,
+    [NAV_TARGET_LOC_HABITATION_DECK] = -1,
+    [NAV_TARGET_LOC_MAIN_DECK] = -1,
+    [NAV_TARGET_LOC_REACTOR_SILO] = -1,
+    [NAV_TARGET_LOC_RESTRICTED_LAB] = -1,
+    [NAV_TARGET_LOC_SECTOR_1] = (BSL_DIAGRAM_ANGLES / 6) * 3,
+    [NAV_TARGET_LOC_SECTOR_2] = (BSL_DIAGRAM_ANGLES / 6) * 4,
+    [NAV_TARGET_LOC_SECTOR_3] = (BSL_DIAGRAM_ANGLES / 6) * 2,
+    [NAV_TARGET_LOC_SECTOR_4] = (BSL_DIAGRAM_ANGLES / 6) * 5,
+    [NAV_TARGET_LOC_SECTOR_5] = (BSL_DIAGRAM_ANGLES / 6) * 1,
+    [NAV_TARGET_LOC_SECTOR_6] = (BSL_DIAGRAM_ANGLES / 6) * 0,
 };
 
 // TODO: Use enum for cutscene 

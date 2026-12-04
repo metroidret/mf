@@ -26105,44 +26105,188 @@
     "size": 4
   },
   {
-    "path": "Blob_5760e8_576142.bin",
-    "count": "0x5A",
+    "path": "menus/pause_screen/nav_pop_up_geron.pal",
+    "count": "0x10",
     "addr": {
-      "us": "0x5760E8"
+      "us": "0x576804"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_576217_576234.bin",
-    "count": "0x1D",
+    "path": "menus/pause_screen/nav_pop_up_geron_anim_colors.pal",
+    "count": "0x10",
     "addr": {
-      "us": "0x576217"
+      "us": "0x576824"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_5766D4_5766e0.bin",
-    "count": "0xC",
+    "path": "menus/pause_screen/nav_pop_up_yellow_x_parasite.pal",
+    "count": "0x10",
     "addr": {
-      "us": "5766D4"
+      "us": "0x576844"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_5766e4_5767f0.bin",
-    "count": "0x10C",
+    "path": "menus/pause_screen/nav_pop_up_yellow_x_parasite_anim_colors.pal",
+    "count": "0x10",
     "addr": {
-      "us": "5766E4"
+      "us": "0x576864"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_576802_581510.bin",
-    "count": "0xAD0E",
+    "path": "menus/pause_screen/nav_pop_up_animals.pal",
+    "count": "0x10",
     "addr": {
-      "us": "576802"
+      "us": "0x576884"
     },
-    "size": 1
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_animals_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768A4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_blue_x_parasite.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768C4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_blue_x_parasite_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768E4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_geron.gfx.lz",
+    "count": "0x1C8",
+    "addr": {
+      "us": "0x576904"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_x_parasite.gfx.lz",
+    "count": "0x5CB",
+    "addr": {
+      "us": "0x577024"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_animals.gfx.lz",
+    "count": "0xD1D",
+    "addr": {
+      "us": "0x578750"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/minimap_normal_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BCD4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/minimap_hidden_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BCF4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/minimap_unused_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BD14"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_conv_room_animated.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x57BD34"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_conv_ship_animated.pal",
+    "count": "0x80",
+    "addr": {
+      "us": "0x57BDB4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x57BEC4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up.gfx.lz",
+    "count": "0xEF7",
+    "addr": {
+      "us": "0x57C0C4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_1.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x57FCA0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_2.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x580238"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_3.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x5807D0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_4.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x580D68"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/bsl_diagram_target.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x581300"
+    },
+    "size": 2
   },
   {
     "path": "Blob_58217b_58225c.bin",
@@ -28761,10 +28905,10 @@
     "size": 1
   },
   {
-    "path": "Blob_79c170_79c27c.bin",
-    "count": "0x10C",
+    "path": "Blob_79c225_79c27c.bin",
+    "count": "0x57",
     "addr": {
-      "us": "0x79C170"
+      "us": "0x79C225"
     },
     "size": 1
   },

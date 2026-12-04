@@ -8173,7 +8173,7 @@ void NewFileIntroProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
     {
         pOam->xPosition = 290;
     }
-    else if (*CUTSCENE_DATA.pText != CHAR_NEW_LINE)
+    else if (*CUTSCENE_DATA.pText != CHAR_NEWLINE)
     {
         if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
         {

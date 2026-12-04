@@ -67,6 +67,8 @@ SECTIONS {
         . = 0x00000049; gLastElevatorUsed = .;
         . = 0x0000004a; gCurrentEventBasedEffect = .;
         . = 0x0000004b; gQueuedEventBasedEffect = .;
+        . = 0x0000004c; gNavTargetLocation = .;
+        . = 0x0000004d; gNavTargetArea = .;
         . = 0x0000004e; gScreenShakeXOffset = .;
         . = 0x0000004f; gScreenShakeYOffset = .;
         . = 0x00000050; gUnk_3000050 = .;
@@ -151,7 +153,7 @@ SECTIONS {
         . = 0x00000b85; gUnk_3000b85 = .;
         . = 0x00000b86; gPreviousArea = .;
         . = 0x00000b87; gEventCounter = .;
-        . = 0x00000b88; gPreviousNavigationConversation = .;
+        . = 0x00000b88; gPreviousNavConversation = .;
         . = 0x00000b89; gPreviousCutscene = .;
         . = 0x00000b8a; gRoomEventTrigger = .;
         . = 0x00000b8b; gIsLoadingFile = .;
@@ -484,9 +486,8 @@ SECTIONS {
         src/menus/pause_screen_map.o(.text);
         src/menus/pause_screen.o(.text);
         src/text.o(.text);
-
-        asm/disasm_0x08079afc.o(.text);
-
+        src/nav_conversation.o(.text);
+        src/nav_conversation_graphics.o(.text);
         src/menus/pause_debug.o(.text);
 
         asm/disasm_0x0807e678.o(.text);
@@ -1084,6 +1085,8 @@ SECTIONS {
         src/data/menus/pause_screen_data.o(.rodata);
         src/data/event_data.o(.rodata);
         src/data/menus/pause_screen_misc_data.o(.rodata);
+        src/data/nav_conversation_data.o(.rodata);
+        src/data/menus/pause_debug_data.o(.rodata);
         src/data/sram_pointers.o(.rodata);
         src/data/projectile_data.o(.rodata);
         src/data/menus/title_screen.o(.rodata);
@@ -1107,6 +1110,7 @@ SECTIONS {
         src/minimap.o(.data);
         src/menus/pause_screen.o(.data);
         src/text.o(.data);
+        src/nav_conversation_graphics.o(.data);
         src/projectile.o(.data);
         src/new_file_intro.o(.data);
         src/menus/game_over.o(.data);

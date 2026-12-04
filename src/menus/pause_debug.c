@@ -4,8 +4,9 @@
 #include "macros.h"
 #include "event.h"
 
-#include "data/menus/pause_screen_misc_data.h"
 #include "data/event_data.h"
+#include "data/menus/pause_debug_data.h"
+#include "data/menus/pause_screen_misc_data.h"
 
 #include "constants/menus/pause_debug.h"
 #include "constants/connection.h"
@@ -30,7 +31,7 @@ void PauseDebugHandler(void)
 {
     if (gChangedInput & (KEY_B | KEY_L | KEY_R) && !PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
     {
-        PAUSE_SCREEN_DATA.unk_28.unk_0 = 0x7;
+        PAUSE_SCREEN_SUB_STATE.state = 0x7;
         PAUSE_SCREEN_DATA.timer = 0;
         PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = FALSE;
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_NONE;
@@ -40,11 +41,15 @@ void PauseDebugHandler(void)
     if (gChangedInput != 0)
         PauseDebugModifyValues();
 
-    if (PAUSE_SCREEN_DATA.unk_284 != gInGameTimer.minutes)
+#ifndef BUGFIX
+    // OVERSIGHT: In-game time does not advance on the pause screen
+    if (PAUSE_SCREEN_DATA.lastDrawnIgtMinutes != gInGameTimer.minutes)
         PauseDebugDrawIgt();
 
+    // BUG: If opened on frame 0, the colon will not be drawn
     if (gInGameTimer.frames == 0)
         unk_7e224();
+#endif
 }
 
 // BUG: return type should be void
@@ -947,7 +952,7 @@ void PauseDebugDrawIgt(void)
         dst[position] = 0x3080 + gInGameTimer.minutes / power % 10;
     }
 
-    PAUSE_SCREEN_DATA.unk_284 = gInGameTimer.minutes;
+    PAUSE_SCREEN_DATA.lastDrawnIgtMinutes = gInGameTimer.minutes;
 }
 
 /**
@@ -960,7 +965,8 @@ void unk_7e224(void)
     u32 position;
 
     dst = VRAM_BASE + 0xC800;
-    position = PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_IN_GAME_TIME) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_IN_GAME_TIME) + 3;
+    position = PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_IN_GAME_TIME) * HALF_BLOCK_SIZE +
+        PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_IN_GAME_TIME) + 3;
 
     if (MOD_AND(gInGameTimer.seconds, 2))
         dst[position] = 0x308C;

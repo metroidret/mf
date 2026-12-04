@@ -9,12 +9,14 @@
 
 #include "data/menus/pause_screen_data.h"
 #include "data/menus/pause_screen_misc_data.h"
+#include "data/nav_conversation_data.h"
 
 #include "constants/audio.h"
 #include "constants/event.h"
 #include "constants/game_state.h"
 #include "constants/menus/pause_screen.h"
 #include "constants/minimap.h"
+#include "constants/navigation.h"
 #include "constants/samus.h"
 
 #include "structs/connection.h"
@@ -38,11 +40,8 @@ static const u32* sMinimapData[MINIMAP_COUNT] = {
     [MINIMAP_BLANK] = sBlankMinimap
 };
 
-static struct PSD_28 sUnk_79be88 = {
-    .unk_0 = 0,
-    .unk_1 = 0,
-    .unk_2 = 0,
-    .unk_3 = 0,
+static struct PauseScreenSubState sPauseScreenSubState_Empty = {
+    .state = 0
 };
 
 static u8 sPauseScreenIgtAndTanksOamInfo[TANK_NUM_COUNT + 1][PAUSE_OAM_INFO_COUNT] = {
@@ -251,26 +250,6 @@ static const struct FrameData* sPauseScreenOamPointers[PAUSE_OAM_ID_COUNT] = {
     [PAUSE_OAM_ID_BSL_DIAGRAM_350_DEGREES] = sPauseScreenOam_BslDiagram350Degrees,
 };
 
-static u16** sNavConversationTextPointers[LANGUAGE_COUNT] = {
-    [LANGUAGE_JAPANESE] = (u16**)0x879CE10,
-    [LANGUAGE_HIRAGANA] = (u16**)0x879D194,
-    [LANGUAGE_ENGLISH] = (u16**)0x879D50C,
-    [LANGUAGE_GERMAN] = (u16**)0x879D890,
-    [LANGUAGE_FRENCH] = (u16**)0x879DC14,
-    [LANGUAGE_ITALIAN] = (u16**)0x879DF98,
-    [LANGUAGE_SPANISH] = (u16**)0x879E31C
-};
-
-static u16** sPauseScreenTextPointers[LANGUAGE_COUNT] = {
-    [LANGUAGE_JAPANESE] = (u16**)0x879CFD8,
-    [LANGUAGE_HIRAGANA] = (u16**)0x879D35C,
-    [LANGUAGE_ENGLISH] = (u16**)0x879D6D4,
-    [LANGUAGE_GERMAN] = (u16**)0x879DA58,
-    [LANGUAGE_FRENCH] = (u16**)0x879DDDC,
-    [LANGUAGE_ITALIAN] = (u16**)0x879E160,
-    [LANGUAGE_SPANISH] = (u16**)0x879E4E4
-};
-
 /**
  * @brief 765f8 | 2ac | Main handler for the pause screen
  * 
@@ -279,7 +258,7 @@ static u16** sPauseScreenTextPointers[LANGUAGE_COUNT] = {
 bools32 PauseScreenHandler(void)
 {
     bools32 leaving;
-    s32 unk_0;
+    s32 screenType;
     s32 evaDiff;
 
     gNextOamSlot = 0;
@@ -292,8 +271,8 @@ bools32 PauseScreenHandler(void)
             break;
 
         case 1:
-            unk_0 = PAUSE_SCREEN_DATA.unk_0;
-            if (unk_0 != 0)
+            screenType = PAUSE_SCREEN_DATA.screenType;
+            if (screenType != PAUSE_SCREEN_TYPE_NORMAL)
             {
                 if (gPauseScreenFlag == 4)
                 {
@@ -345,7 +324,7 @@ bools32 PauseScreenHandler(void)
                 if (gWrittenToBldy > 4)
                     gWrittenToBldy -= 4;
                 else
-                    gWrittenToBldy = unk_0;
+                    gWrittenToBldy = 0;
             }
             else
             {
@@ -358,7 +337,7 @@ bools32 PauseScreenHandler(void)
         case 2:
             if (PauseScreenCallCurrentHandler())
             {
-                if (PAUSE_SCREEN_DATA.unk_0 != 0)
+                if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
                 {
                     WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET |
                         BLDCNT_ALPHA_BLENDING_EFFECT | BLDCNT_SCREEN_SECOND_TARGET);
@@ -376,15 +355,15 @@ bools32 PauseScreenHandler(void)
                 gUnk_3000b85++;
             }
 
-            if (PAUSE_SCREEN_DATA.unk_264 == 0)
+            if (!PAUSE_SCREEN_DATA.closeUpActive)
             {
-                unk_7c440();
-                unk_7cfb0();
+                NavConversationUpdateAnimatedPalettes();
+                NavConversationUpdateBslDiagram();
             }
             break;
 
         case 3:
-            if (PAUSE_SCREEN_DATA.unk_0 != 0)
+            if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
             {
                 if (gPauseScreenFlag == 4)
                     evaDiff = 1;
@@ -527,23 +506,23 @@ bools32 PauseScreenInit(void)
     PAUSE_SCREEN_DATA.mapX = gMinimapX;
     PAUSE_SCREEN_DATA.mapY = gMinimapY;
     PAUSE_SCREEN_DATA.enableDebug = FALSE;
-    PAUSE_SCREEN_DATA.unk_0 = 1;
+    PAUSE_SCREEN_DATA.screenType = PAUSE_SCREEN_TYPE_NAV_ROOM;
 
     if (gPauseScreenFlag == 3)
     {
         if (gCurrentArea == AREA_MAIN_DECK && gCurrentRoom == 0)
         {
-            PAUSE_SCREEN_DATA.unk_0 = 2;
+            PAUSE_SCREEN_DATA.screenType = PAUSE_SCREEN_TYPE_NAV_SHIP;
         }
     }
     else if (gPauseScreenFlag == 1)
     {
-        PAUSE_SCREEN_DATA.unk_0 = 2;
+        PAUSE_SCREEN_DATA.screenType = PAUSE_SCREEN_TYPE_NAV_SHIP;
         unk_36c4();
     }
     else if (gPauseScreenFlag != 4)
     {        
-        PAUSE_SCREEN_DATA.unk_0 = 0;
+        PAUSE_SCREEN_DATA.screenType = PAUSE_SCREEN_TYPE_NORMAL;
     }
 
     DMA3_COPY_16(sMinimapTilesPal, PALRAM_BASE, 3 * PAL_ROW);
@@ -553,12 +532,12 @@ bools32 PauseScreenInit(void)
 
     DMA3_COPY_16(sPauseScreenObjPal_565b48, PALRAM_OBJ, COLORS_IN_PAL);
 
-    if (PAUSE_SCREEN_DATA.unk_0 == 0)
+    if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NORMAL)
     {
         CallLZ77UncompVram(sPauseScreenBgGfx, VRAM_BASE);
         DMA3_COPY_16(sPauseScreenBgPal_565808, PALRAM_BASE + 3 * PAL_ROW_SIZE, 13 * PAL_ROW);
     }
-    else if (PAUSE_SCREEN_DATA.unk_0 == 1)
+    else if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NAV_ROOM)
     {
         CallLZ77UncompVram(sNavConversationRoomGfx, VRAM_BASE);
 
@@ -579,7 +558,7 @@ bools32 PauseScreenInit(void)
         CallLZ77UncompVram(sNavConversationShipGfx, VRAM_BASE);
     }
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         DMA3_COPY_16(VRAM_BASE + 0x9800, VRAM_BASE + 0x9400, 0x200);
         DMA3_COPY_16(sPauseScreenBgPal_5659a8, PALRAM_BASE + 3 * PAL_ROW_SIZE, 13 * PAL_ROW);
@@ -602,7 +581,7 @@ bools32 PauseScreenInit(void)
 
     DMA3_COPY_16(gPauseScreenBg0, VRAM_BASE + 0xC000, ARRAY_SIZE(gPauseScreenBg0));
     
-    if (PAUSE_SCREEN_DATA.unk_0 == 0)
+    if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NORMAL)
     {
         if (PAUSE_SCREEN_DATA.enableDebug)
             CallLZ77UncompVram(sPauseDebugTilemap, gMinimapData);
@@ -611,7 +590,7 @@ bools32 PauseScreenInit(void)
 
         DMA3_COPY_16(gMinimapData, VRAM_BASE + 0xC800, MINIMAP_SIZE);
     }
-    else if (PAUSE_SCREEN_DATA.unk_0 == 1)
+    else if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NAV_ROOM)
     {
         CallLZ77UncompVram(sNavConversationRoomTilemap, gMinimapData);
         DMA3_COPY_16(gMinimapData, VRAM_BASE + 0xD800, MINIMAP_SIZE);
@@ -622,7 +601,7 @@ bools32 PauseScreenInit(void)
         DMA3_COPY_16(gMinimapData, VRAM_BASE + 0xD800, MINIMAP_SIZE);
     }
 
-    if (PAUSE_SCREEN_DATA.unk_0 == 0)
+    if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NORMAL)
     {
         CallLZ77UncompVram(sMapScreenOutlineTilemap, gMinimapData);
         DMA3_COPY_16(gMinimapData, VRAM_BASE + 0xD000, MINIMAP_SIZE);
@@ -647,31 +626,31 @@ bools32 PauseScreenInit(void)
     }
 
     PAUSE_SCREEN_DATA.subMenuStage = 0;
-    PAUSE_SCREEN_DATA.unk_9 = 0;
+    PAUSE_SCREEN_DATA.scrollToTargetStage = 0;
     PAUSE_SCREEN_DATA.timer = 0;
-    PAUSE_SCREEN_DATA.unk_8 = 0;
-    PAUSE_SCREEN_DATA.unk_28 = sUnk_79be88;
+    PAUSE_SCREEN_DATA.scrollToTargetTimer = 0;
+    PAUSE_SCREEN_SUB_STATE = sPauseScreenSubState_Empty;
     gBackgroundPositions.bg[1].y = 0x100;
-    PAUSE_SCREEN_DATA.unk_1 = 3;
+    PAUSE_SCREEN_DATA.objectiveTextBoxStage = 3;
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
-        PAUSE_SCREEN_DATA.unk_1 = 1;
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
+        PAUSE_SCREEN_DATA.objectiveTextBoxStage = 1;
     else if (gPauseScreenFlag == 2)
-        PAUSE_SCREEN_DATA.unk_1 = 0;
+        PAUSE_SCREEN_DATA.objectiveTextBoxStage = 0;
     else
-        PAUSE_SCREEN_DATA.unk_1 = 2;
+        PAUSE_SCREEN_DATA.objectiveTextBoxStage = 2;
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         if (EventCheckSetNavigationRoomEvent())
         {
-            PAUSE_SCREEN_DATA.unk_28.unk_0 = 4;
+            PAUSE_SCREEN_SUB_STATE.state = 4;
             MinimapGetData(gCurrentArea, gMinimapData_Visited);
             MinimapSetVisitedTilesAndCollectedItems(gCurrentArea);
         }
         else
         {
-            PAUSE_SCREEN_DATA.unk_28.unk_0 = 0xA;
+            PAUSE_SCREEN_SUB_STATE.state = 0xA;
         }
 
         if (gEventCounter < EVENT_RESTRICTED_LABORATORY_EXPLOSION)
@@ -685,16 +664,16 @@ bools32 PauseScreenInit(void)
     else
         StatusScreenDrawEverything();
 
-    unk_75988(0);
+    unk_75988(FALSE);
     ProcessPauseScreenText();
     ProcessEasySleepText();
     PauseScreenSetupOam();
 
-    NavigationConversationGetCurrentConversation();
-    NavigationConversationLoadPopUpGraphics();
-    NavigationConversationLoadSpecialGraphics();
+    NavConversationGetCurrentConversation();
+    NavConversationLoadPopUpGraphics();
+    NavConversationLoadCloseUpGraphics();
     PauseScreenUpdateObjectiveTextBox(UCHAR_MAX);
-    unk_7ce6c();
+    NavConversationInitBslDiagram();
 
     WRITE_16(REG_BG0HOFS, gBackgroundPositions.bg[0].x);
     WRITE_16(REG_BG0VOFS, gBackgroundPositions.bg[0].y);
@@ -709,7 +688,7 @@ bools32 PauseScreenInit(void)
     gWrittenToBldalpha_Evb = 0;
     gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         gWrittenToBldalpha_Evb = 0;
         gWrittenToBldalpha_Eva = 0;
@@ -726,7 +705,7 @@ bools32 PauseScreenInit(void)
 
     WRITE_16(REG_WIN0H, SCREEN_SIZE_X);
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         WRITE_8(REG_WINOUT, WIN0_BG0 | WIN0_BG1 | WIN0_BG2 | WIN0_OBJ | WIN0_COLOR_EFFECT);
         WRITE_8(REG_WININ + 1, WIN0_ALL);
@@ -739,7 +718,7 @@ bools32 PauseScreenInit(void)
 
     WRITE_8(REG_WININ, WIN0_ALL);
 
-    if (PAUSE_SCREEN_DATA.unk_28.unk_0 != 1)
+    if (PAUSE_SCREEN_SUB_STATE.state != 1)
         i = SCREEN_SIZE_Y;
     else
         i = 0;
@@ -750,7 +729,7 @@ bools32 PauseScreenInit(void)
     gWrittenToMosaic_L = 0;
     WRITE_16(REG_MOSAIC, 0);
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         WRITE_16(REG_BG1CNT, CREATE_BGCNT(0, 27, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
         WRITE_16(REG_BG3CNT, CREATE_BGCNT(2, 28, BGCNT_HIGH_MID_PRIORITY, 3) | BGCNT_MOSAIC);
@@ -807,12 +786,12 @@ bools32 PauseScreenCallCurrentHandler(void)
 
     close = FALSE;
 
-    if (PAUSE_SCREEN_DATA.unk_28.unk_0 != 2 && PAUSE_SCREEN_DATA.unk_28.unk_0 != 3)
+    if (PAUSE_SCREEN_SUB_STATE.state != 2 && PAUSE_SCREEN_SUB_STATE.state != 3)
         CheckForMaintainedInput();
     
     APPLY_DELTA_TIME_INC(PAUSE_SCREEN_DATA.timer);
 
-    switch (PAUSE_SCREEN_DATA.unk_28.unk_0)
+    switch (PAUSE_SCREEN_SUB_STATE.state)
     {
         case 0:
             if (gChangedInput & (gButtonAssignments.pause | KEY_B))
@@ -838,33 +817,33 @@ bools32 PauseScreenCallCurrentHandler(void)
             break;
         
         case 3:
-            if (PAUSE_SCREEN_DATA.unk_264 != 0)
+            if (PAUSE_SCREEN_DATA.closeUpActive)
             {
-                unk_7c630();
+                NavConversationCloseUpHandler();
             }
             else
             {
-                NavigationConversationUpdatePopUp();
+                NavConversationCallPopUpHandler();
                 
-                if (NavigationConversationHandler() != 0)
-                    PAUSE_SCREEN_DATA.unk_28.unk_0 = 9;
+                if (NavConversationHandler())
+                    PAUSE_SCREEN_SUB_STATE.state = 9;
             }
             break;
         
         case 4:
             if (PauseScreenMapDownload())
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 8;
+                PAUSE_SCREEN_SUB_STATE.state = 8;
             break;
         
         case 5:
             if (EasySleepMenuHandler() != 0)
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 0xC;
+                PAUSE_SCREEN_SUB_STATE.state = 0xC;
             break;
         
         case 6:
             if (PauseDebugScreenAppearing())
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 1;
+                PAUSE_SCREEN_SUB_STATE.state = 1;
                 PAUSE_SCREEN_DATA.subMenuStage = 0;
                 PAUSE_SCREEN_DATA.timer = 0;
             }
@@ -873,7 +852,7 @@ bools32 PauseScreenCallCurrentHandler(void)
         case 7:
             if (PauseDebugWindowDisappearing())
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 0;
+                PAUSE_SCREEN_SUB_STATE.state = 0;
                 PAUSE_SCREEN_DATA.subMenuStage = 0;
                 PAUSE_SCREEN_DATA.timer = 0;
             }
@@ -881,29 +860,29 @@ bools32 PauseScreenCallCurrentHandler(void)
         
         case 8:
         case 10:
-            PAUSE_SCREEN_DATA.unk_28.unk_0 = 3;
-            PAUSE_SCREEN_DATA.unk_C = 0;
-            PAUSE_SCREEN_DATA.unk_E[0] = 0;
-            PAUSE_SCREEN_DATA.unk_E[1] = 0;
-            PAUSE_SCREEN_DATA.unk_E[2] = 0;
-            PAUSE_SCREEN_DATA.unk_E[3] = 0;
-            PAUSE_SCREEN_DATA.unk_8 = 0;
-            PAUSE_SCREEN_DATA.unk_9 = 0;
-            PAUSE_SCREEN_DATA.unk_A = 0;
-            PAUSE_SCREEN_DATA.unk_B = 0;
+            PAUSE_SCREEN_SUB_STATE.state = 3;
+            PAUSE_SCREEN_DATA.textCharIndex = 0;
+            PAUSE_SCREEN_DATA.textWork[0][0] = 0;
+            PAUSE_SCREEN_DATA.textWork[0][1] = 0;
+            PAUSE_SCREEN_DATA.textWork[1][0] = 0;
+            PAUSE_SCREEN_DATA.textWork[1][1] = 0;
+            PAUSE_SCREEN_DATA.scrollToTargetTimer = 0;
+            PAUSE_SCREEN_DATA.scrollToTargetStage = 0;
+            PAUSE_SCREEN_DATA.popUpTimer = 0;
+            PAUSE_SCREEN_DATA.popUpStage = 0;
             
             PAUSE_SCREEN_DATA.subMenuStage = 0;
             PAUSE_SCREEN_DATA.timer = 0;
             break;
         
         case 9:
-            if (PAUSE_SCREEN_DATA.unk_0 != 0)
+            if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 2;
+                PAUSE_SCREEN_SUB_STATE.state = 2;
             }
             else
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 0;
+                PAUSE_SCREEN_SUB_STATE.state = 0;
                 PauseScreenUpdateObjectiveTextBox(4);
             }
             break;
@@ -911,7 +890,7 @@ bools32 PauseScreenCallCurrentHandler(void)
         case 11:
             if (PauseScreenEasySleepMenuInit())
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 5;
+                PAUSE_SCREEN_SUB_STATE.state = 5;
                 PAUSE_SCREEN_DATA.subMenuStage = 0;
                 PAUSE_SCREEN_DATA.timer = 0;
             }
@@ -920,7 +899,7 @@ bools32 PauseScreenCallCurrentHandler(void)
         case 12:
             if (PauseScreenEasySleepMenuQuit())
             {
-                PAUSE_SCREEN_DATA.unk_28.unk_0 = 0;
+                PAUSE_SCREEN_SUB_STATE.state = 0;
                 PAUSE_SCREEN_DATA.subMenuStage = 0;
                 PAUSE_SCREEN_DATA.timer = 0;
             }
@@ -1355,12 +1334,12 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
 
     update = 0;
     
-    switch (PAUSE_SCREEN_DATA.unk_1)
+    switch (PAUSE_SCREEN_DATA.objectiveTextBoxStage)
     {
         case 0:
             update = 5;
             DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-            PAUSE_SCREEN_DATA.unk_1 = 8;
+            PAUSE_SCREEN_DATA.objectiveTextBoxStage = 8;
             break;
 
         case 3:
@@ -1368,7 +1347,7 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_OBJECTIVE].currentAnimationFrame = 9;
             PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_OBJECTIVE_TEXT_BOX_BACKGROUND].currentAnimationFrame = 9;
             DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-            PAUSE_SCREEN_DATA.unk_1 = 4;
+            PAUSE_SCREEN_DATA.objectiveTextBoxStage = 4;
             break;
 
         case 4:
@@ -1376,19 +1355,19 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             {
                 update = 2;
                 PAUSE_SCREEN_DATA.dispcnt ^= DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 5;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 5;
             }
             else if (action == 3)
             {
                 update = 2;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 6;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 6;
             }
             else if (action == 5)
             {
                 update = 3;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 6;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 6;
             }
             break;
 
@@ -1397,12 +1376,12 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             {
                 update = 1;
                 PAUSE_SCREEN_DATA.dispcnt |= DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 4;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 4;
                 SoundPlay(SOUND_203);
             }
             else if (action == 3)
             {
-                PAUSE_SCREEN_DATA.unk_1 = 7;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 7;
             }
             break;
 
@@ -1412,7 +1391,7 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
                 update = 1;
                 PAUSE_SCREEN_DATA.dispcnt |= DCNT_BG0;
                 DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-                PAUSE_SCREEN_DATA.unk_1 = 4;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 4;
             }
             break;
 
@@ -1421,7 +1400,7 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             {
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
                 DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-                PAUSE_SCREEN_DATA.unk_1 = 5;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 5;
             }
             break;
 
@@ -1430,14 +1409,14 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             {
                 update = 4;
                 PAUSE_SCREEN_DATA.dispcnt |= DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 9;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 9;
                 SoundPlay(SOUND_203);
             }
             else if (action == 3 || action == 5)
             {
                 update = 6;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 0xB;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 0xB;
             }
             break;
 
@@ -1446,19 +1425,19 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
             {
                 update = 5;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 8;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 8;
             }
             else if (action == 3)
             {
                 update = 6;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 0xA;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 0xA;
             }
             else if (action == 5)
             {
                 update = 6;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
-                PAUSE_SCREEN_DATA.unk_1 = 0xA;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 0xA;
             }
             break;
 
@@ -1468,7 +1447,7 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
                 update = 4;
                 PAUSE_SCREEN_DATA.dispcnt |= DCNT_BG0;
                 DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-                PAUSE_SCREEN_DATA.unk_1 = 9;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 9;
             }
             break;
 
@@ -1478,7 +1457,7 @@ void PauseScreenUpdateObjectiveTextBox(u8 action)
                 update = 5;
                 PAUSE_SCREEN_DATA.dispcnt &= ~DCNT_BG0;
                 DmaTransfer(3, EWRAM_BASE + 0xC000, VRAM_BASE + 0x7000, 0x1000, 16);
-                PAUSE_SCREEN_DATA.unk_1 = 8;
+                PAUSE_SCREEN_DATA.objectiveTextBoxStage = 8;
             }
             break;
     }
@@ -1589,7 +1568,7 @@ void PauseScreenMapUpdateArrowsAndBlinkingSquare(void)
     if (gPauseScreenFlag != 2)
         return;
 
-    if (PAUSE_SCREEN_DATA.unk_28.unk_0 != 0)
+    if (PAUSE_SCREEN_SUB_STATE.state != 0)
     {
         PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[0][PAUSE_OAM_INDEX]].xPosition = 0x100;
         PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[1][PAUSE_OAM_INDEX]].xPosition = 0x100;
@@ -1599,19 +1578,19 @@ void PauseScreenMapUpdateArrowsAndBlinkingSquare(void)
     }
 
     PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[0][PAUSE_OAM_INDEX]].xPosition =
-        PAUSE_SCREEN_DATA.unk_25A - PAUSE_SCREEN_DATA.mapViewX > 13 ?
+        PAUSE_SCREEN_DATA.mapRightEdge - PAUSE_SCREEN_DATA.mapViewX > 13 ?
         sPauseScreenMapArrowOamInfo[0][PAUSE_OAM_X_POSITION] : 0x100;
 
     PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[1][PAUSE_OAM_INDEX]].xPosition =
-        PAUSE_SCREEN_DATA.mapViewX - PAUSE_SCREEN_DATA.unk_25B > 14 ?
+        PAUSE_SCREEN_DATA.mapViewX - PAUSE_SCREEN_DATA.mapLeftEdge > 14 ?
         sPauseScreenMapArrowOamInfo[1][PAUSE_OAM_X_POSITION] : 0x100;
 
     PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[2][PAUSE_OAM_INDEX]].xPosition =
-        PAUSE_SCREEN_DATA.mapViewY - PAUSE_SCREEN_DATA.unk_25C > 8 ?
+        PAUSE_SCREEN_DATA.mapViewY - PAUSE_SCREEN_DATA.mapTopEdge > 8 ?
         sPauseScreenMapArrowOamInfo[2][PAUSE_OAM_X_POSITION] : 0x100;
 
     PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[3][PAUSE_OAM_INDEX]].xPosition =
-        PAUSE_SCREEN_DATA.unk_25D - PAUSE_SCREEN_DATA.mapViewY > 8 ?
+        PAUSE_SCREEN_DATA.mapBottomEdge - PAUSE_SCREEN_DATA.mapViewY > 8 ?
         sPauseScreenMapArrowOamInfo[3][PAUSE_OAM_X_POSITION] : 0x100;
 }
 
@@ -1634,7 +1613,7 @@ void PauseScreenMapDrawSpecialOam(u8 action)
     switch (action)
     {
         case 0:
-            priority = PAUSE_SCREEN_DATA.unk_0 != 0 ? 1 : 3;
+            priority = PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL ? 1 : 3;
 
             for (i = 0; i < ARRAY_SIZE(sPauseScreenSecurityLevelOamInfo); i++)
             {
@@ -1675,19 +1654,19 @@ void PauseScreenMapDrawSpecialOam(u8 action)
     if (gGameCompletion.completedGame == 0)
         i = TRUE;
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
         i = TRUE;
 
     if (i)
     {
-        PAUSE_SCREEN_DATA.unk_274 = 0;
+        PAUSE_SCREEN_DATA.tankDisplayMode = 0;
         return;
     }
 
     if (action != 0)
         return;
 
-    i = PAUSE_SCREEN_DATA.unk_0 != 0 ? 1 : 3;
+    i = PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL ? 1 : 3;
 
     PauseScreenMapCountTanks();
     PauseScreenMapDrawIgtAndTanks(FALSE);
@@ -1739,13 +1718,13 @@ void PauseScreenSetupOam(void)
 {
     s32 i;
 
-    PAUSE_SCREEN_DATA.unk_C = 0;
-    PAUSE_SCREEN_DATA.unk_E[0] = 0;
-    PAUSE_SCREEN_DATA.unk_E[1] = 0;
-    PAUSE_SCREEN_DATA.unk_E[2] = 0;
-    PAUSE_SCREEN_DATA.unk_E[3] = 0;
-    PAUSE_SCREEN_DATA.unk_17 = 0;
-    PAUSE_SCREEN_DATA.unk_18 = 0;
+    PAUSE_SCREEN_DATA.textCharIndex = 0;
+    PAUSE_SCREEN_DATA.textWork[0][0] = 0;
+    PAUSE_SCREEN_DATA.textWork[0][1] = 0;
+    PAUSE_SCREEN_DATA.textWork[1][0] = 0;
+    PAUSE_SCREEN_DATA.textWork[1][1] = 0;
+    PAUSE_SCREEN_DATA.navSpeaker = NAV_SPEAKER_ADAM;
+    PAUSE_SCREEN_DATA.textBox = NAV_TEXT_BOX_BOTTOM;
 
 
     // Clear all OAM data
@@ -1760,10 +1739,10 @@ void PauseScreenSetupOam(void)
         PAUSE_SCREEN_DATA.oam[i].objMode = 0;
     }
 
-    if (PAUSE_SCREEN_DATA.unk_28.unk_0 != 4 && gPauseScreenFlag != 4)
+    if (PAUSE_SCREEN_SUB_STATE.state != 4 && gPauseScreenFlag != 4)
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_BLINKING_SQUARE].oamId = PAUSE_OAM_ID_BLINKING_SQUARE;
 
-    if (PAUSE_SCREEN_DATA.unk_0 != 0)
+    if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
     {
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_BLINKING_SQUARE].priority = 1;
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_MAP_TARGET].priority = 1;
@@ -1776,7 +1755,7 @@ void PauseScreenSetupOam(void)
 
     PauseScreenMapUpdateArrowsAndBlinkingSquare();
 
-    if (PAUSE_SCREEN_DATA.unk_28.unk_0 == 1)
+    if (PAUSE_SCREEN_SUB_STATE.state == 1)
     {
         if (PAUSE_SCREEN_DATA.enableDebug != 0)
             PauseDebugSetupCursor();
@@ -1788,7 +1767,7 @@ void PauseScreenSetupOam(void)
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition = 0;
     }
 
-    if (PAUSE_SCREEN_DATA.unk_0 == 0)
+    if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NORMAL)
     {
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_STATUS_BUTTON].oamId = PAUSE_OAM_ID_STATUS_BUTTON;
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_STATUS_BUTTON].yPosition = 2;
@@ -1820,7 +1799,7 @@ void PauseScreenSetupOam(void)
     {
         i--;
 
-        if (PAUSE_SCREEN_DATA.unk_0 == 0)
+        if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NORMAL)
         {
             PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[i][PAUSE_OAM_INDEX]].oamId =
                 sPauseScreenMapArrowOamInfo[i][PAUSE_OAM_ID];
@@ -1832,7 +1811,7 @@ void PauseScreenSetupOam(void)
         PAUSE_SCREEN_DATA.oam[sPauseScreenMapArrowOamInfo[i][PAUSE_OAM_INDEX]].priority = 2;
     }
 
-    if (PAUSE_SCREEN_DATA.unk_0 == 1)
+    if (PAUSE_SCREEN_DATA.screenType == PAUSE_SCREEN_TYPE_NAV_ROOM)
     {
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_NAVIGATION_PAD].yPosition = 0x7C;
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_NAVIGATION_PAD].xPosition = 0x74;
@@ -1961,9 +1940,9 @@ void PauseScreenProcessOam(void)
                     {
                         PAUSE_SCREEN_DATA.oam[i].currentAnimationFrame = 0;
 
-                        if (PAUSE_SCREEN_DATA.unk_28.unk_0 != 1)
+                        if (PAUSE_SCREEN_SUB_STATE.state != 1)
                         {
-                            if (PAUSE_SCREEN_DATA.unk_0 != 0)
+                            if (PAUSE_SCREEN_DATA.screenType != PAUSE_SCREEN_TYPE_NORMAL)
                                 SoundPlay(SOUND_11A);
                             else
                                 SoundPlay(SOUND_12B);
@@ -2185,7 +2164,7 @@ void NavConversationSetTopTextBoxOam(u8 state)
     if (state != 0)
     {
         index = 0;
-        if (PAUSE_SCREEN_DATA.typeFlags & 4)
+        if (PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_SPEAKER_FEDERATION)
             index = 3;
 
         if (state == 1)
@@ -2271,22 +2250,22 @@ void NavConversationSetBottomTextBoxOam(u8 state)
 */
 void NavConversationUpdateTopTextBoxOam(void)
 {
-    if (!(PAUSE_SCREEN_DATA.typeFlags & 6))
+    if (!(PAUSE_SCREEN_DATA.navConvStatus & (CONV_STATUS_SPEAKER_SAMUS | CONV_STATUS_SPEAKER_FEDERATION)))
     {
-        PAUSE_SCREEN_DATA.unk_23C = 0;
-        PAUSE_SCREEN_DATA.unk_23D = 0;
+        PAUSE_SCREEN_DATA.topTextBoxOamStage = 0;
+        PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
         return;
     }
 
-    PAUSE_SCREEN_DATA.unk_23D++;
+    APPLY_DELTA_TIME_INC(PAUSE_SCREEN_DATA.topTextBoxOamTimer);
 
-    switch (PAUSE_SCREEN_DATA.unk_23C)
+    switch (PAUSE_SCREEN_DATA.topTextBoxOamStage)
     {
         case 0:
-            if (PAUSE_SCREEN_DATA.unk_23D > 0x10)
+            if (PAUSE_SCREEN_DATA.topTextBoxOamTimer > 0x10)
             {
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             }
             break;
 
@@ -2297,39 +2276,39 @@ void NavConversationUpdateTopTextBoxOam(void)
             NavConversationSetTopTextBoxOam(2);
             PauseScreenMapDrawSpecialOam(2);
             
-            PAUSE_SCREEN_DATA.unk_23C++;
-            PAUSE_SCREEN_DATA.unk_23D = 0;
+            PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             break;
         
         case 2:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_OUTLINE].ended &&
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_BACKGROUND].ended)
             {
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             }
             break;
         
         case 3:
-            if (PAUSE_SCREEN_DATA.unk_23D > 0x10)
+            if (PAUSE_SCREEN_DATA.topTextBoxOamTimer > 0x10)
             {
-                PAUSE_SCREEN_DATA.typeFlags |= 0x10;
+                PAUSE_SCREEN_DATA.navConvStatus |= CONV_STATUS_TOP_TEXT_BOX_OPEN;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].xPosition = 8;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].yPosition =
                     sNavConversationTextBoxCursorYPositions[NAV_TEXT_BOX_TOP][0];
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].oamId = PAUSE_OAM_ID_NAV_TEXT_CURSOR;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].animationDurationCounter = 0;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].currentAnimationFrame = 0;
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             }
             break;
         
         case 4:
-            if (!(PAUSE_SCREEN_DATA.typeFlags & 0x10))
+            if (!(PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_TOP_TEXT_BOX_OPEN))
             {
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             }
             break;
         
@@ -2337,30 +2316,30 @@ void NavConversationUpdateTopTextBoxOam(void)
             NavConversationSetTopTextBoxOam(3);
             PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_CURSOR].oamId = PAUSE_OAM_ID_NONE;
             PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_FED_PORTRAIT_FLICKERING].oamId = PAUSE_OAM_ID_NONE;
-            PAUSE_SCREEN_DATA.unk_23C++;
-            PAUSE_SCREEN_DATA.unk_23D = 0;
+            PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
             break;
         
         case 6:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_OUTLINE].oamId == PAUSE_OAM_ID_NONE &&
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_TOP_TEXT_BOX_BACKGROUND].oamId == PAUSE_OAM_ID_NONE)
             {
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
                 PauseScreenMapDrawSpecialOam(1);
             }
             break;
         
         case 7:
-            if (PAUSE_SCREEN_DATA.unk_23D > 0x10)
+            if (PAUSE_SCREEN_DATA.topTextBoxOamTimer > 0x10)
             {
-                PAUSE_SCREEN_DATA.unk_23C++;
-                PAUSE_SCREEN_DATA.unk_23D = 0;
+                PAUSE_SCREEN_DATA.topTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.topTextBoxOamTimer = 0;
 
-                if (PAUSE_SCREEN_DATA.typeFlags & 2)
-                    PAUSE_SCREEN_DATA.typeFlags ^= 2;
-                else if (PAUSE_SCREEN_DATA.typeFlags & 4)
-                    PAUSE_SCREEN_DATA.typeFlags ^= 4;
+                if (PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_SPEAKER_SAMUS)
+                    PAUSE_SCREEN_DATA.navConvStatus ^= CONV_STATUS_SPEAKER_SAMUS;
+                else if (PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_SPEAKER_FEDERATION)
+                    PAUSE_SCREEN_DATA.navConvStatus ^= CONV_STATUS_SPEAKER_FEDERATION;
             }
             break;
 
@@ -2368,7 +2347,7 @@ void NavConversationUpdateTopTextBoxOam(void)
             break;
     }
 
-    if (PAUSE_SCREEN_DATA.unk_1B > 1 &&
+    if (PAUSE_SCREEN_DATA.navPortrait > NAV_PORTRAIT_ADAM &&
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PORTRAIT].oamId == PAUSE_OAM_ID_FEDERATION_PORTRAIT_STILL)
     {
         PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PORTRAIT].oamId++;
@@ -2383,22 +2362,22 @@ void NavConversationUpdateTopTextBoxOam(void)
 */
 void NavConversationUpdateBottomTextBoxOam(void)
 {
-    if (!(PAUSE_SCREEN_DATA.typeFlags & 1))
+    if (!(PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_SPEAKER_ADAM))
     {
-        PAUSE_SCREEN_DATA.unk_238 = 0;
-        PAUSE_SCREEN_DATA.unk_239 = 0;
+        PAUSE_SCREEN_DATA.bottomTextBoxOamStage = 0;
+        PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
         return;
     }
 
-    PAUSE_SCREEN_DATA.unk_239++;
+    APPLY_DELTA_TIME_INC(PAUSE_SCREEN_DATA.bottomTextBoxOamTimer);
 
-    switch (PAUSE_SCREEN_DATA.unk_238)
+    switch (PAUSE_SCREEN_DATA.bottomTextBoxOamStage)
     {
         case 0:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_ADAM_TEXT_BOX_OUTLINE].yPosition == 0x7C)
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             else
             {
@@ -2408,92 +2387,92 @@ void NavConversationUpdateBottomTextBoxOam(void)
             break;
         
         case 1:
-            if (PAUSE_SCREEN_DATA.unk_239 > 8)
+            if (PAUSE_SCREEN_DATA.bottomTextBoxOamTimer > 8)
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
         
         case 2:
             NavConversationSetBottomTextBoxOam(2);
-            PAUSE_SCREEN_DATA.unk_238++;
-            PAUSE_SCREEN_DATA.unk_239 = 0;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             break;
 
         case 3:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_ADAM_TEXT_BOX_OUTLINE].ended)
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
 
         case 4:
             UpdateMenuOamDataId(PAUSE_OAM_IDX_ADAM_TEXT_BOX_LIGHT, PAUSE_OAM_ID_ADAM_TEXT_BOX_LIGHT_OPENING);
-            PAUSE_SCREEN_DATA.unk_238++;
-            PAUSE_SCREEN_DATA.unk_239 = 0;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             break;
         
         case 5:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_ADAM_TEXT_BOX_LIGHT].ended)
             {
-                PAUSE_SCREEN_DATA.typeFlags |= 8;
+                PAUSE_SCREEN_DATA.navConvStatus |= CONV_STATUS_BOTTOM_TEXT_BOX_OPEN;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].xPosition = 8;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].yPosition =
                     sNavConversationTextBoxCursorYPositions[NAV_TEXT_BOX_BOTTOM][0];
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].animationDurationCounter = 0;
                 PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].currentAnimationFrame = 0;
 
-                if (PAUSE_SCREEN_DATA.unk_1C != 5)
+                if (PAUSE_SCREEN_DATA.navConvMode != CONV_MODE_REPEAT_PROMPT)
                     PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].oamId = PAUSE_OAM_ID_NAV_TEXT_CURSOR;
 
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
         
         case 6:
-            if (!(PAUSE_SCREEN_DATA.typeFlags & 8))
+            if (!(PAUSE_SCREEN_DATA.navConvStatus & CONV_STATUS_BOTTOM_TEXT_BOX_OPEN))
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
-            else if (PAUSE_SCREEN_DATA.unk_239 == 0x10)
+            else if (PAUSE_SCREEN_DATA.bottomTextBoxOamTimer == 0x10)
             {
                 UpdateMenuOamDataId(PAUSE_OAM_IDX_ADAM_TEXT_BOX_LIGHT, PAUSE_OAM_ID_ADAM_TEXT_BOX_LIGHT_FLASHING);
             }
 
-            if (PAUSE_SCREEN_DATA.unk_239 > 0x3C)
-                PAUSE_SCREEN_DATA.unk_239 = 0x3C;
+            if (PAUSE_SCREEN_DATA.bottomTextBoxOamTimer > 0x3C)
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0x3C;
             break;
         
         case 7:
             UpdateMenuOamDataId(PAUSE_OAM_IDX_ADAM_TEXT_BOX_LIGHT, PAUSE_OAM_ID_ADAM_TEXT_BOX_LIGHT_CLOSING);
-            PAUSE_SCREEN_DATA.unk_238++;
-            PAUSE_SCREEN_DATA.unk_239 = 0;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             break;
         
         case 8:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_ADAM_TEXT_BOX_LIGHT].ended)
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
         
         case 9:
             PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_CURSOR].oamId = PAUSE_OAM_ID_NONE;
             NavConversationSetBottomTextBoxOam(3);
-            PAUSE_SCREEN_DATA.unk_238++;
-            PAUSE_SCREEN_DATA.unk_239 = 0;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+            PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             break;
         
         case 10:
             if (PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_ADAM_TEXT_BOX_OUTLINE].ended)
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
         
@@ -2505,17 +2484,17 @@ void NavConversationUpdateBottomTextBoxOam(void)
             }
             else
             {
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
         
         case 12:
-            if (PAUSE_SCREEN_DATA.unk_239 > 8)
+            if (PAUSE_SCREEN_DATA.bottomTextBoxOamTimer > 8)
             {
-                PAUSE_SCREEN_DATA.typeFlags ^= 1;
-                PAUSE_SCREEN_DATA.unk_238++;
-                PAUSE_SCREEN_DATA.unk_239 = 0;
+                PAUSE_SCREEN_DATA.navConvStatus ^= CONV_STATUS_SPEAKER_ADAM;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamStage++;
+                PAUSE_SCREEN_DATA.bottomTextBoxOamTimer = 0;
             }
             break;
 

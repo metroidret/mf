@@ -1851,7 +1851,7 @@ SramWrite_ToEwram: @ 0x0807F450
 	adds r1, r4, #0
 	adds r1, #0x21
 	strb r0, [r1]
-	ldr r0, _0807F734 @ =gPreviousNavigationConversation
+	ldr r0, _0807F734 @ =gPreviousNavConversation
 	ldrb r0, [r0]
 	adds r1, #1
 	strb r0, [r1]
@@ -2134,7 +2134,7 @@ _0807F724: .4byte gCurrentRoom
 _0807F728: .4byte gLastDoorUsed
 _0807F72C: .4byte gAbilityCount
 _0807F730: .4byte gEventCounter
-_0807F734: .4byte gPreviousNavigationConversation
+_0807F734: .4byte gPreviousNavConversation
 _0807F738: .4byte gPreviousCutscene
 _0807F73C: .4byte 0x03000031
 _0807F740: .4byte 0x03000032
@@ -2209,7 +2209,7 @@ SramRead_FromEwram: @ 0x0807F7C0
 	adds r0, #0x21
 	ldrb r0, [r0]
 	strb r0, [r1]
-	ldr r1, _0807FA1C @ =gPreviousNavigationConversation
+	ldr r1, _0807FA1C @ =gPreviousNavConversation
 	adds r0, r2, #0
 	adds r0, #0x22
 	ldrb r0, [r0]
@@ -2468,7 +2468,7 @@ _0807FA0C: .4byte gCurrentRoom
 _0807FA10: .4byte gLastDoorUsed
 _0807FA14: .4byte gAbilityCount
 _0807FA18: .4byte gEventCounter
-_0807FA1C: .4byte gPreviousNavigationConversation
+_0807FA1C: .4byte gPreviousNavConversation
 _0807FA20: .4byte gPreviousCutscene
 _0807FA24: .4byte 0x03000031
 _0807FA28: .4byte 0x03000032
@@ -3745,7 +3745,7 @@ _08080424:
 	strb r0, [r1]
 	movs r0, #0
 	bl EventSet
-	ldr r0, _080804EC @ =gPreviousNavigationConversation
+	ldr r0, _080804EC @ =gPreviousNavConversation
 	movs r3, #0xff
 	strb r3, [r0]
 	ldr r0, _080804F0 @ =gPreviousSoundEvent
@@ -3818,7 +3818,7 @@ _080804DC: .4byte 0x0300003B
 _080804E0: .4byte gInGameTimer
 _080804E4: .4byte 0x085822D4
 _080804E8: .4byte gDisableDrawingSamusAndScrollingFlag
-_080804EC: .4byte gPreviousNavigationConversation
+_080804EC: .4byte gPreviousNavConversation
 _080804F0: .4byte gPreviousSoundEvent
 _080804F4: .4byte gEquipment
 _080804F8: .4byte gSecurityHatchLevel
@@ -3892,7 +3892,7 @@ _08080584:
 	ldr r0, _08080620 @ =gDisableDrawingSamusAndScrollingFlag
 	movs r1, #0
 	strb r1, [r0]
-	ldr r2, _08080624 @ =gPreviousNavigationConversation
+	ldr r2, _08080624 @ =gPreviousNavConversation
 	movs r0, #0xff
 	strb r0, [r2]
 	ldr r2, _08080628 @ =gPreviousSoundEvent
@@ -3946,7 +3946,7 @@ _08080614: .4byte 0x0300003B
 _08080618: .4byte gInGameTimer
 _0808061C: .4byte 0x085822D4
 _08080620: .4byte gDisableDrawingSamusAndScrollingFlag
-_08080624: .4byte gPreviousNavigationConversation
+_08080624: .4byte gPreviousNavConversation
 _08080628: .4byte gPreviousSoundEvent
 _0808062C: .4byte 0x0300004C
 _08080630: .4byte 0x0300004D

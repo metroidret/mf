@@ -15,11 +15,11 @@
  */
 void StatusScreenHandler(void)
 {
-    if ((gChangedInput & (KEY_B | KEY_L | KEY_R)) && !gNonGameplayRam.pauseScreen.subMenuStage) 
+    if ((gChangedInput & (KEY_B | KEY_L | KEY_R)) && !PAUSE_SCREEN_DATA.subMenuStage) 
     {
-        gNonGameplayRam.pauseScreen.unk_28.unk_0 = 7;
-        gNonGameplayRam.pauseScreen.timer = 0;
-        gNonGameplayRam.pauseScreen.subMenuStage = 0;
+        PAUSE_SCREEN_SUB_STATE.state = 7;
+        PAUSE_SCREEN_DATA.timer = 0;
+        PAUSE_SCREEN_DATA.subMenuStage = 0;
     }
 }
 
