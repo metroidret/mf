@@ -99,19 +99,19 @@ void SpecialCutsceneDrawAllOam(void)
  */
 void SpecialCutsceneDrawOam(struct SpecialCutsceneOam* pOam)
 {
-    u16 xPosition; // 0x0
-    u16 yPosition; // 0x4
-    s16 xOffset; // 0x8
-    s16 yOffset; // 0xC
-    s16 tmpX; // 0x10
+    u16 xPosition;
+    u16 yPosition;
+    s16 xOffset;
+    s16 yOffset;
+    s16 tmpX;
     s16 tmpY;
 
-    s16 xScaling; // 0x14
-    s16 yScaling; // 0x18
-    s32 i; // 0x1C
-    u16 partCount; // 0x20
-    u32 unk_24; // 0x24
-    boolu32 unk_28; // 0x28
+    s16 xScaling;
+    s16 yScaling;
+    s32 i;
+    u16 partCount;
+    u32 unk_24;
+    boolu32 unk_28;
     s16 unk_2C;
     s16 unk_30;
 
@@ -125,14 +125,10 @@ void SpecialCutsceneDrawOam(struct SpecialCutsceneOam* pOam)
     s32 offset;
     u8 affineOffset;
 
-    s16 actualY;
-    s16 actualX;
     s16 y;
     s16 x;
     s16 unk_2;
     s16 unk_3;
-    s16 scaledX;
-    s16 scaledY;
     u32 currentSlot;
 
     dst = (u16*)&gOamData[gNextOamSlot];
@@ -255,7 +251,7 @@ void SpecialCutsceneDrawOam(struct SpecialCutsceneOam* pOam)
             x += tmpX;
             y += tmpY;
 
-            // Offset to 0;0 temporarly to apply the rotation
+            // Offset to 0;0 temporarily to apply the rotation
             unk_2 = x - xPosition + xOffset;
             unk_3 = y - yPosition + yOffset;
 
@@ -366,7 +362,7 @@ void SpecialCutsceneDrawOam(struct SpecialCutsceneOam* pOam)
             x += tmpX;
             y += tmpY;
 
-            // Offset to 0;0 temporarly to apply the rotation
+            // Offset to 0;0 temporarily to apply the rotation
             unk_2 = x - xPosition + unk_2C;
             unk_3 = y - yPosition + unk_30;
 

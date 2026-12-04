@@ -1829,7 +1829,7 @@ void SerrisPartFalling(void)
         gCurrentSprite.yPosition += velocity;
     }
 
-    // Check is in water, workY temporarly holds the Y position of the previous frame
+    // Check is in water, workY temporarily holds the Y position of the previous frame
     if (gCurrentSprite.workY < SERRIS_ROOM_WATER_Y && gCurrentSprite.yPosition >= SERRIS_ROOM_WATER_Y)
     {
         if (gCurrentSprite.roomSlot >= SERRIS_PART_MIDDLE_END)
