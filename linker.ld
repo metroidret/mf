@@ -190,6 +190,7 @@ SECTIONS {
         . = 0x00001232; gBg3YPosition = .;
         . = 0x00001234; gUnk_3001234 = .;
         . = 0x00001236; gUnk_3001236 = .;
+        . = 0x00001238; gCutsceneOamAffineIndex = .;
         . = 0x00001242; gDemoState = .;
         . = 0x00001243; gPoseLock = .;
         . = 0x00001244; gSamusData = .;
@@ -298,6 +299,7 @@ SECTIONS {
         . = 0x000053f9; gUnk_30053f9 = .;
         . = 0x000053fc; gHazeProcessCodePointer = .;
         . = 0x00005400; gMaintainedInput = .;
+        . = 0x00005404; gSpecialCutsceneRandomNumber = .;
 
         . = 0x00005408; *libgcc.a:dp-bit.o(.bss);
         . = 0x00005420; *libgcc.a:fp-bit.o(.bss);
@@ -504,9 +506,13 @@ SECTIONS {
 
         asm/disasm_0x08097dd0.o(.text);
 
+        src/cutscenes/special_cutscene.o(.text);
         src/cutscenes/monologue.o(.text);
+        src/cutscenes/federation_dispatch.o(.text);
+        src/cutscenes/restricted_lab_detaching.o(.text);
+        src/cutscenes/bsl_exploding.o(.text);
 
-        asm/disasm_0x0809994c.o(.text);
+        asm/disasm_0x0809c1c8.o(.text);
 
         src/sa_x_close_up.o(.text);
         src/menus/game_over.o(.text);
@@ -1091,6 +1097,8 @@ SECTIONS {
         src/data/projectile_data.o(.rodata);
         src/data/menus/title_screen.o(.rodata);
         src/data/cutscene_data.o(.rodata);
+        src/data/cutscenes/federation_dispatch_data.o(.rodata);
+        src/data/cutscenes/restricted_lab_detaching_data.o(.rodata);
         src/data/text_data.o(.rodata);
         src/data/sa_x_close_up.o(.rodata);
         src/data/menus/game_over_data.o(.rodata);

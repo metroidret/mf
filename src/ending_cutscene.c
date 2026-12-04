@@ -6,11 +6,11 @@
 #include "constants/ending_cutscene.h"
 #include "constants/text.h"
 
+#include "cutscenes/special_cutscene.h"
+
 #include "data/audio.h"
 #include "data/cutscene_data.h"
 #include "data/generic_data.h"
-
-void unk_99940(void); // For V-blank callback
 
 /**
  * @brief 94e84 | f0 | Main handler for the ending cutscenes
@@ -20,7 +20,7 @@ boolu32 EndingHandler(void)
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (gSubGameMode1)
     {
         case 0:
@@ -59,15 +59,15 @@ boolu32 EndingHandler(void)
                     Sram_ProcessEndingSave(0);
                 }
                 else if (CUTSCENE_DATA.unk_20E == 2)
-                {   
+                {
                     Sram_ProcessEndingSave(1);
                 }
                 else if (CUTSCENE_DATA.unk_20E == 3)
-                {  
+                {
                     Sram_ProcessEndingSave(2);
                 }
                 else if (CUTSCENE_DATA.unk_20E == 4)
-                {  
+                {
                     Sram_ProcessEndingSave(3);
                     CUTSCENE_DATA.unk_20E = 0;
                     finished = TRUE;
@@ -77,13 +77,13 @@ boolu32 EndingHandler(void)
             SpecialCutsceneDrawAllOam();
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 94f74 | 204 | Setup for the ending BSL crashing cutscene
- * 
+ *
  */
 void EndingBslCrashingInit(void)
 {
@@ -92,7 +92,7 @@ void EndingBslCrashingInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
 
@@ -125,7 +125,7 @@ void EndingBslCrashingInit(void)
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 28, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG1CNT, CREATE_BGCNT(0, 30, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(0, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
-    
+
     WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
     gWrittenToBldy = BLDY_MAX_VALUE;
     WRITE_16(REG_BLDY, BLDY_MAX_VALUE);
@@ -137,22 +137,22 @@ void EndingBslCrashingInit(void)
     EndingBslCrashingSetupOam(ENDING_BSL_CRASHING_OAM_TYPE_REENTRY_PLASMA, 164, 40, TRUE);
     EndingBslCrashingSetupOam(ENDING_BSL_CRASHING_OAM_TYPE_FALLING_BSL, 164, 40, TRUE);
     EndingBslCrashingSetupOam(ENDING_BSL_CRASHING_OAM_TYPE_REENTRY_DEBRIS, 134, 60, TRUE);
-    
+
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
 
     CUTSCENE_DATA.pText = sCutsceneTextNone;
 
     DMA3_FILL_32(0, VRAM_BASE + 0xD000, (VRAM_SIZE / 6) / sizeof(u32));
-    
+
     WRITE_16(REG_DISPCNT, DCNT_BG3 | DCNT_OBJ);
-    
+
     CallbackSetVBlank(EndingBslCrashingVBlank);
 }
 
 /**
  * @brief 95178 | 200 | Setup for the ending ship front view
- * 
+ *
  */
 void EndingShipFrontViewInit(void)
 {
@@ -161,7 +161,7 @@ void EndingShipFrontViewInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
     DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
@@ -172,14 +172,14 @@ void EndingShipFrontViewInit(void)
     LZ77UncompVram(sEndingSpaceExplosionTilemap, VRAM_BASE + 0xF800);
 
     DMA3_COPY_32(sEndingShipFrontViewBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     gBg1XPosition = 0;
     gBg1YPosition = 0;
     gBg2XPosition = 0;
     gBg2YPosition = -30;
     gBg3XPosition = 0;
     gBg3YPosition = 0;
-    
+
     WRITE_16(REG_BG0HOFS, 0);
     WRITE_16(REG_BG0VOFS, 0);
     WRITE_16(REG_BG1HOFS, 0);
@@ -188,11 +188,11 @@ void EndingShipFrontViewInit(void)
     WRITE_16(REG_BG2VOFS, 0);
     WRITE_16(REG_BG3HOFS, 0);
     WRITE_16(REG_BG3VOFS, 0);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 28, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(0, 30, BGCNT_LOW_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(0, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
-    
+
     WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_INCREASE_EFFECT);
     gWrittenToBldy = BLDY_MAX_VALUE;
     WRITE_16(REG_BLDY, BLDY_MAX_VALUE);
@@ -218,7 +218,7 @@ void EndingShipFrontViewInit(void)
 
 /**
  * @brief 95378 | 2c4 | Processes the ending BSL crashing cutscene
- * 
+ *
  */
 boolu32 EndingBslCrashingProcess(void)
 {
@@ -235,7 +235,7 @@ boolu32 EndingBslCrashingProcess(void)
             {
                 if (gWrittenToBldy == BLDY_MAX_VALUE)
                     SoundPlay_3b1c(SOUND_24B);
-    
+
                 gWrittenToBldy--;
             }
             else
@@ -244,18 +244,18 @@ boolu32 EndingBslCrashingProcess(void)
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 1;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 1:
             CUTSCENE_DATA.timer = 0;
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 2:
             if (CUTSCENE_DATA.timer == DELTA_TIME)
             {
@@ -271,11 +271,11 @@ boolu32 EndingBslCrashingProcess(void)
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 3;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 3:
             if (CUTSCENE_DATA.paletteTransferRow < ARRAY_SIZE(sEndingBslExplosionFlashPal) / PAL_ROW - 1)
             {
@@ -296,7 +296,7 @@ boolu32 EndingBslCrashingProcess(void)
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 4:
             if (gWrittenToBldalpha_Eva < BLDALPHA_MAX_VALUE)
             {
@@ -313,11 +313,11 @@ boolu32 EndingBslCrashingProcess(void)
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 5;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 5:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
@@ -326,12 +326,12 @@ boolu32 EndingBslCrashingProcess(void)
                 EndingShipFrontViewInit();
             }
             break;
-            
+
         case 6:
             WRITE_16(REG_BLDCNT, BLDCNT_ALPHA_BLENDING_EFFECT | BLDCNT_BG2_SECOND_TARGET_PIXEL | BLDCNT_BG3_SECOND_TARGET_PIXEL);
             CUTSCENE_DATA.timer = 0;
             CUTSCENE_DATA.subStage = 7;
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
@@ -343,11 +343,11 @@ boolu32 EndingBslCrashingProcess(void)
                 gWrittenToBldy = 2;
                 CUTSCENE_DATA.subStage = 8;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 8:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 60))
             {
@@ -365,11 +365,11 @@ boolu32 EndingBslCrashingProcess(void)
                     CUTSCENE_DATA.subStage = 9;
                 }
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-    
+
         case 9:
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
@@ -385,18 +385,18 @@ boolu32 EndingBslCrashingProcess(void)
                 CUTSCENE_DATA.subStage = 0;
                 finished = TRUE;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 9563c | 88 | Handler for the ending BSL crashing cutscene
- * 
+ *
  */
 boolu32 EndingBslCrashing(void)
 {
@@ -410,13 +410,13 @@ boolu32 EndingBslCrashing(void)
             EndingBslCrashingInit();
             CUTSCENE_DATA.stage = 2;
             break;
-            
+
         case 1:
             SpecialCutsceneFadeIn();
             if (gWrittenToBldy == 0)
                 CUTSCENE_DATA.stage = 2;
             break;
-            
+
         case 2:
             if (EndingBslCrashingProcess())
             {
@@ -425,7 +425,7 @@ boolu32 EndingBslCrashing(void)
                 CUTSCENE_DATA.stage = 3;
             }
             break;
-    
+
         case 3:
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
@@ -436,18 +436,18 @@ boolu32 EndingBslCrashing(void)
                 CUTSCENE_DATA.stage = 0;
                 finished = TRUE;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief 956c4 | d8 | Processes the falling BSL in the ending cutscene
- * 
+ *
  */
 void EndingProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 {
@@ -470,7 +470,7 @@ void EndingProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
         pOam->xPosition = pOam->spawnX - (pOam->unk_A / 5);
         pOam->yPosition = pOam->spawnY + (pOam->unk_A / 5);
-        
+
         if (pOam->yPosition > SCREEN_Y_MIDDLE)
         {
             pOam->unk_A = 0;
@@ -479,7 +479,7 @@ void EndingProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
         if (pOam->type == ENDING_BSL_CRASHING_OAM_TYPE_FALLING_BSL)
             pOam->scaling -= Q_8_8(0.005);
-        else 
+        else
             pOam->scaling -= Q_8_8(0.01);
     }
     else if (pOam->stage == 2)
@@ -512,7 +512,7 @@ void EndingProcessFallingBsl(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 9579c | 30 | Processes the BSL debris in the ending cutscene
- * 
+ *
  */
 void EndingProcessReentryDebris(struct SpecialCutsceneOam* pOam)
 {
@@ -531,7 +531,7 @@ void EndingProcessReentryDebris(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 957cc | 64 | Processes Samus's ship leaving the BSL in the ending cutscene (far away)
- * 
+ *
  */
 void EndingProcessLeavingSmallShip(struct SpecialCutsceneOam* pOam)
 {
@@ -541,7 +541,7 @@ void EndingProcessLeavingSmallShip(struct SpecialCutsceneOam* pOam)
     {
         pOam->spawnX = pOam->xPosition;
         pOam->spawnY = pOam->yPosition;
-        
+
         if (pOam->unk_A == CONVERT_SECONDS(2.5f))
         {
             pOam->unk_A = 0;
@@ -553,7 +553,7 @@ void EndingProcessLeavingSmallShip(struct SpecialCutsceneOam* pOam)
     {
         pOam->xPosition = pOam->spawnX - (pOam->unk_A << 2);
         pOam->yPosition = pOam->spawnY + (pOam->unk_A / 3);
-        
+
         if (pOam->xPosition < 0)
         {
             pOam->type = 0;
@@ -564,7 +564,7 @@ void EndingProcessLeavingSmallShip(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 95830 | 64 | Processes Samus's ship leaving the BSL in the ending cutscene (close up)
- * 
+ *
  */
 void EndingProcessLeavingBigShip(struct SpecialCutsceneOam* pOam)
 {
@@ -574,7 +574,7 @@ void EndingProcessLeavingBigShip(struct SpecialCutsceneOam* pOam)
     {
         pOam->spawnX = pOam->xPosition;
         pOam->spawnY = pOam->yPosition;
-        
+
         if (pOam->unk_A == 240)
         {
             pOam->unk_A = 0;
@@ -586,7 +586,7 @@ void EndingProcessLeavingBigShip(struct SpecialCutsceneOam* pOam)
     {
         pOam->xPosition = pOam->spawnX + (pOam->unk_A << 2);
         pOam->yPosition = pOam->spawnY - (pOam->unk_A * 3);
-        
+
         if (pOam->xPosition > 280)
         {
             pOam->type = 0;
@@ -597,7 +597,7 @@ void EndingProcessLeavingBigShip(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 95894 | 34 | Processes the thrusters of the front facing ship in the ending cutscene
- * 
+ *
  */
 void EndingProcessFrontFacingShipThrusters(struct SpecialCutsceneOam* pOam)
 {
@@ -609,19 +609,19 @@ void EndingProcessFrontFacingShipThrusters(struct SpecialCutsceneOam* pOam)
         pOam->spawnY = pOam->yPosition;
         pOam->stage = 1;
     }
-    
+
     EndingGetPositionAndSlotOfOamByType(ENDING_BSL_CRASHING_OAM_TYPE_FRONT_FACING_SHIP, &x, &y);
     pOam->yPosition = pOam->spawnY - y;
 }
 
 /**
  * @brief 958c8 | 90 | Processes the front facing ship in the ending cutscene
- * 
+ *
  */
 void EndingProcessFrontFacingShip(struct SpecialCutsceneOam* pOam)
 {
     pOam->unk_A++;
-    
+
     if (pOam->stage == 0)
     {
         pOam->spawnY = pOam->yPosition;
@@ -646,16 +646,16 @@ void EndingProcessFrontFacingShip(struct SpecialCutsceneOam* pOam)
             pOam->unk_A = 0;
             APPLY_DELTA_TIME_INC(pOam->timer);
         }
-    
+
         pOam->yPosition = (SIN(pOam->timer) >> 3) + pOam->spawnY;
     }
-    
+
     gBg2YPosition = pOam->yPosition;
 }
 
 /**
  * @brief 95958 | 2fc | Spawns an OAM for the ending BSL crashing cutscene
- * 
+ *
  */
 u8 EndingBslCrashingSetupOam(EndingBslCrashingOamType type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
 {
@@ -702,7 +702,7 @@ u8 EndingBslCrashingSetupOam(EndingBslCrashingOamType type, s16 xPosition, s16 y
     else if (type == ENDING_BSL_CRASHING_OAM_TYPE_REENTRY_PLASMA)
     {
         CUTSCENE_DATA.oam[slot].scaling = Q_8_8(2);
-        CUTSCENE_DATA.oam[slot].unk_18_3 = 1;
+        CUTSCENE_DATA.oam[slot].objMode = 1;
         CUTSCENE_DATA.oam[slot].priority = 2;
         CUTSCENE_DATA.oam[slot].affineMode = OAM_AFFINE_MODE_AFFINE;
         CUTSCENE_DATA.oam[slot].pOam = sEndingBslReentryPlasmaOam;
@@ -729,7 +729,7 @@ u8 EndingBslCrashingSetupOam(EndingBslCrashingOamType type, s16 xPosition, s16 y
     }
     else if (type == ENDING_BSL_CRASHING_OAM_TYPE_EXPLOSION_AFTERGLOW)
     {
-        CUTSCENE_DATA.oam[slot].unk_18_3 = 1;
+        CUTSCENE_DATA.oam[slot].objMode = 1;
         CUTSCENE_DATA.oam[slot].priority = 3;
         CUTSCENE_DATA.oam[slot].pOam = sEndingBslExplosionAfterglowOam;
         CUTSCENE_DATA.oam[slot].pFunction = EndingProcessOam_Empty;
@@ -746,13 +746,13 @@ u8 EndingBslCrashingSetupOam(EndingBslCrashingOamType type, s16 xPosition, s16 y
         CUTSCENE_DATA.oam[slot].pOam = sEndingBslExplosionAfterglowOam;
         CUTSCENE_DATA.oam[slot].pFunction = EndingProcessFrontFacingShip;
     }
-    
+
     return slot;
 }
 
 /**
  * @brief 95c54 | d8 | V-blank for the ending BSL crashing cutscene
- * 
+ *
  */
 void EndingBslCrashingVBlank(void)
 {
@@ -771,13 +771,13 @@ void EndingBslCrashingVBlank(void)
     if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
     {
         CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));   
+        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
 /**
  * @brief 95d2c | 94 | V-blank for the ending ship front view cutscene
- * 
+ *
  */
 void EndingShipFrontViewVBlank(void)
 {
@@ -796,7 +796,7 @@ void EndingShipFrontViewVBlank(void)
 
 /**
  * @brief 95dc0 | 60 | Returns slot, X and Y position of an ending OAM
- * 
+ *
  */
 u8 EndingGetPositionAndSlotOfOamByType(EndingBslCrashingOamType type, s16* pXPosition, s16* pYPosition)
 {
@@ -808,7 +808,7 @@ u8 EndingGetPositionAndSlotOfOamByType(EndingBslCrashingOamType type, s16* pXPos
         {
             *pXPosition = CUTSCENE_DATA.oam[slot].xPosition;
             *pYPosition = CUTSCENE_DATA.oam[slot].yPosition;
-        
+
             return slot;
         }
     }
@@ -816,13 +816,13 @@ u8 EndingGetPositionAndSlotOfOamByType(EndingBslCrashingOamType type, s16* pXPos
     // Default values if not found
     *pXPosition = 300;
     *pYPosition = 200;
-        
+
     return ARRAY_SIZE(CUTSCENE_DATA.oam);
 }
 
 /**
  * @brief 95e20 | 4 | Empty OAM handler
- * 
+ *
  */
 void EndingProcessOam_Empty(struct SpecialCutsceneOam* pOam)
 {
@@ -831,7 +831,7 @@ void EndingProcessOam_Empty(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 95e24 | 200 | Setup for the ending monologue cutscene
- * 
+ *
  */
 void EndingMonologueInit(void)
 {
@@ -840,34 +840,34 @@ void EndingMonologueInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
-    
+
     LZ77UncompVram(sEndingMonologueObjGfx, VRAM_OBJ);
 
     DMA3_COPY_32(sEndingMonologueObjPal, PALRAM_OBJ, 16 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     LZ77UncompVram(sEndingMonologueBgGfx, VRAM_BASE + 0x8000);
     LZ77UncompVram(sEndingSamusSittingTilemap, VRAM_BASE + 0xF800);
-    
+
     DMA3_COPY_32(sEndingMonologueBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     LZ77UncompWram(sCutsceneTextTilemap, EWRAM_BASE);
-    
+
     DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0x4800, 0x800 / sizeof(u32));
-    
+
     DMA3_FILL_32(0, VRAM_BASE, 0x4800);
-    
+
     DMA3_COPY_32(sCutsceneTextPal, PALRAM_BASE + 12 * PAL_ROW_SIZE, 4 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     gBg1XPosition = 0;
     gBg1YPosition = 0;
     gBg2XPosition = 0;
     gBg2YPosition = 0;
     gBg3XPosition = 0;
     gBg3YPosition = 0;
-    
+
     WRITE_16(REG_BG0HOFS, 0);
     WRITE_16(REG_BG0VOFS, 4);
     WRITE_16(REG_BG1HOFS, 0);
@@ -876,26 +876,26 @@ void EndingMonologueInit(void)
     WRITE_16(REG_BG2VOFS, 0);
     WRITE_16(REG_BG3HOFS, 0);
     WRITE_16(REG_BG3VOFS, 0);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(0, 9, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG1CNT, CREATE_BGCNT(0, 30, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(2, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
-    
+
     WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
     gWrittenToBldy = BLDY_MAX_VALUE;
     WRITE_16(REG_BLDY, BLDY_MAX_VALUE);
     gWrittenToBldalpha_Eva = 0;
     gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
-    
+
     EndingDialogueSetupOam(ENDING_DIALOGUE_OAM_TYPE_MONOLOGUE_CURSOR, 260, 180, FALSE);
-    
+
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
-    
+
     CUTSCENE_DATA.pText = sCutsceneTextNone;
-    
+
     WRITE_16(REG_DISPCNT, DCNT_BG3 | DCNT_OBJ);
-    
+
     CallbackSetVBlank(EndingMonologueVBlank);
 }
 
@@ -908,19 +908,19 @@ void EndingAdamConversationInit(void)
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
-    
-    CallbackSetVBlank(unk_99940);
-    
+
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
+
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
     DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
     DMA3_FILL_16(0, &CUTSCENE_DATA.paletteTransferFlag, 0xFC);
-    
+
     LZ77UncompVram(sEndingSpaceMapGfx, VRAM_BASE + 0x8000);
     LZ77UncompVram(sEndingSpaceMapTilemap, VRAM_BASE + 0xF800);
     LZ77UncompVram(sIntroSamusShipFlyingTextTilemap, VRAM_BASE + 0xE000);
 
     DMA3_COPY_32(sEndingMonologueBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
-    
+
     gBg0XPosition = -8;
     gBg0YPosition = 8;
     gBg1XPosition = 0;
@@ -948,26 +948,26 @@ void EndingAdamConversationInit(void)
     gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
     gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
-    
+
     EndingDialogueSetupOam(ENDING_DIALOGUE_OAM_TYPE_SHIP_TRAJECTORY, 112, SCREEN_Y_MIDDLE, TRUE);
     EndingDialogueSetupOam(ENDING_DIALOGUE_OAM_TYPE_PLANETS, 112, SCREEN_Y_MIDDLE, TRUE);
     EndingDialogueSetupOam(ENDING_DIALOGUE_OAM_TYPE_SHIP, 112, SCREEN_Y_MIDDLE, TRUE);
-    
+
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
-    
+
     CUTSCENE_DATA.pText = sCutsceneTextNone;
-    
+
     DMA3_FILL_32(0, VRAM_BASE + 0xD000, (VRAM_SIZE / 6) / sizeof(u32));
-    
+
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG3 | DCNT_OBJ);
-    
+
     CallbackSetVBlank(EndingConversationAndAnimalsVBlank);
 }
 
 /**
  * @brief 96228 | 220 | Setup for the ending animals cutscene
- * 
+ *
  */
 void EndingAnimalsInit(void)
 {
@@ -976,17 +976,17 @@ void EndingAnimalsInit(void)
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
 
-    CallbackSetVBlank(unk_99940);
+    CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
     DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
     DMA3_FILL_16(0, &CUTSCENE_DATA.paletteTransferFlag, 0xFC);
-    
+
     LZ77UncompVram(sEndingAnimalsGfx_Top, VRAM_BASE);
     LZ77UncompVram(sEndingAnimalsGfx_Bottom, VRAM_BASE + 0x8000);
     LZ77UncompVram(sEndingAnimalsTilemap_Bottom, VRAM_BASE + 0xF000);
     LZ77UncompVram(sEndingAnimalsTilemap_Top, VRAM_BASE + 0xF800);
-    
+
     DMA3_COPY_32(sEndingAnimalsBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
     DMA3_FILL_16(0x2FF, VRAM_BASE + 0xF500, 0x300);
 
@@ -998,7 +998,7 @@ void EndingAnimalsInit(void)
     gBg3XPosition = 0;
     gBg2YPosition = -30;
     gBg3YPosition = 226;
-    
+
     WRITE_16(REG_BG0HOFS, 0);
     WRITE_16(REG_BG0VOFS, 0);
     WRITE_16(REG_BG1HOFS, 0);
@@ -1007,7 +1007,7 @@ void EndingAnimalsInit(void)
     WRITE_16(REG_BG2VOFS, 0);
     WRITE_16(REG_BG3HOFS, 0);
     WRITE_16(REG_BG3VOFS, 226);
-    
+
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(2, 30, BGCNT_LOW_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(0, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
 
@@ -1017,40 +1017,40 @@ void EndingAnimalsInit(void)
     gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
     gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
-    
+
     EndingDialogueSetupOam(ENDING_DIALOGUE_OAM_TYPE_ANIMAL_SCROLLING, 0, 0, FALSE);
-    
+
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
-    
+
     CUTSCENE_DATA.pText = sCutsceneTextNone;
-    
+
     DMA3_FILL_32(0, VRAM_BASE + 0xD000, (VRAM_SIZE / 6) / sizeof(u32));
-    
+
     WRITE_16(REG_DISPCNT, DCNT_BG2 | DCNT_BG3 | DCNT_OBJ);
-    
+
     CallbackSetVBlank(EndingConversationAndAnimalsVBlank);
 }
 
 /**
  * @brief 96448 | 4e0 | Processes the ending in ship cutscene
- * 
+ *
  */
 boolu32 EndingInShipProcess(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     APPLY_DELTA_TIME_INC(CUTSCENE_DATA.timer);
-    
+
     switch (CUTSCENE_DATA.subStage)
     {
         case 0:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(7.f / 60))
             {
                 CUTSCENE_DATA.timer = 0;
-                
+
                 if (gWrittenToBldy != 0)
                 {
                     gWrittenToBldy--;
@@ -1061,11 +1061,11 @@ boolu32 EndingInShipProcess(void)
                     CUTSCENE_DATA.subStage = 1;
                 }
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 1:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(7.f / 6))
             {
@@ -1079,17 +1079,17 @@ boolu32 EndingInShipProcess(void)
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][7];
                 CUTSCENE_DATA.subStage = 2;
             }
-            
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 2:
             if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW && gChangedInput & KEY_A && CUTSCENE_DATA.unk_218 == 0)
                 CUTSCENE_DATA.unk_218 = 1;
-    
+
             CUTSCENE_DATA.timer = 0;
-        
+
             if (CUTSCENE_DATA.unk_218 == 2)
             {
                 CUTSCENE_DATA.unk_218 = 0;
@@ -1099,13 +1099,13 @@ boolu32 EndingInShipProcess(void)
                 CUTSCENE_DATA.unk_218 = 0;
                 CUTSCENE_DATA.subStage = 3;
             }
-            
+
             if (EndingCheckMonologueEnded())
             {
                 CUTSCENE_DATA.subStage = 3;
                 CUTSCENE_DATA.unk_218 = 0;
             }
-    
+
             if (CUTSCENE_DATA.unk_213 == 0)
             {
                 CUTSCENE_DATA.unk_213 = 100;
@@ -1115,11 +1115,11 @@ boolu32 EndingInShipProcess(void)
                 CUTSCENE_DATA.unk_213 = 100;
                 SpecialCutsceneProcessMonologue();
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 3:
             if (CUTSCENE_DATA.timer == DELTA_TIME)
             {
@@ -1132,33 +1132,33 @@ boolu32 EndingInShipProcess(void)
                 WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT | BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
                 CUTSCENE_DATA.subStage = 4;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 4:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 15))
             {
                 CUTSCENE_DATA.timer = 0;
-                
+
                 if (gWrittenToBldalpha_Evb < BLDALPHA_MAX_VALUE)
                     gWrittenToBldalpha_Evb++;
-    
+
                 if (gWrittenToBldalpha_Eva)
                     gWrittenToBldalpha_Eva--;
-    
+
                 if (gWrittenToBldalpha_Evb == BLDALPHA_MAX_VALUE && gWrittenToBldalpha_Eva == 0)
                 {
                     WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) & ~DCNT_BG0);
                     CUTSCENE_DATA.subStage = 5;
                 }
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 5:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
@@ -1174,28 +1174,28 @@ boolu32 EndingInShipProcess(void)
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 6;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 6:
             if (CUTSCENE_DATA.timer == DELTA_TIME)
             {
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 7;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 7:
             CUTSCENE_DATA.timer = 0;
             EndingAdamConversationInit();
             CUTSCENE_DATA.subStage = 8;
             break;
-            
+
         case 8:
             gWrittenToBldy = 0;
             CUTSCENE_DATA.timer = 0;
@@ -1204,7 +1204,7 @@ boolu32 EndingInShipProcess(void)
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 9:
             if (CUTSCENE_DATA.timer != CONVERT_SECONDS(1.f / 6))
             {
@@ -1223,7 +1223,7 @@ boolu32 EndingInShipProcess(void)
             SpecialCutsceneDrawAllOam();
             EndingProcessAdamText();
             break;
-            
+
         case 10:
             CUTSCENE_DATA.timer = 0;
 
@@ -1248,14 +1248,14 @@ boolu32 EndingInShipProcess(void)
             SpecialCutsceneDrawAllOam();
             EndingProcessAdamText();
             break;
-            
+
         case 11:
             CUTSCENE_DATA.timer = 0;
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 12:
             if (CUTSCENE_DATA.timer == DELTA_TIME)
             {
@@ -1267,11 +1267,11 @@ boolu32 EndingInShipProcess(void)
                 gWrittenToBldy = BLDY_MAX_VALUE;
                 CUTSCENE_DATA.subStage = 13;
             }
-    
+
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 13:
             EndingAnimalsInit();
             CUTSCENE_DATA.timer = 0;
@@ -1294,7 +1294,7 @@ boolu32 EndingInShipProcess(void)
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
-            
+
         case 15:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 30))
             {
@@ -1321,27 +1321,27 @@ boolu32 EndingInShipProcess(void)
 
 /**
  * @brief 96928 | 88 | Handler for the ending in ship cutscene
- * 
+ *
  */
 boolu32 EndingInShip(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     switch (CUTSCENE_DATA.stage)
     {
         case 0:
             EndingMonologueInit();
             CUTSCENE_DATA.stage = 2;
             break;
-    
+
         case 1:
             SpecialCutsceneFadeIn();
             if (gWrittenToBldy == 0)
                 CUTSCENE_DATA.stage = 2;
             break;
-    
+
         case 2:
             if (EndingInShipProcess())
             {
@@ -1350,7 +1350,7 @@ boolu32 EndingInShip(void)
                 CUTSCENE_DATA.stage = 3;
             }
             break;
-    
+
         case 3:
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
@@ -1372,7 +1372,7 @@ boolu32 EndingInShip(void)
 
 /**
  * @brief 969b0 | 30 | Processes the monologue cursor in the ending cutscene
- * 
+ *
  */
 void EndingProcessMonologueCursor(struct SpecialCutsceneOam* pOam)
 {
@@ -1389,7 +1389,7 @@ void EndingProcessMonologueCursor(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 969e0 | 28 | Processes the ship trajectory in the ending Adam dialogue cutscene
- * 
+ *
  */
 void EndingProcessShipTrajectory(struct SpecialCutsceneOam* pOam)
 {
@@ -1405,7 +1405,7 @@ void EndingProcessShipTrajectory(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96a08 | 34 | Processes the planets in the ending Adam dialogue cutscene
- * 
+ *
  */
 void EndingProcessSr388RadarView(struct SpecialCutsceneOam* pOam)
 {
@@ -1426,7 +1426,7 @@ void EndingProcessSr388RadarView(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96a3c | 34 | Processes Samus' ship in the ending Adam dialogue cutscene
- * 
+ *
  */
 void EndingProcessSamusViewRadarView(struct SpecialCutsceneOam* pOam)
 {
@@ -1447,7 +1447,7 @@ void EndingProcessSamusViewRadarView(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96a70 | 9c | Processes the BSL explosion popup in the ending Adam dialogue cutscene (unused)
- * 
+ *
  */
 void EndingProcessBslExplosionPopup(struct SpecialCutsceneOam* pOam)
 {
@@ -1459,7 +1459,7 @@ void EndingProcessBslExplosionPopup(struct SpecialCutsceneOam* pOam)
     {
         if (pOam->currentAnimationFrame == 1 && pOam->animationDurationCounter == 1)
             SoundPlay(SOUND_11C);
-        
+
         if (frame[0].timer == pOam->animationDurationCounter && frame[1].timer == 0)
         {
             pOam->animationDurationCounter = 0;
@@ -1490,7 +1490,7 @@ void EndingProcessBslExplosionPopup(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96b0c | 8c | Processes the Adam text cursor in the ending cutscene
- * 
+ *
  */
 void EndingProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
 {
@@ -1529,7 +1529,7 @@ void EndingProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96b98 | 1a8 | Processes the Adam panel during the ending cutscene
- * 
+ *
  */
 void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
 {
@@ -1539,7 +1539,7 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
     {
         pOam->animationDurationCounter = 0;
         pOam->currentAnimationFrame = 0;
-        
+
         if (pOam->yPosition > 128)
         {
             pOam->yPosition -= 8;
@@ -1564,7 +1564,7 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
                 pOam->animationDurationCounter = 0;
                 pOam->stage = 2;
             }
-            
+
             if (pOam->type == ENDING_DIALOGUE_OAM_TYPE_ADAM_PANEL_FRAME)
             {
                 if (pOam->currentAnimationFrame == 10)
@@ -1600,11 +1600,11 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
     else if (pOam->stage == 3)
     {
         pOam->animationDurationCounter = 0;
-        
+
         if (CUTSCENE_DATA.subStage == 11)
         {
             pOam->currentAnimationFrame = 0;
-            
+
             if (pOam->type == ENDING_DIALOGUE_OAM_TYPE_ADAM_PANEL_FRAME)
             {
                 pOam->pOam = sEndingAdamPanelFrameOam_Closing;
@@ -1650,14 +1650,14 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96d40 | 88 | Processes Adam's lens in the ending cutscene
- * 
+ *
  */
 void EndingProcessAdamIcon(struct SpecialCutsceneOam* pOam)
 {
     const struct FrameData* frame;
 
     frame = &pOam->pOam[pOam->currentAnimationFrame];
-    
+
     if (pOam->stage == 0)
     {
         if (pOam->currentAnimationFrame == 3)
@@ -1667,7 +1667,7 @@ void EndingProcessAdamIcon(struct SpecialCutsceneOam* pOam)
             pOam->pOam = sEndingAdamLensOam_Idle;
             pOam->stage = 1;
         }
-        
+
         if (CUTSCENE_DATA.subStage == 11)
         {
             pOam->animationDurationCounter = 0;
@@ -1695,12 +1695,12 @@ void EndingProcessAdamIcon(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96dc8 | 138 | Processes the scrolling during the ending animals cutscene
- * 
+ *
  */
 void EndingProcessAnimalsScrolling(struct SpecialCutsceneOam* pOam)
 {
     APPLY_DELTA_TIME_INC(pOam->timer);
-    
+
     if (pOam->stage == 0)
     {
         pOam->xPosition = gBg2XPosition;
@@ -1717,7 +1717,7 @@ void EndingProcessAnimalsScrolling(struct SpecialCutsceneOam* pOam)
         {
             pOam->unk_A = 0x5000;
         }
-        
+
         pOam->timer = 0;
         pOam->stage = 2;
     }
@@ -1740,18 +1740,18 @@ void EndingProcessAnimalsScrolling(struct SpecialCutsceneOam* pOam)
                 pOam->yPosition--;
                 pOam->unk_8++;
             }
-            
+
             if (pOam->spawnY > 0)
                 pOam->spawnY--;
 
             gBg2YPosition = pOam->yPosition;
             gBg3YPosition = pOam->spawnY;
         }
-        
+
         if (pOam->unk_8 == 9)
         {
             pOam->unk_8 = 0;
-            
+
             if (pOam->unk_A)
             {
                 pOam->unk_A -= 0x400;
@@ -1767,7 +1767,7 @@ void EndingProcessAnimalsScrolling(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96f00 | 8 | To document
- * 
+ *
  */
 void unk_96f00(struct SpecialCutsceneOam* pOam)
 {
@@ -1776,7 +1776,7 @@ void unk_96f00(struct SpecialCutsceneOam* pOam)
 
 /**
  * @brief 96f08 | 380 | Spawn a new OAM for the ending dialogue
- * 
+ *
  */
 u8 EndingDialogueSetupOam(EndingDialogueOamType type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
 {
@@ -1811,7 +1811,7 @@ u8 EndingDialogueSetupOam(EndingDialogueOamType type, s16 xPosition, s16 yPositi
     CUTSCENE_DATA.oam[slot].yPosition = yPosition;
     CUTSCENE_DATA.oam[slot].type = type;
     CUTSCENE_DATA.oam[slot].isDrawn = TRUE;
-    
+
     if (type == ENDING_DIALOGUE_OAM_TYPE_MONOLOGUE_CURSOR)
     {
         CUTSCENE_DATA.oam[slot].pOam = sEndingMonologueCursorOam;
@@ -1888,12 +1888,12 @@ u8 EndingDialogueSetupOam(EndingDialogueOamType type, s16 xPosition, s16 yPositi
 
 /**
  * @brief 97288 | 9c | V-blank for the ending monologue
- * 
+ *
  */
 void EndingMonologueVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     WRITE_16(REG_BLDY, gWrittenToBldy);
 
@@ -1903,18 +1903,18 @@ void EndingMonologueVBlank(void)
     WRITE_16(REG_BG2VOFS, gBg2YPosition);
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
-    
+
     unk_98158();
 }
 
 /**
  * @brief 97324 | 94 | V-blank for the ending conversation and animals cutscenes
- * 
+ *
  */
 void EndingConversationAndAnimalsVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     WRITE_16(REG_BLDY, gWrittenToBldy);
 
@@ -1928,7 +1928,7 @@ void EndingConversationAndAnimalsVBlank(void)
 
 /**
  * @brief 973b8 | 60 | Returns slot, X and Y position of an OAM
- * 
+ *
  */
 u8 EndingGetPositionAndSlotOfOamByType_2(EndingDialogueOamType type, s16* pXPosition, s16* pYPosition)
 {
@@ -1940,7 +1940,7 @@ u8 EndingGetPositionAndSlotOfOamByType_2(EndingDialogueOamType type, s16* pXPosi
         {
             *pXPosition = CUTSCENE_DATA.oam[slot].xPosition;
             *pYPosition = CUTSCENE_DATA.oam[slot].yPosition;
-        
+
             return slot;
         }
     }
@@ -1948,16 +1948,15 @@ u8 EndingGetPositionAndSlotOfOamByType_2(EndingDialogueOamType type, s16* pXPosi
     // Default values if not found
     *pXPosition = 300;
     *pYPosition = 200;
-        
+
     return ARRAY_SIZE(CUTSCENE_DATA.oam);
 }
 
 /**
  * @brief 97418 | 4 | Empty OAM handler
- * 
+ *
  */
 void EndingProcessOam_Empty2(struct SpecialCutsceneOam* pOam)
 {
     return;
 }
-
