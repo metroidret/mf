@@ -223,7 +223,8 @@
  */
 #define SCREEN_Y_BLOCK_PADDING (BLOCK_TO_SUB_PIXEL(SCREEN_Y_PADDING))
 
-#define INCTEXT(x)  {0}
+#define INCTEXT(x) {0}
+#define INCTEXT_(x) {0}
 #define SHIFT_JIS(x) {0}
 
 #define INCBIN(...) {0}

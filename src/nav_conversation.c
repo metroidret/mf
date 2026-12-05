@@ -410,8 +410,7 @@ bools32 NavConversationProcessObjectivePromptText(u8 messageOffset)
 
     while (TRUE)
     {
-        // TODO: Message enum
-        pText = sMessageTextPointers[gLanguage][43 + messageOffset];
+        pText = sMessageTextPointers[gLanguage][MESSAGE_OBJECTIVE_CLEAR + messageOffset];
         dst = VRAM_BASE + 0x7000;
         pText += PAUSE_SCREEN_DATA.objectiveCharIndex;
     

@@ -11,6 +11,7 @@
 #include "data/audio.h"
 #include "data/cutscene_data.h"
 #include "data/generic_data.h"
+#include "data/text_pointers.h"
 
 /**
  * @brief 94e84 | f0 | Main handler for the ending cutscenes
@@ -1076,7 +1077,7 @@ boolu32 EndingInShipProcess(void)
                 CUTSCENE_DATA.unk_E = 0;
                 CUTSCENE_DATA.unk_C = 0;
                 CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][7];
+                CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_ENDING];
                 CUTSCENE_DATA.subStage = 2;
             }
 
@@ -1581,7 +1582,7 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
                     CUTSCENE_DATA.unk_212 = 0;
                     CUTSCENE_DATA.unk_E = 0;
                     CUTSCENE_DATA.unk_C = 0;
-                    CUTSCENE_DATA.pText = sNavigationTextPointers[gLanguage][112];
+                    CUTSCENE_DATA.pText = sNavConversationTextPointers_Copy[gLanguage][NCT_112];
                 }
             }
         }

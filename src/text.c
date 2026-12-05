@@ -6,30 +6,31 @@
 #include "constants/text.h"
 
 #include "data/event_data.h"
-#include "data/text_data.h"
 #include "data/menus/pause_screen_misc_data.h"
+#include "data/text_data.h"
+#include "data/text_pointers.h"
 
 #include "structs/event.h"
 #include "structs/samus.h"
 
-u16** sNavConversationTextPointers[LANGUAGE_COUNT] = {
-    [LANGUAGE_JAPANESE] = (u16**)0x879CE10,
-    [LANGUAGE_HIRAGANA] = (u16**)0x879D194,
-    [LANGUAGE_ENGLISH] = (u16**)0x879D50C,
-    [LANGUAGE_GERMAN] = (u16**)0x879D890,
-    [LANGUAGE_FRENCH] = (u16**)0x879DC14,
-    [LANGUAGE_ITALIAN] = (u16**)0x879DF98,
-    [LANGUAGE_SPANISH] = (u16**)0x879E31C
+const u16** sNavConversationTextPointers[LANGUAGE_COUNT] = {
+    [LANGUAGE_JAPANESE] = sNavConversationTextJapanesePointers,
+    [LANGUAGE_HIRAGANA] = sNavConversationTextHiraganaPointers,
+    [LANGUAGE_ENGLISH] = sNavConversationTextEnglishPointers,
+    [LANGUAGE_GERMAN] = sNavConversationTextGermanPointers,
+    [LANGUAGE_FRENCH] = sNavConversationTextFrenchPointers,
+    [LANGUAGE_ITALIAN] = sNavConversationTextItalianPointers,
+    [LANGUAGE_SPANISH] = sNavConversationTextSpanishPointers
 };
 
-u16** sPauseScreenTextPointers[LANGUAGE_COUNT] = {
-    [LANGUAGE_JAPANESE] = (u16**)0x879CFD8,
-    [LANGUAGE_HIRAGANA] = (u16**)0x879D35C,
-    [LANGUAGE_ENGLISH] = (u16**)0x879D6D4,
-    [LANGUAGE_GERMAN] = (u16**)0x879DA58,
-    [LANGUAGE_FRENCH] = (u16**)0x879DDDC,
-    [LANGUAGE_ITALIAN] = (u16**)0x879E160,
-    [LANGUAGE_SPANISH] = (u16**)0x879E4E4
+const u16** sPauseScreenTextPointers[LANGUAGE_COUNT] = {
+    [LANGUAGE_JAPANESE] = sPauseScreenTextJapanesePointers,
+    [LANGUAGE_HIRAGANA] = sPauseScreenTextHiraganaPointers,
+    [LANGUAGE_ENGLISH] = sPauseScreenTextEnglishPointers,
+    [LANGUAGE_GERMAN] = sPauseScreenTextGermanPointers,
+    [LANGUAGE_FRENCH] = sPauseScreenTextFrenchPointers,
+    [LANGUAGE_ITALIAN] = sPauseScreenTextItalianPointers,
+    [LANGUAGE_SPANISH] = sPauseScreenTextSpanishPointers
 };
 
 static u32 sArray_79c128[9] = {

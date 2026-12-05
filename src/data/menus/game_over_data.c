@@ -130,5 +130,4 @@ const u16 sGameOverObjPal[16 * PAL_ROW] = INCBIN_U16("data/game_over/object.pal"
 const u32 sGameOverBgTilemap[369] = INCBIN_U32("data/game_over/background.tm.lz");
 const u32 sGameOverTextTilemap[193] = INCBIN_U32("data/game_over/text.tm.lz");
 
-static const u8 sBlob_73cfac_7478a0[] = INCBIN_U8("data/Blob_73cfac_7478a0.bin");
-
+static const u8 sBlob_73cfac_740f08[] = INCBIN_U8("data/Blob_73cfac_740f08.bin");

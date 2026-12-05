@@ -1,7 +1,7 @@
 #include "nav_conversation_graphics.h"
 
 #include "globals.h"
-// #include "menus/pause_screen.h"
+#include "menus/pause_screen.h"
 #include "text.h"
 
 #include "data/event_data.h"
@@ -18,10 +18,6 @@
 #include "structs/display.h"
 #include "structs/event.h"
 #include "structs/connection.h"
-
-// TODO: Remove
- void PauseScreenVBlank(void);
- void PauseScreenVBlank_Unused(void);
 
 extern u16** sPauseScreenTextPointers[LANGUAGE_COUNT];
 extern u16** sMessageTextPointers[LANGUAGE_COUNT];
@@ -236,7 +232,7 @@ void ProcessEasySleepText(void)
             dst = EWRAM_BASE + 0xE000;
 
         // TODO: Message enum
-        pText = sMessageTextPointers[gLanguage][45 + i];
+        pText = sMessageTextPointers[gLanguage][MESSAGE_ENGAGE_SLEEP_MODE_1 + i];
         totalLength = 0;
 
         for (; totalLength < 2 * TEXT_LINE_WIDTH && *pText != CHAR_TERMINATOR; pText++, totalLength += width)
@@ -299,8 +295,7 @@ void ProcessEasySleepText(void)
     }
 
     dst = EWRAM_BASE + 0xF000;
-    // TODO: Message enum
-    pText = sMessageTextPointers[gLanguage][47];
+    pText = sMessageTextPointers[gLanguage][MESSAGE_ENGAGE_SLEEP_MODE_3];
     totalLength = 0;
 
     for (; totalLength < 2 * TEXT_LINE_WIDTH && *pText != CHAR_TERMINATOR; pText++, totalLength += width)

@@ -28,7 +28,7 @@ static const u32* sGameOverTextGfxPointers[LANGUAGE_COUNT] = {
     sGameOverTextGfx_Spanish
 };
 
-static u8 sBlob_79e890_79eca0[] = INCBIN_U8("data/Blob_79e890_79eca0.bin");
+static u8 sBlob_79e890_79ea08[] = INCBIN_U8("data/Blob_79e890_79ea08.bin");
 
  /**
  * @brief 9deb4 | a4 | Main handler for the game over menu

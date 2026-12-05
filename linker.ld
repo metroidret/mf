@@ -1102,6 +1102,7 @@ SECTIONS {
         src/data/text_data.o(.rodata);
         src/data/sa_x_close_up.o(.rodata);
         src/data/menus/game_over_data.o(.rodata);
+        src/data/menus/file_select_data.o(.rodata);
         src/data/ending_data.o(.rodata);
         src/data/sprite_pointers.o(.rodata);
         src/data/frame_data_pointers.o(.rodata);
@@ -1121,7 +1122,9 @@ SECTIONS {
         src/nav_conversation_graphics.o(.data);
         src/projectile.o(.data);
         src/new_file_intro.o(.data);
+        src/data/text_pointers.o(.data);
         src/menus/game_over.o(.data);
+        src/menus/file_select.o(.data);
         src/ending.o(.data);
     } >rom
 }

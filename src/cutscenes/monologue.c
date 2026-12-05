@@ -6,6 +6,7 @@
 #include "cutscenes/restricted_lab_detaching.h"
 
 #include "data/cutscene_data.h"
+#include "data/text_pointers.h"
 
 void CutsceneMonologueProcessCursor(struct MonologueOam* pOam);
 void unk_9d09c(struct MonologueOam* pOam);

@@ -1,12 +1,13 @@
 #ifndef NEW_FILE_INTRO_H
 #define NEW_FILE_INTRO_H
 
+#include "types.h"
 #include "globals.h"
 
 #include "constants/new_file_intro.h"
 #include "constants/game_state.h"
 
-extern const u16** sNavigationTextPointers[LANGUAGE_COUNT];
+extern const u16** sNavConversationTextPointers_Copy[LANGUAGE_COUNT];
 extern const u32* sIntroSamusSittingBgGfxPointers[5];
 extern const u32* sTitleIntroCollisionWarningBgGfxPointers[5];
 extern const u32* sTitleIntroCollisionWarningObjGfxPointers[6];
@@ -17,10 +18,6 @@ extern const u32* sMonologueBgGfxPointers[CUTSCENE_MONOLOGUE_COUNT];
 extern const u32* sMonologueObjGfxPointers[CUTSCENE_MONOLOGUE_COUNT];
 extern const u32* sMonologueTilemapPointers[CUTSCENE_MONOLOGUE_COUNT];
 extern const struct FrameData* sMonologueOamPointers[CUTSCENE_MONOLOGUE_COUNT][2];
-
-extern const u16** sLocationTextPointers[LANGUAGE_COUNT];
-extern const u16** sMonologueTextPointers[LANGUAGE_COUNT];
-extern u16** sMessageTextPointers[LANGUAGE_COUNT];
 
 boolu32 TitleIntroHandler(void);
 boolu32 NewFileIntroHandler(void);
