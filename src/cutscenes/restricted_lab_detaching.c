@@ -468,7 +468,7 @@ u8 CutsceneRestrictedLabDetachingSetupOam(RestrictedLabDetachingOamType type, s1
     }
     else if (type == RESTRICTED_LAB_DETACHING_OAM_TYPE_EXPLOSION_PARTICLE)
     {
-        MISC_CUTSCENE_DATA.oam[slot].unk_16_3 = 1;
+        MISC_CUTSCENE_DATA.oam[slot].objMode = OAM_OBJ_MODE_SEMI_TRANSPARENT;
         MISC_CUTSCENE_DATA.oam[slot].priority = 1;
         MISC_CUTSCENE_DATA.oam[slot].pOam = sRestrictedLabDetachingExplosionParticleOam;
         MISC_CUTSCENE_DATA.oam[slot].pFunction = CutsceneRestrictedLabDetachingProcessParticle;

@@ -3,13 +3,11 @@
 #include "globals.h"
 #include "new_file_intro.h"
 
+#include "cutscenes/cutscene_util.h"
 #include "cutscenes/restricted_lab_detaching.h"
 
 #include "data/cutscene_data.h"
 #include "data/text_pointers.h"
-
-void CutsceneMonologueProcessCursor(struct MonologueOam* pOam);
-void unk_9d09c(struct MonologueOam* pOam);
 
 /**
  * @brief 9994c | 78 | Main handler for a cutscene
@@ -348,21 +346,21 @@ u8 CutsceneElevatorMonologueSetupOam(ElevatorMonologueOamType type, s16 xPositio
     {
         MONOLOGUE_DATA.oam[slot].palette = 15;
         MONOLOGUE_DATA.oam[slot].tile = 0x3E0;
-        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam;
+        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam_Typing;
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneMonologueProcessCursor;
     }
     else if (type == ELEVATOR_MONOLOGUE_OAM_TYPE_SAMUS)
     {
         MONOLOGUE_DATA.oam[slot].priority = 3;
         MONOLOGUE_DATA.oam[slot].pOam = sMonologueOamPointers[gCurrentCutscene - 1][0];
-        MONOLOGUE_DATA.oam[slot].pFunction = unk_9d09c;
+        MONOLOGUE_DATA.oam[slot].pFunction = CutsceneElevatorMonologueProcessOam_Empty;
     }
     else if (type == ELEVATOR_MONOLOGUE_OAM_TYPE_SAMUS_OBJ_WINDOW)
     {
         MONOLOGUE_DATA.oam[slot].objMode = OAM_OBJ_MODE_WINDOW;
         MONOLOGUE_DATA.oam[slot].priority = 3;
         MONOLOGUE_DATA.oam[slot].pOam = sMonologueOamPointers[gCurrentCutscene - 1][0];
-        MONOLOGUE_DATA.oam[slot].pFunction = unk_9d09c;
+        MONOLOGUE_DATA.oam[slot].pFunction = CutsceneElevatorMonologueProcessOam_Empty;
     }
     else if (type == ELEVATOR_MONOLOGUE_OAM_TYPE_SCROLLER_UP)
     {
@@ -684,7 +682,7 @@ u8 CutsceneInternalMonologueSetupOam(InternalMonologueOamType type, s16 xPositio
         MONOLOGUE_DATA.oam[slot].priority = 2;
         MONOLOGUE_DATA.oam[slot].palette = 15;
         MONOLOGUE_DATA.oam[slot].tile = 0x3E0;
-        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam;
+        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam_Typing;
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneMonologueProcessCursor;
     }
 
@@ -859,7 +857,7 @@ u8 CutsceneFederationMonologueSetupOam(FederationMonologueOamType type, s16 xPos
         MONOLOGUE_DATA.oam[slot].priority = 0;
         MONOLOGUE_DATA.oam[slot].palette = 15;
         MONOLOGUE_DATA.oam[slot].tile = 0x3E0;
-        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam;
+        MONOLOGUE_DATA.oam[slot].pOam = sMonologueCursorOam_Typing;
         MONOLOGUE_DATA.oam[slot].pFunction = CutsceneMonologueProcessCursor;
     }
 
