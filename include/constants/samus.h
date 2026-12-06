@@ -253,42 +253,54 @@ enum SamusDestructingAction {
 
 // --- Flags ---
 
-#define SMF_NONE 0
-#define SMF_HIGH_JUMP (1 << 0)
-#define SMF_SPEED_BOOSTER (1 << 1)
-#define SMF_SPACE_JUMP (1 << 2)
-#define SMF_SCREW_ATTACK (1 << 3)
-#define SMF_VARIA_SUIT (1 << 4)
-#define SMF_GRAVITY_SUIT (1 << 5)
-#define SMF_MORPH_BALL (1 << 6)
-#define SMF_SA_X_SUIT (1 << 7)
+enum SuitMiscFlags {
+    SMF_NONE = 0,
+    SMF_HIGH_JUMP = 1 << 0,
+    SMF_SPEED_BOOSTER = 1 << 1,
+    SMF_SPACE_JUMP = 1 << 2,
+    SMF_SCREW_ATTACK = 1 << 3,
+    SMF_VARIA_SUIT = 1 << 4,
+    SMF_GRAVITY_SUIT = 1 << 5,
+    SMF_MORPH_BALL = 1 << 6,
+    SMF_SA_X_SUIT = 1 << 7
+};
 
-#define BF_NONE 0
-#define BF_CHARGE_BEAM (1 << 0)
-#define BF_WIDE_BEAM (1 << 1)
-#define BF_PLASMA_BEAM (1 << 2)
-#define BF_WAVE_BEAM (1 << 3)
-#define BF_ICE_BEAM (1 << 4)
+enum BeamFlags {
+    BF_NONE = 0,
+    BF_CHARGE_BEAM = 1 << 0,
+    BF_WIDE_BEAM = 1 << 1,
+    BF_PLASMA_BEAM = 1 << 2,
+    BF_WAVE_BEAM = 1 << 3,
+    BF_ICE_BEAM = 1 << 4
+};
 
-#define MBF_NONE 0
-#define MBF_MISSILES (1 << 0)
-#define MBF_SUPER_MISSILES (1 << 1)
-#define MBF_ICE_MISSILES (1 << 2)
-#define MBF_DIFFUSION_MISSILES (1 << 3)
-#define MBF_BOMBS (1 << 4)
-#define MBF_POWER_BOMBS (1 << 5)
+enum MissileBombFlags {
+    MBF_NONE = 0,
+    MBF_MISSILES = 1 << 0,
+    MBF_SUPER_MISSILES = 1 << 1,
+    MBF_ICE_MISSILES = 1 << 2,
+    MBF_DIFFUSION_MISSILES = 1 << 3,
+    MBF_BOMBS = 1 << 4,
+    MBF_POWER_BOMBS = 1 << 5
+};
+
 #define MBF_ANY_MISSILE (MBF_MISSILES | MBF_SUPER_MISSILES | MBF_ICE_MISSILES | MBF_DIFFUSION_MISSILES)
 
-#define WH_NONE (0 << 0)
-#define WH_MISSILES (1 << 0)
-#define WH_POWER_BOMB (1 << 4)
+enum WeaponHighlight {
+    WH_NONE = 0,
+    WH_MISSILES = 1 << 0,
+    WH_POWER_BOMB = 1 << 4
+};
 
-#define SCD_NONE (0 << 0)
-#define SCD_TOP_LEFT_MOST (1 << 0)
-#define SCD_TOP_LEFT_MIDDLE (1 << 1)
-#define SCD_TOP_RIGHT_MIDDLE (1 << 2)
-#define SCD_TOP_RIGHT_MOST (1 << 3)
-#define SCD_SLOPE (1 << 4)
+enum SamusCollisionDetection {
+    SCD_NONE = 0,
+    SCD_TOP_LEFT_MOST = 1 << 0,
+    SCD_TOP_LEFT_MIDDLE = 1 << 1,
+    SCD_TOP_RIGHT_MIDDLE = 1 << 2,
+    SCD_TOP_RIGHT_MOST = 1 << 3,
+    SCD_SLOPE = 1 << 4
+};
+
 
 // --- Collision ---
 

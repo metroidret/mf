@@ -142,7 +142,7 @@ const u8 sPauseScreenMapArrowOamInfo[4][PAUSE_OAM_INFO_COUNT] = {
     }
 };
 
-const u8 sPauseDebugBeamFlags[5] = {
+const u8 sStatusScreenBeamFlags[5] = {
     [0] = BF_CHARGE_BEAM,
     [1] = BF_WIDE_BEAM,
     [2] = BF_PLASMA_BEAM,
@@ -150,24 +150,24 @@ const u8 sPauseDebugBeamFlags[5] = {
     [4] = BF_ICE_BEAM,
 };
 
-const u8 sPauseDebugMissileFlags[4] = {
+const u8 sStatusScreenMissileFlags[4] = {
     [0] = MBF_MISSILES,
     [1] = MBF_SUPER_MISSILES,
     [2] = MBF_ICE_MISSILES,
     [3] = MBF_DIFFUSION_MISSILES,
 };
 
-const u8 sPauseDebugBombFlags[2] = {
+const u8 sStatusScreenBombFlags[2] = {
     [0] = MBF_BOMBS,
     [1] = MBF_POWER_BOMBS,
 };
 
-const u8 sPauseDebugSuitFlags[2] = {
+const u8 sStatusScreenSuitFlags[2] = {
     [0] = SMF_VARIA_SUIT,
     [1] = SMF_GRAVITY_SUIT,
 };
 
-const u8 sPauseDebugMiscFlags[5] = {
+const u8 sStatusScreenMiscFlags[5] = {
     [0] = SMF_MORPH_BALL,
     [1] = SMF_HIGH_JUMP,
     [2] = SMF_SPEED_BOOSTER,
@@ -176,11 +176,11 @@ const u8 sPauseDebugMiscFlags[5] = {
 };
 
 const u8 sStatusScreenSectionSizes[5] = {
-    [0] = ARRAY_SIZE(sPauseDebugBeamFlags),
-    [1] = ARRAY_SIZE(sPauseDebugMissileFlags),
-    [2] = ARRAY_SIZE(sPauseDebugBombFlags),
-    [3] = ARRAY_SIZE(sPauseDebugSuitFlags),
-    [4] = ARRAY_SIZE(sPauseDebugMiscFlags),
+    [0] = ARRAY_SIZE(sStatusScreenBeamFlags),
+    [1] = ARRAY_SIZE(sStatusScreenMissileFlags),
+    [2] = ARRAY_SIZE(sStatusScreenBombFlags),
+    [3] = ARRAY_SIZE(sStatusScreenSuitFlags),
+    [4] = ARRAY_SIZE(sStatusScreenMiscFlags),
 };
 
 const u16 sPauseDebugNumbersIncrementValues[5] = {

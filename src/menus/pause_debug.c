@@ -77,7 +77,7 @@ u32 PauseDebugModifyValues(void)
     updateFlag = PAUSE_DEBUG_EDIT_NONE;
 
     // Find which section is currently selected
-    for (i = 0; i < PAUSE_DEBUG_SECTION_END; i++)
+    for (i = 0; i < PAUSE_DEBUG_SECTION_COUNT; i++)
     {
         if (PAUSE_DEBUG_SECTION_INFO_TOP(i) > cursorY)
             continue;
@@ -126,7 +126,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected beam and clear ability count
-                gEquipment.beamStatus ^= sPauseDebugBeamFlags[cursorY];
+                gEquipment.beamStatus ^= sStatusScreenBeamFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -135,7 +135,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected missile and clear ability count
-                gEquipment.weaponsStatus ^= sPauseDebugMissileFlags[cursorY];
+                gEquipment.weaponsStatus ^= sStatusScreenMissileFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -144,7 +144,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected bomb and clear ability count
-                gEquipment.weaponsStatus ^= sPauseDebugBombFlags[cursorY];
+                gEquipment.weaponsStatus ^= sStatusScreenBombFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -153,7 +153,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected suit and clear ability count
-                gEquipment.suitMiscStatus ^= sPauseDebugSuitFlags[cursorY];
+                gEquipment.suitMiscStatus ^= sStatusScreenSuitFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -162,7 +162,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected misc and clear ability count
-                gEquipment.suitMiscStatus ^= sPauseDebugMiscFlags[cursorY];
+                gEquipment.suitMiscStatus ^= sStatusScreenMiscFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -622,12 +622,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_BEAM || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugBeamFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenBeamFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_BEAM) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_BEAM)];
 
-            if (gEquipment.beamStatus & sPauseDebugBeamFlags[i])
+            if (gEquipment.beamStatus & sStatusScreenBeamFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -641,12 +641,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_MISSILE || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugMissileFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenMissileFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_MISSILE) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_MISSILE)];
 
-            if (gEquipment.weaponsStatus & sPauseDebugMissileFlags[i])
+            if (gEquipment.weaponsStatus & sStatusScreenMissileFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -660,12 +660,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_BOMB || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugBombFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenBombFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_BOMB) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_BOMB)];
 
-            if (gEquipment.weaponsStatus & sPauseDebugBombFlags[i])
+            if (gEquipment.weaponsStatus & sStatusScreenBombFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -679,12 +679,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_SUIT || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugSuitFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenSuitFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_SUIT) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_SUIT)];
 
-            if (gEquipment.suitMiscStatus & sPauseDebugSuitFlags[i])
+            if (gEquipment.suitMiscStatus & sStatusScreenSuitFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -698,12 +698,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_MISC || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugMiscFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenMiscFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_MISC) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_MISC)];
 
-            if (gEquipment.suitMiscStatus & sPauseDebugMiscFlags[i])
+            if (gEquipment.suitMiscStatus & sStatusScreenMiscFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -905,7 +905,7 @@ void PauseDebugDrawMenuAndDoor(void)
     s32 i;
 
     dst = VRAM_BASE + 0xC800;
-    position = sDebugLocationSectionInfo[0][0] * HALF_BLOCK_SIZE + sDebugLocationSectionInfo[0][1];
+    position = sPauseDebugLocationSectionInfo[0][0] * HALF_BLOCK_SIZE + sPauseDebugLocationSectionInfo[0][1];
     position += 2;
 
     for (i = position, value = 100; value > 0; value /= 10, i++)
@@ -913,7 +913,7 @@ void PauseDebugDrawMenuAndDoor(void)
         dst[i] = 0x3080 + (gCurrentRoom + 1) / value % 10;
     }
 
-    position = sDebugLocationSectionInfo[1][0] * HALF_BLOCK_SIZE + sDebugLocationSectionInfo[1][1];
+    position = sPauseDebugLocationSectionInfo[1][0] * HALF_BLOCK_SIZE + sPauseDebugLocationSectionInfo[1][1];
     position += 2;
 
     for (i = position, value = 100; value > 0; value /= 10, i++)
@@ -1248,15 +1248,15 @@ void PauseDebugCheckSetMaxHealthOrAmmo(void)
         // Set max value, update current, max then re-draw
         gEquipment.currentEnergy = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_HEALTH];
         gEquipment.maxEnergy = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_HEALTH];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
 
         gEquipment.currentMissiles = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_MISSILES];
         gEquipment.maxMissiles = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_MISSILES];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
 
         gEquipment.currentPowerBombs = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_POWER_BOMBS];
         gEquipment.maxPowerBombs = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_POWER_BOMBS];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
 
         return;
     }
@@ -1266,15 +1266,15 @@ void PauseDebugCheckSetMaxHealthOrAmmo(void)
         // Set min value, update current, max then re-draw
         gEquipment.currentEnergy = 99;
         gEquipment.maxEnergy = 99;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
 
         gEquipment.currentMissiles = 10;
         gEquipment.maxMissiles = 10;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
 
         gEquipment.currentPowerBombs = 10;
         gEquipment.maxPowerBombs = 10;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
     }
 }
 

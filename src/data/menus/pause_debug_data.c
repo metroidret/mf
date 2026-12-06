@@ -118,7 +118,7 @@ const u8 sPauseDebugEventNames[EVENT_END][EVENT_NAME_SIZE] = {
     [EVENT_ESCAPED_ON_SHIP] = SHIFT_JIS("END         エンド            "),
 };
 
-const u8 sDebugLocationSectionInfo[2][2] = {
+const u8 sPauseDebugLocationSectionInfo[2][2] = {
     [0] = {
         [0] = 12,
         [1] = 17,
@@ -129,38 +129,38 @@ const u8 sDebugLocationSectionInfo[2][2] = {
     }
 };
 
-const u8 sDebugSectionInfo[PAUSE_DEBUG_SECTION_END][5] = {
+const u8 sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_COUNT][5] = {
     [PAUSE_DEBUG_SECTION_BEAM] = {
         [0] = 4,
-        [1] = 4 + ARRAY_SIZE(sPauseDebugBeamFlags) - 1,
+        [1] = 4 + ARRAY_SIZE(sStatusScreenBeamFlags) - 1,
         [2] = 1,
         [3] = 7,
         [4] = PAUSE_DEBUG_SECTION_BEAM,
     },
     [PAUSE_DEBUG_SECTION_MISSILE] = {
         [0] = 11,
-        [1] = 11 + ARRAY_SIZE(sPauseDebugMissileFlags) - 1,
+        [1] = 11 + ARRAY_SIZE(sStatusScreenMissileFlags) - 1,
         [2] = 1,
         [3] = 7,
         [4] = PAUSE_DEBUG_SECTION_MISSILE,
     },
     [PAUSE_DEBUG_SECTION_BOMB] = {
         [0] = 3,
-        [1] = 3 + ARRAY_SIZE(sPauseDebugBombFlags) - 1,
+        [1] = 3 + ARRAY_SIZE(sStatusScreenBombFlags) - 1,
         [2] = 9,
         [3] = 15,
         [4] = PAUSE_DEBUG_SECTION_BOMB,
     },
     [PAUSE_DEBUG_SECTION_SUIT] = {
         [0] = 7,
-        [1] = 7 + ARRAY_SIZE(sPauseDebugSuitFlags) - 1,
+        [1] = 7 + ARRAY_SIZE(sStatusScreenSuitFlags) - 1,
         [2] = 9,
         [3] = 15,
         [4] = PAUSE_DEBUG_SECTION_SUIT,
     },
     [PAUSE_DEBUG_SECTION_MISC] = {
         [0] = 11,
-        [1] = 11 + ARRAY_SIZE(sPauseDebugMiscFlags) - 1,
+        [1] = 11 + ARRAY_SIZE(sStatusScreenMiscFlags) - 1,
         [2] = 9,
         [3] = 15,
         [4] = PAUSE_DEBUG_SECTION_MISC,
@@ -264,5 +264,3 @@ const u8 sDebugSectionInfo[PAUSE_DEBUG_SECTION_END][5] = {
         [4] = PAUSE_DEBUG_SECTION_QUICK_SAVE,
     },
 };
-
-static const u8 sBlob_58217b_58225c[] = INCBIN_U8("data/Blob_58217b_58225c.bin");

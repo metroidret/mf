@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "io.h"
 #include "macros.h"
+#include "menus/status_screen.h"
 #include "oam.h"
 
 #include "data/menus/pause_screen_data.h"
@@ -92,12 +93,12 @@ static u8 sPauseScreenTankCheckMarkOamInfo[TANK_NUM_COUNT][PAUSE_OAM_INFO_COUNT]
     }
 };
 
-static const u8* sPauseDebugItemFlagsPointers[5] = {
-    sPauseDebugBeamFlags,
-    sPauseDebugMissileFlags,
-    sPauseDebugBombFlags,
-    sPauseDebugSuitFlags,
-    sPauseDebugMiscFlags,
+const u8* sStatusScreenItemFlagsPointers[5] = {
+    sStatusScreenBeamFlags,
+    sStatusScreenMissileFlags,
+    sStatusScreenBombFlags,
+    sStatusScreenSuitFlags,
+    sStatusScreenMiscFlags,
 };
 
 u8 sUnk_79bebc[4] = {
