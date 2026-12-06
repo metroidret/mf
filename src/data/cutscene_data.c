@@ -31862,7 +31862,7 @@ static const u16 sOamFrame_663e4e[OAM_DATA_SIZE(2)] = {
 	OAM_ENTRY(0, -1, OAM_DIMS_8x8, OAM_X_FLIP, 3, 0, 0),
 };
 
-const struct FrameData sMonologueCursorOam[3] = {
+const struct FrameData sMonologueCursorOam_Typing[3] = {
 	[0] = {
 		.pFrame = sOamFrame_663e08,
 		.timer = 4
@@ -31874,7 +31874,7 @@ const struct FrameData sMonologueCursorOam[3] = {
 	[2] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_663e74[7] = {
+const struct FrameData sMonologueCursorOam_NextPage[7] = {
 	[0] = {
 		.pFrame = sOamFrame_663e24,
 		.timer = 6

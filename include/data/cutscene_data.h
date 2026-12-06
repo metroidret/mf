@@ -530,8 +530,8 @@ extern const u16 sMonologueElevatorObjPal_PowerSuit[6 * PAL_ROW];
 
 extern const struct FrameData sMonologueElevatorSamusOam_PowerSuit[5];
 extern const struct FrameData sMonologueElevatorCrossmemberOam_1[2];
-extern const struct FrameData sMonologueCursorOam[3];
-extern const struct FrameData sOam_663e74[7];
+extern const struct FrameData sMonologueCursorOam_Typing[3];
+extern const struct FrameData sMonologueCursorOam_NextPage[7];
 
 extern const u32 sMonologueElevatorBgGfx_MainDeck[3931];
 extern const u32 sMonologueElevatorObjGfx_VariaSuit[2771];

@@ -511,9 +511,7 @@ SECTIONS {
         src/cutscenes/federation_dispatch.o(.text);
         src/cutscenes/restricted_lab_detaching.o(.text);
         src/cutscenes/bsl_exploding.o(.text);
-
-        asm/disasm_0x0809c1c8.o(.text);
-
+        src/cutscenes/cutscene_util.o(.text);
         src/sa_x_close_up.o(.text);
         src/menus/game_over.o(.text);
 

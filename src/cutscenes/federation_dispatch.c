@@ -1,10 +1,11 @@
 #include "cutscenes/federation_dispatch.h"
+
 #include "globals.h"
 #include "audio.h"
 
-#include "data/cutscenes/federation_dispatch_data.h"
+#include "cutscenes/cutscene_util.h"
 
-void unk_9db70(); // Empty OAM handler
+#include "data/cutscenes/federation_dispatch_data.h"
 
 /**
  * @brief 9a9a8 | 84 | Main handler for the federation dispatch cutscene
@@ -157,7 +158,7 @@ u8 CutsceneFederationDispatchSetupOam(FederationDispatchOamType type, s16 xPosit
     if (type == FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PAD)
     {
         MISC_CUTSCENE_DATA.oam[slot].pOam = sFederationDispatchNavigationPadOam;
-        MISC_CUTSCENE_DATA.oam[slot].pFunction = unk_9db70;
+        MISC_CUTSCENE_DATA.oam[slot].pFunction = CutsceneProcessOam_Empty;
     }
     else if (type == FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PANEL_GLOW)
     {
@@ -167,7 +168,7 @@ u8 CutsceneFederationDispatchSetupOam(FederationDispatchOamType type, s16 xPosit
     else if (type == FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PANEL)
     {
         MISC_CUTSCENE_DATA.oam[slot].pOam = sFederationDispatchNavigationPanelOam;
-        MISC_CUTSCENE_DATA.oam[slot].pFunction = unk_9db70;
+        MISC_CUTSCENE_DATA.oam[slot].pFunction = CutsceneProcessOam_Empty;
     }
     else if (type == FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_SCREEN)
     {

@@ -1,11 +1,12 @@
 #include "cutscenes/bsl_exploding.h"
+
 #include "globals.h"
 
 #include "constants/audio.h"
 
-#include "data/cutscenes/restricted_lab_detaching_data.h"
+#include "cutscenes/cutscene_util.h"
 
-void unk_9db70(struct MiscCutsceneOam* pOam);
+#include "data/cutscenes/restricted_lab_detaching_data.h"
 
 /**
  * @brief 9c1c8 | 8c | Main handler for the BSL exploding cutscene
@@ -339,7 +340,7 @@ u8 CutsceneBslExplodingSetupOam(BslExplodingOamType type, s16 xPosition, s16 yPo
     {
         MISC_CUTSCENE_DATA.oam[slot].priority = 2;
         MISC_CUTSCENE_DATA.oam[slot].pOam = sBslExplodingBslOam_CloseUp;
-        MISC_CUTSCENE_DATA.oam[slot].pFunction = unk_9db70;
+        MISC_CUTSCENE_DATA.oam[slot].pFunction = CutsceneProcessOam_Empty;
     }
     else if (type == BSL_EXPLODING_OAM_TYPE_BSL_FAR)
     {
