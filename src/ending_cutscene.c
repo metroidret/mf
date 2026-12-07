@@ -165,8 +165,8 @@ void EndingShipFrontViewInit(void)
     CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.paletteTransferFlag, 0xFC);
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets1, sizeof(CUTSCENE_DATA.charPalOffsets1));
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets2, sizeof(CUTSCENE_DATA.charPalOffsets2));
 
     LZ77UncompVram(sEndingShipFrontViewBgGfx, VRAM_BASE);
     LZ77UncompVram(sEndingShipFrontTilemap, VRAM_BASE + 0xF000);
@@ -262,8 +262,8 @@ boolu32 EndingBslCrashingProcess(void)
             {
                 gWrittenToBldalpha_Eva = 10;
                 gWrittenToBldalpha_Evb = 10;
-                CUTSCENE_DATA.paletteTransferFlag = TRUE;
-                CUTSCENE_DATA.paletteTransferRow = 0;
+                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+                CUTSCENE_PALETTE_TRANSFER_1_ROW = 0;
             }
             else if (CUTSCENE_DATA.timer == 2 * DELTA_TIME)
             {
@@ -278,13 +278,13 @@ boolu32 EndingBslCrashingProcess(void)
             break;
 
         case 3:
-            if (CUTSCENE_DATA.paletteTransferRow < ARRAY_SIZE(sEndingBslExplosionFlashPal) / PAL_ROW - 1)
+            if (CUTSCENE_PALETTE_TRANSFER_1_ROW < ARRAY_SIZE(sEndingBslExplosionFlashPal) / PAL_ROW - 1)
             {
                 if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 15))
                 {
                     CUTSCENE_DATA.timer = 0;
-                    CUTSCENE_DATA.paletteTransferFlag = TRUE;
-                    CUTSCENE_DATA.paletteTransferRow++;
+                    CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+                    CUTSCENE_PALETTE_TRANSFER_1_ROW++;
                 }
             }
             else if (CUTSCENE_DATA.timer == ONE_THIRD_SECOND)
@@ -769,10 +769,10 @@ void EndingBslCrashingVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
+        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_PALETTE_TRANSFER_1_ROW * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
@@ -913,8 +913,8 @@ void EndingAdamConversationInit(void)
     CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.paletteTransferFlag, 0xFC);
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets1, sizeof(CUTSCENE_DATA.charPalOffsets1));
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets2, sizeof(CUTSCENE_DATA.charPalOffsets2));
 
     LZ77UncompVram(sEndingSpaceMapGfx, VRAM_BASE + 0x8000);
     LZ77UncompVram(sEndingSpaceMapTilemap, VRAM_BASE + 0xF800);
@@ -980,8 +980,8 @@ void EndingAnimalsInit(void)
     CallbackSetVBlank(SpecialCutsceneInitVBlank);
 
     DMA3_FILL_32(0, &CUTSCENE_DATA.oam, sizeof(CUTSCENE_DATA.oam));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.unk_14, sizeof(CUTSCENE_DATA.unk_14));
-    DMA3_FILL_16(0, &CUTSCENE_DATA.paletteTransferFlag, 0xFC);
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets1, sizeof(CUTSCENE_DATA.charPalOffsets1));
+    DMA3_FILL_16(0, &CUTSCENE_DATA.charPalOffsets2, sizeof(CUTSCENE_DATA.charPalOffsets2));
 
     LZ77UncompVram(sEndingAnimalsGfx_Top, VRAM_BASE);
     LZ77UncompVram(sEndingAnimalsGfx_Bottom, VRAM_BASE + 0x8000);
@@ -1072,11 +1072,11 @@ boolu32 EndingInShipProcess(void)
             {
                 CUTSCENE_DATA.timer = 0;
                 WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) | DCNT_BG0);
-                CUTSCENE_DATA.unk_12 = 0;
-                CUTSCENE_DATA.unk_10 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
-                CUTSCENE_DATA.unk_212 = 0;
+                CUTSCENE_DATA.textTileStartY = 0;
+                CUTSCENE_DATA.textTileStartX = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.indent = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_ENDING];
                 CUTSCENE_DATA.subStage = 2;
             }
@@ -1380,7 +1380,7 @@ void EndingProcessMonologueCursor(struct SpecialCutsceneOam* pOam)
     if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
     {
         pOam->xPosition = 118;
-        pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 24;
+        pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 24;
     }
     else
     {
@@ -1501,8 +1501,8 @@ void EndingProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
     }
     else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
     {
-        pOam->xPosition = CUTSCENE_DATA.unk_C * 8 + CUTSCENE_DATA.unk_212 + 14;
-        pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 132;
+        pOam->xPosition = CUTSCENE_DATA.textTileX * 8 + CUTSCENE_DATA.indent + 14;
+        pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 132;
         pOam->animationDurationCounter = 0;
         pOam->currentAnimationFrame = 0;
     }
@@ -1521,8 +1521,8 @@ void EndingProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
     }
     else
     {
-        pOam->xPosition = CUTSCENE_DATA.unk_C * 8 + CUTSCENE_DATA.unk_212 + 14;
-        pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 132;
+        pOam->xPosition = CUTSCENE_DATA.textTileX * 8 + CUTSCENE_DATA.indent + 14;
+        pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 132;
         pOam->animationDurationCounter = 0;
         pOam->currentAnimationFrame = 0;
     }
@@ -1579,9 +1579,9 @@ void EndingProcessAdamPanel(struct SpecialCutsceneOam* pOam)
             {
                 if (pOam->animationDurationCounter == 15)
                 {
-                    CUTSCENE_DATA.unk_212 = 0;
-                    CUTSCENE_DATA.unk_E = 0;
-                    CUTSCENE_DATA.unk_C = 0;
+                    CUTSCENE_DATA.indent = 0;
+                    CUTSCENE_DATA.textTileY = 0;
+                    CUTSCENE_DATA.textTileX = 0;
                     CUTSCENE_DATA.pText = sNavConversationTextPointers_Copy[gLanguage][NCT_112];
                 }
             }
@@ -1905,7 +1905,7 @@ void EndingMonologueVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    unk_98158();
+    SpecialCutsceneProcessMonologueTextColorFade();
 }
 
 /**

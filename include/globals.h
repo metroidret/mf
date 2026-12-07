@@ -11,6 +11,7 @@
 #include "structs/game_over.h"
 #include "structs/monologue.h"
 #include "structs/misc_cutscene.h"
+#include "structs/non_gameplay_ram_unused.h"
 
 struct InGameData {
     u8 clipdataCode[640];
@@ -27,6 +28,7 @@ union NonGameplayRam {
     struct GameOverData gameOver;
     struct MonologueData monologue;
     struct MiscCutsceneData miscCutscene;
+    struct NonGameplayRamUnused unused;
     u8 size[1344];
 };
 

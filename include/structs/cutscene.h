@@ -3,6 +3,20 @@
 
 #include "types.h"
 
+#include "structs/monologue.h" // For monologue text defines
+
+#define CUTSCENE_PALETTE_TRANSFER_1_FLAG    CUTSCENE_DATA.charPalOffsets2[0]
+#define CUTSCENE_PALETTE_TRANSFER_1_ROW     CUTSCENE_DATA.charPalOffsets2[1]
+#define CUTSCENE_PALETTE_TRANSFER_2_FLAG    CUTSCENE_DATA.charPalOffsets2[28]
+#define CUTSCENE_PALETTE_TRANSFER_2_ROW     CUTSCENE_DATA.charPalOffsets2[29]
+#define CUTSCENE_PALETTE_TRANSFER_3_FLAG    CUTSCENE_DATA.charPalOffsets2[56]
+#define CUTSCENE_PALETTE_TRANSFER_3_ROW     CUTSCENE_DATA.charPalOffsets2[57]
+#define CUTSCENE_SHIP_LANDING_UNUSED_UNK0   CUTSCENE_DATA.charPalOffsets2[224]
+#define CUTSCENE_SHIP_LANDING_UNUSED_UNK1   CUTSCENE_DATA.charPalOffsets2[225]
+#define CUTSCENE_WINDOW_RADIUS              CUTSCENE_DATA.charPalOffsets2[227]
+#define CUTSCENE_WINDOW_CENTER_X            CUTSCENE_DATA.charPalOffsets2[228]
+#define CUTSCENE_WINDOW_CENTER_Y            CUTSCENE_DATA.charPalOffsets2[229]
+
 struct SpecialCutsceneOam {
     s16 spawnX;
     s16 spawnY;
@@ -10,18 +24,18 @@ struct SpecialCutsceneOam {
     s16 scaling;
     s16 unk_8;
     u16 unk_A;
-    s16 xPosition;                // 0xC
-    s16 yPosition;                // 0xE
-    u8 type;                       // 0x10
-    u8 currentAnimationFrame;      // 0x11
-    u8 animationDurationCounter;   // 0x12
-    u8 timer;                      // 0x13
-    u8 stage;                      // 0x14
+    s16 xPosition;
+    s16 yPosition;
+    u8 type;
+    u8 currentAnimationFrame;
+    u8 animationDurationCounter;
+    u8 timer;
+    u8 stage;
     u8 rotation;
     u8 unk_16;
     u8 unk_17;
     boolu32 isDrawn : 1;
-    u32 affineMode : 2;         // Can't be u8
+    u32 affineMode : 2;
     u32 objMode : 2;
     u32 mosaic : 1;
     u32 xFlip : 1;
@@ -30,8 +44,8 @@ struct SpecialCutsceneOam {
     u32 priority : 2;
     u32 palette : 4;
     u8 unk_1B;
-    const struct FrameData* pOam;  // 0x1C
-    void (*pFunction)(struct SpecialCutsceneOam*);               // 0x20
+    const struct FrameData* pOam;
+    void (*pFunction)(struct SpecialCutsceneOam*);
 };
 
 struct CutsceneData {
@@ -39,31 +53,16 @@ struct CutsceneData {
     const u16* pText2;
     u16 stage;
     u16 unk_A;
-    u16 unk_C;
-    u16 unk_E;
-    u16 unk_10;
-    u16 unk_12;
-    u8 unk_14[252];
-    boolu8 paletteTransferFlag;
-    u8 paletteTransferRow;
-    u8 unk_112[26];
-    u8 unk_12C;
-    u8 unk_12D;
-    u8 unk_12E[26];
-    u8 unk_148;
-    u8 unk_149;
-    u8 unk_14A[166];
-    u8 unk_1F0;
-    u8 unk_1F1;
-    u8 unk_1F2;
-    u8 unk_1F3;
-    u8 unk_1F4;
-    u8 unk_1F5;
-    u8 unk_1F6[22];
+    u16 textTileX;
+    u16 textTileY;
+    u16 textTileStartX;
+    u16 textTileStartY;
+    s8 charPalOffsets1[MONOLOGUE_TEXT_TILES_PER_LINE * MONOLOGUE_TEXT_LINES];
+    u8 charPalOffsets2[MONOLOGUE_TEXT_TILES_PER_LINE * MONOLOGUE_TEXT_LINES];
     u16 unk_20C;
     u16 unk_20E;
     u16 timer;
-    u8 unk_212;
+    u8 indent;
     u8 unk_213;
     u8 subStage;
     u8 numberOfProcessedOam;

@@ -604,9 +604,9 @@ boolu32 NewFileIntroSamusShipFlyingProcess(void)
             else if (CUTSCENE_DATA.timer == 100)
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_3];
                 CUTSCENE_DATA.subStage = 1;
             }
@@ -788,9 +788,9 @@ boolu32 NewFileIntroSamusFaintingProcess(void)
             else if (CUTSCENE_DATA.timer == 60)
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_4];
                 CUTSCENE_DATA.subStage = 1;
             }
@@ -976,9 +976,9 @@ void NewFileIntroSamusLosingConsciousnessVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
         DMA3_COPY_32(sIntroSamusCloseupGrayscalePal, PALRAM_BASE, 4 * PAL_ROW_SIZE / 4);
     }
 }
@@ -1186,7 +1186,7 @@ boolu32 NewFileIntroSamusDriftingProcess(void)
             {
                 WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) & ~DCNT_BG2);
                 WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
-                CUTSCENE_DATA.paletteTransferFlag = TRUE;
+                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 3;
             }
@@ -2118,7 +2118,7 @@ u8 NewFileIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descending
     else if (type == 200)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
     else if (type == 201)
     {
@@ -2241,9 +2241,9 @@ boolu32 NewFileIntroSr388PreviewProcess(void)
             }
             else if (CUTSCENE_DATA.timer == 50)
             {
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_1];
             }
             else if (CUTSCENE_DATA.timer == 58)
@@ -2701,7 +2701,7 @@ u8 NewFileIntroSr388SetupOam(u8 type, s16 xPosition, s16 yPosition)
     else if (type == 50)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
 
     return slot;
@@ -2883,14 +2883,14 @@ boolu32 NewFileIntroInSr388Process(void)
         case 5:
             if (CUTSCENE_DATA.timer == 1)
             {
-                CUTSCENE_DATA.paletteTransferFlag = TRUE;
+                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
             }
             else if (CUTSCENE_DATA.timer == 30)
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_2];
                 CUTSCENE_DATA.subStage = 6;
             }
@@ -2925,9 +2925,9 @@ boolu32 NewFileIntroInSr388Process(void)
             {
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.unk_20C = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_3];
                 CUTSCENE_DATA.subStage = 8;
             }
@@ -4521,7 +4521,7 @@ u8 NewFileIntroInSr388SetupOam(IntroInSr388OamType type, s16 xPosition, s16 yPos
     else if (type == INTRO_IN_SR388_OAM_TYPE_NEXT_PAGE_ARROW)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
     else if (type == INTRO_IN_SR388_OAM_TYPE_UNK_255)
     {
@@ -4596,9 +4596,9 @@ void NewFileIntroInSr388VBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
 
         DMA3_COPY_32(sPal_5a9440, PALRAM_OBJ, 15 * PAL_ROW_SIZE / sizeof(u32));
         DMA3_COPY_32(sPal_5a9260, PALRAM_BASE, 15 * PAL_ROW_SIZE / sizeof(u32));
@@ -4694,9 +4694,9 @@ boolu32 NewFileIntroSamusGettingCuredOperationProcess(void)
         case 0:
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1))
             {
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = CUTSCENE_DATA.pText2;
             }
             else if (CUTSCENE_DATA.timer == CONVERT_SECONDS(2 + 2.f / 3))
@@ -4849,8 +4849,8 @@ void NewFileIntroSamusGettingCuredNervousSystemInit(void)
     NewFileIntroSamusGettingCuredSetupOam(INTRO_SAMUS_GETTING_CURED_OAM_TYPE_X_PARASITE_5, 44, 30);
     NewFileIntroSamusGettingCuredSetupOam(INTRO_SAMUS_GETTING_CURED_OAM_TYPE_X_PARASITE_6, 62, 121);
 
-    CUTSCENE_DATA.paletteTransferFlag = FALSE;
-    CUTSCENE_DATA.paletteTransferRow = 0;
+    CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
+    CUTSCENE_PALETTE_TRANSFER_1_ROW = 0;
 
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
@@ -4861,9 +4861,9 @@ void NewFileIntroSamusGettingCuredNervousSystemInit(void)
 
     WRITE_16(REG_WIN0V, C_16_2_8(0, SCREEN_SIZE_Y));
 
-    CUTSCENE_DATA.unk_1F3 = 70;
-    CUTSCENE_DATA.unk_1F4 = 120;
-    CUTSCENE_DATA.unk_1F5 = 78;
+    CUTSCENE_WINDOW_RADIUS = 70;
+    CUTSCENE_WINDOW_CENTER_X = SCREEN_X_MIDDLE;
+    CUTSCENE_WINDOW_CENTER_Y = 78;
 
     NewFileIntroSamusGettingCuredSetupWindow();
     NewFileIntroSamusGettingCuredSetupWindow();
@@ -4942,9 +4942,9 @@ boolu32 NewFileIntroSamusGettingCuredNervousSystemProcess(void)
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.5f))
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_9];
                 CUTSCENE_DATA.subStage = 4;
             }
@@ -5516,8 +5516,8 @@ void unk_8d660(struct SpecialCutsceneOam *pOam)
         if (pOam->unk_A > 20)
         {
             pOam->unk_A = 0;
-            CUTSCENE_DATA.paletteTransferFlag = TRUE;
-            CUTSCENE_DATA.paletteTransferRow = 0;
+            CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+            CUTSCENE_PALETTE_TRANSFER_1_ROW = 0;
             pOam->stage = 1;
         }
     }
@@ -5529,8 +5529,8 @@ void unk_8d660(struct SpecialCutsceneOam *pOam)
             pOam->unk_8++;
 
         value = HIGH_BYTE(sArray_5a9620[pOam->unk_8]);
-        CUTSCENE_DATA.paletteTransferRow = value;
-        CUTSCENE_DATA.paletteTransferFlag = TRUE;
+        CUTSCENE_PALETTE_TRANSFER_1_ROW = value;
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
     }
 }
 
@@ -5711,7 +5711,7 @@ u8 NewFileIntroSamusGettingCuredSetupOam(IntroSamusGettingCuredOamType type, s16
     else if (type == INTRO_SAMUS_GETTING_CURED_OAM_TYPE_NEXT_PAGE_ARROW)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
 
     return slot;
@@ -5770,12 +5770,12 @@ void NewFileIntroSamusGettingCuredNervousSystemVBlank(void)
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     WRITE_16(REG_BLDY, gWrittenToBldy);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
 
-        DMA3_COPY_32(sArray_79c2e4[CUTSCENE_DATA.paletteTransferRow], PALRAM_OBJ, 4 * PAL_ROW_SIZE / sizeof(u32));
-        DMA3_COPY_32(sArray_79c2e4[CUTSCENE_DATA.paletteTransferRow], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
+        DMA3_COPY_32(sArray_79c2e4[CUTSCENE_PALETTE_TRANSFER_1_ROW], PALRAM_OBJ, 4 * PAL_ROW_SIZE / sizeof(u32));
+        DMA3_COPY_32(sArray_79c2e4[CUTSCENE_PALETTE_TRANSFER_1_ROW], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
@@ -5876,9 +5876,9 @@ boolu32 NewFileIntroSamusFoundProcess(void)
             if (CUTSCENE_DATA.timer == TWO_THIRD_SECOND)
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_5];
                 CUTSCENE_DATA.subStage = 1;
             }
@@ -5997,9 +5997,9 @@ boolu32 NewFileIntroSamusFoundProcess(void)
             if (CUTSCENE_DATA.timer == ONE_THIRD_SECOND)
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_6];
                 CUTSCENE_DATA.subStage = 7;
             }
@@ -6030,9 +6030,9 @@ boolu32 NewFileIntroSamusFoundProcess(void)
             {
                 CUTSCENE_DATA.timer = 0;
                 DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_7];
                 CUTSCENE_DATA.subStage = 9;
             }
@@ -6103,9 +6103,9 @@ boolu32 NewFileIntroSamusFoundProcess(void)
             {
 	            CUTSCENE_DATA.timer = 0;
 	            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
-	            CUTSCENE_DATA.unk_212 = 0;
-	            CUTSCENE_DATA.unk_E = 0;
-	            CUTSCENE_DATA.unk_C = 0;
+	            CUTSCENE_DATA.indent = 0;
+	            CUTSCENE_DATA.textTileY = 0;
+	            CUTSCENE_DATA.textTileX = 0;
 	            CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_8];
 	            CUTSCENE_DATA.subStage = 13;
 	        }
@@ -6414,7 +6414,7 @@ u8 NewFileIntroSamusFoundSetupOam(IntroSamusFoundOamType type, s16 xPosition, s1
     else if (type == INTRO_SAMUS_FOUND_OAM_TYPE_NEXT_PAGE_ARROW)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
 
     return slot;
@@ -6569,9 +6569,9 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = CUTSCENE_DATA.pText2;
                 CUTSCENE_DATA.subStage = 3;
             }
@@ -6632,10 +6632,10 @@ boolu32 NewFileIntroSamusCuredProcess(void)
 	        {
 	            CUTSCENE_DATA.timer = 0;
 
-	            if (CUTSCENE_DATA.paletteTransferRow < 15)
+	            if (CUTSCENE_PALETTE_TRANSFER_1_ROW < 15)
 	            {
-	                CUTSCENE_DATA.paletteTransferRow++;
-	                CUTSCENE_DATA.paletteTransferFlag = TRUE;
+	                CUTSCENE_PALETTE_TRANSFER_1_ROW++;
+	                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
 	            }
 	            else
 	            {
@@ -6689,10 +6689,10 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             {
                 CUTSCENE_DATA.timer = 0;
 
-                if (CUTSCENE_DATA.unk_12D < 15)
+                if (CUTSCENE_PALETTE_TRANSFER_2_ROW < 15)
                 {
-                    CUTSCENE_DATA.unk_12D++;
-                    CUTSCENE_DATA.unk_12C = 1;
+                    CUTSCENE_PALETTE_TRANSFER_2_ROW++;
+                    CUTSCENE_PALETTE_TRANSFER_2_FLAG = TRUE;
                 }
                 else
                 {
@@ -6710,9 +6710,9 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             {
                 WRITE_16(REG_BLDCNT, BLDCNT_BRIGHTNESS_DECREASE_EFFECT | BLDCNT_SCREEN_FIRST_TARGET);
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_212 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_10];
                 CUTSCENE_DATA.subStage = 10;
             }
@@ -6923,7 +6923,7 @@ u8 NewFileIntroSamusCuredSetupOam(IntroSamusCuredOamType type, s16 xPosition, s1
     else if (type == INTRO_SAMUS_CURED_OAM_TYPE_NEXT_PAGE_ARROW)
     {
         CUTSCENE_DATA.oam[slot].pOam = sIntroNextPageArrowOam;
-        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessTextCursor;
+        CUTSCENE_DATA.oam[slot].pFunction = NewFileIntroProcessNextPageArrow;
     }
 
     return slot;
@@ -6944,16 +6944,16 @@ void NewFileIntroSamusCuredVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(sPalPointers_79c314[CUTSCENE_DATA.paletteTransferRow], PALRAM_BASE + 5 * PAL_ROW_SIZE, 10 * PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
+        DMA3_COPY_32(sPalPointers_79c314[CUTSCENE_PALETTE_TRANSFER_1_ROW], PALRAM_BASE + 5 * PAL_ROW_SIZE, 10 * PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if (CUTSCENE_DATA.unk_12C == 1)
+    if (CUTSCENE_PALETTE_TRANSFER_2_FLAG == TRUE)
     {
-        CUTSCENE_DATA.unk_12C = 0;
-        DMA3_COPY_32(sPalPointers_79c354[CUTSCENE_DATA.unk_12D], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_2_FLAG = FALSE;
+        DMA3_COPY_32(sPalPointers_79c354[CUTSCENE_PALETTE_TRANSFER_2_ROW], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
@@ -7195,11 +7195,11 @@ boolu32 NewFileIntroArrivingAtBslProcess(void)
             else if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1))
             {
                 CUTSCENE_DATA.timer = 0;
-                CUTSCENE_DATA.unk_12 = 0;
-                CUTSCENE_DATA.unk_10 = 0;
-                CUTSCENE_DATA.unk_E = 0;
-                CUTSCENE_DATA.unk_C = 0;
-                CUTSCENE_DATA.unk_212 = 0;
+                CUTSCENE_DATA.textTileStartY = 0;
+                CUTSCENE_DATA.textTileStartX = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.indent = 0;
                 CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_12];
                 CUTSCENE_DATA.subStage = 8;
                 NewFileIntroArrivingAtBslSetupOam(INTRO_ARRIVING_AT_BSL_OAM_TYPE_MONOLOGUE_CURSOR, 260, 0);
@@ -7874,9 +7874,9 @@ void NewFileIntroProcessAdamPanel(struct SpecialCutsceneOam* pOam)
             {
                 if (pOam->animationDurationCounter == 15)
                 {
-                    CUTSCENE_DATA.unk_212 = 0;
-                    CUTSCENE_DATA.unk_E = 0;
-                    CUTSCENE_DATA.unk_C = 0;
+                    CUTSCENE_DATA.indent = 0;
+                    CUTSCENE_DATA.textTileY = 0;
+                    CUTSCENE_DATA.textTileX = 0;
                     CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_11];
                 }
             }
@@ -8015,16 +8015,16 @@ void NewFileIntroProcessAdamTextCursor(struct SpecialCutsceneOam* pOam)
         }
         else
         {
-            pOam->xPosition = CUTSCENE_DATA.unk_C * 8 + CUTSCENE_DATA.unk_212 + 14;
-            pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 132;
+            pOam->xPosition = CUTSCENE_DATA.textTileX * 8 + CUTSCENE_DATA.indent + 14;
+            pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 132;
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
         }
     }
     else
     {
-        pOam->xPosition = CUTSCENE_DATA.unk_C * 8 + CUTSCENE_DATA.unk_212 + 14;
-        pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 132;
+        pOam->xPosition = CUTSCENE_DATA.textTileX * 8 + CUTSCENE_DATA.indent + 14;
+        pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 132;
         pOam->animationDurationCounter = 0;
         pOam->currentAnimationFrame = 0;
     }
@@ -8082,7 +8082,7 @@ void NewFileIntroProcessMonologueCursor(struct SpecialCutsceneOam* pOam)
     if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
     {
         pOam->xPosition = 118;
-        pOam->yPosition = CUTSCENE_DATA.unk_E * 8 + 24;
+        pOam->yPosition = CUTSCENE_DATA.textTileY * 8 + 24;
     }
     else
     {
@@ -8247,7 +8247,7 @@ void NewFileIntroArrivingAtBslVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    unk_98158();
+    SpecialCutsceneProcessMonologueTextColorFade();
 }
 
  /**
@@ -8581,24 +8581,24 @@ void NewFileIntroProcessBslDoorLight(struct SpecialCutsceneOam* pOam)
     if (pOam->unk_A == 8)
     {
         pOam->unk_A = 0;
-        CUTSCENE_DATA.paletteTransferFlag = TRUE;
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
 
-        if (CUTSCENE_DATA.paletteTransferRow < 5)
-            CUTSCENE_DATA.paletteTransferRow++;
+        if (CUTSCENE_PALETTE_TRANSFER_1_ROW < 5)
+            CUTSCENE_PALETTE_TRANSFER_1_ROW++;
         else
-            CUTSCENE_DATA.paletteTransferRow = 0;
+            CUTSCENE_PALETTE_TRANSFER_1_ROW = 0;
     }
 
     APPLY_DELTA_TIME_INC(pOam->timer);
     if (pOam->timer == 8)
     {
         pOam->timer = 0;
-        CUTSCENE_DATA.unk_12C = 1;
+        CUTSCENE_PALETTE_TRANSFER_2_FLAG = TRUE;
 
-        if (CUTSCENE_DATA.unk_12D < 7)
-            CUTSCENE_DATA.unk_12D++;
+        if (CUTSCENE_PALETTE_TRANSFER_2_ROW < 7)
+            CUTSCENE_PALETTE_TRANSFER_2_ROW++;
         else
-            CUTSCENE_DATA.unk_12D = 0;
+            CUTSCENE_PALETTE_TRANSFER_2_ROW = 0;
     }
 }
 
@@ -8755,8 +8755,8 @@ void NewFileIntroProcessHangarPalettes(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
-        CUTSCENE_DATA.unk_148 = 0;
-        CUTSCENE_DATA.unk_149 = 5;
+        CUTSCENE_PALETTE_TRANSFER_3_FLAG = FALSE;
+        CUTSCENE_PALETTE_TRANSFER_3_ROW = 5;
         pOam->stage = 1;
     }
 
@@ -8764,10 +8764,10 @@ void NewFileIntroProcessHangarPalettes(struct SpecialCutsceneOam* pOam)
     if (pOam->unk_A == 75)
     {
         pOam->unk_A = 0;
-        CUTSCENE_DATA.unk_148 = 1;
+        CUTSCENE_PALETTE_TRANSFER_3_FLAG = TRUE;
 
-        if (CUTSCENE_DATA.unk_149 < 9)
-            CUTSCENE_DATA.unk_149++;
+        if (CUTSCENE_PALETTE_TRANSFER_3_ROW < 9)
+            CUTSCENE_PALETTE_TRANSFER_3_ROW++;
         else
             pOam->type = 0;
     }
@@ -8802,8 +8802,8 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
         pOam->yPosition = (pOam->unk_A >> 2) + pOam->spawnY;
         if (pOam->yPosition - y > 8)
         {
-            CUTSCENE_DATA.unk_1F0 = 1;
-            CUTSCENE_DATA.unk_1F1 = 1;
+            CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+            CUTSCENE_SHIP_LANDING_UNUSED_UNK1 = 1;
             pOam->spawnX = pOam->xPosition;
             pOam->spawnY = pOam->yPosition;
             pOam->unk_A = 0;
@@ -8814,21 +8814,21 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
     {
         APPLY_DELTA_TIME_INC(pOam->timer);
 
-        if (CUTSCENE_DATA.unk_1F1 < 7)
+        if (CUTSCENE_SHIP_LANDING_UNUSED_UNK1 < 7)
         {
             pOam->yPosition = (pOam->unk_A >> 2) + pOam->spawnY;
 
             if (pOam->timer == CONVERT_SECONDS(1.f / 5))
             {
                 pOam->timer = 0;
-                CUTSCENE_DATA.unk_1F0 = 1;
-                CUTSCENE_DATA.unk_1F1++;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK1++;
                 pOam->spawnX = pOam->xPosition;
                 pOam->spawnY = pOam->yPosition;
                 pOam->unk_A = 0;
             }
         }
-        else if (CUTSCENE_DATA.unk_1F1 == 7)
+        else if (CUTSCENE_SHIP_LANDING_UNUSED_UNK1 == 7)
         {
             if (pOam->unk_A == 2)
             {
@@ -8840,11 +8840,11 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
             {
                 pOam->timer = 0;
                 pOam->pOam = sIntroShipLandingOam_Unused2;
-                CUTSCENE_DATA.unk_1F0 = 1;
-                CUTSCENE_DATA.unk_1F1++;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK1++;
             }
         }
-        else if (CUTSCENE_DATA.unk_1F1 == 8)
+        else if (CUTSCENE_SHIP_LANDING_UNUSED_UNK1 == 8)
         {
             if (pOam->unk_A == 2)
             {
@@ -8856,11 +8856,11 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
             {
                 pOam->timer = 0;
                 pOam->priority = 1;
-                CUTSCENE_DATA.unk_1F0 = 1;
-                CUTSCENE_DATA.unk_1F1++;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK1++;
             }
         }
-        else if (CUTSCENE_DATA.unk_1F1 < 14)
+        else if (CUTSCENE_SHIP_LANDING_UNUSED_UNK1 < 14)
         {
             if (pOam->unk_A == 2)
             {
@@ -8871,11 +8871,11 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
             if (pOam->timer == CONVERT_SECONDS(2.f / 15))
             {
                 pOam->timer = 0;
-                CUTSCENE_DATA.unk_1F0 = 1;
-                CUTSCENE_DATA.unk_1F1++;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK1++;
             }
         }
-        else if (CUTSCENE_DATA.unk_1F1 == 14)
+        else if (CUTSCENE_SHIP_LANDING_UNUSED_UNK1 == 14)
         {
             if (pOam->unk_A == 2)
             {
@@ -8887,8 +8887,8 @@ void NewFileIntroProcessShipLanding_Unused(struct SpecialCutsceneOam* pOam)
             {
                 pOam->timer = 0;
                 pOam->pOam = sIntroShipLandingOam;
-                CUTSCENE_DATA.unk_1F0 = 1;
-                CUTSCENE_DATA.unk_1F1++;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK0 = 1;
+                CUTSCENE_SHIP_LANDING_UNUSED_UNK1++;
                 pOam->spawnX = pOam->xPosition;
                 pOam->spawnY = pOam->yPosition;
                 pOam->unk_A = 0;
@@ -9072,8 +9072,8 @@ void NewFileIntroProcessExtendingShipArms(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
-        CUTSCENE_DATA.unk_148 = 0;
-        CUTSCENE_DATA.unk_149 = 9;
+        CUTSCENE_PALETTE_TRANSFER_3_FLAG = FALSE;
+        CUTSCENE_PALETTE_TRANSFER_3_ROW = 9;
         pOam->stage = 1;
     }
 
@@ -9081,10 +9081,10 @@ void NewFileIntroProcessExtendingShipArms(struct SpecialCutsceneOam* pOam)
     if (pOam->unk_A == 75)
     {
         pOam->unk_A = 0;
-        CUTSCENE_DATA.unk_148 = 1;
+        CUTSCENE_PALETTE_TRANSFER_3_FLAG = TRUE;
 
-        if (CUTSCENE_DATA.unk_149 > 6)
-            CUTSCENE_DATA.unk_149--;
+        if (CUTSCENE_PALETTE_TRANSFER_3_ROW > 6)
+            CUTSCENE_PALETTE_TRANSFER_3_ROW--;
         else
             pOam->type = 0;
     }
@@ -9373,23 +9373,23 @@ void NewFileIntroLandingOnBslVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_OBJ + 10 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
+        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_PALETTE_TRANSFER_1_ROW * PAL_ROW], PALRAM_OBJ + 10 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if (CUTSCENE_DATA.unk_12C == 1)
+    if (CUTSCENE_PALETTE_TRANSFER_2_FLAG == TRUE)
     {
-        CUTSCENE_DATA.unk_12C = 0;
-        DMA3_COPY_32(&sIntroPal_5ff908[CUTSCENE_DATA.unk_12D * PAL_ROW], PALRAM_OBJ + 8 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_2_FLAG = FALSE;
+        DMA3_COPY_32(&sIntroPal_5ff908[CUTSCENE_PALETTE_TRANSFER_2_ROW * PAL_ROW], PALRAM_OBJ + 8 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 
-    if (CUTSCENE_DATA.unk_148 == 1)
+    if (CUTSCENE_PALETTE_TRANSFER_3_FLAG == TRUE)
     {
-        CUTSCENE_DATA.unk_148 = 0;
-        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_DATA.unk_149 * PAL_ROW], PALRAM_OBJ + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
-        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_DATA.unk_149 * PAL_ROW], PALRAM_BASE + 11 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_3_FLAG = FALSE;
+        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_PALETTE_TRANSFER_3_ROW * PAL_ROW], PALRAM_OBJ + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        DMA3_COPY_32(&sIntroPal_5ffb08[CUTSCENE_PALETTE_TRANSFER_3_ROW * PAL_ROW], PALRAM_BASE + 11 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 }
 

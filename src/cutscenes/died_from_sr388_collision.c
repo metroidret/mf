@@ -163,8 +163,8 @@ boolu32 DiedOnSr388CollisionProcess(void)
             {
                 gWrittenToBldalpha_Eva = 10;
                 gWrittenToBldalpha_Evb = 10;
-                CUTSCENE_DATA.paletteTransferFlag = TRUE;
-                CUTSCENE_DATA.paletteTransferRow = 0;
+                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+                CUTSCENE_PALETTE_TRANSFER_1_ROW = 0;
             }
             else if (CUTSCENE_DATA.timer == 2 * DELTA_TIME)
             {
@@ -179,13 +179,13 @@ boolu32 DiedOnSr388CollisionProcess(void)
             break;
 
         case DIED_ON_SR388_COLLISION_SUBSTAGE_EXPLOSION:
-            if (CUTSCENE_DATA.paletteTransferRow < ARRAY_SIZE(sEndingBslExplosionFlashPal) / PAL_ROW - 1)
+            if (CUTSCENE_PALETTE_TRANSFER_1_ROW < ARRAY_SIZE(sEndingBslExplosionFlashPal) / PAL_ROW - 1)
             {
                 if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 15))
                 {
                     CUTSCENE_DATA.timer = 0;
-                    CUTSCENE_DATA.paletteTransferFlag = TRUE;
-                    CUTSCENE_DATA.paletteTransferRow++;
+                    CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+                    CUTSCENE_PALETTE_TRANSFER_1_ROW++;
                 }
             }
             else if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.25f))
@@ -447,10 +447,10 @@ void DiedOnSr388CollisionVBlank(void)
     WRITE_16(REG_BG3HOFS, gBg3XPosition);
     WRITE_16(REG_BG3VOFS, gBg3YPosition);
 
-    if (CUTSCENE_DATA.paletteTransferFlag == TRUE)
+    if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
-        CUTSCENE_DATA.paletteTransferFlag = FALSE;
-        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_DATA.paletteTransferRow * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
+        CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
+        DMA3_COPY_32(&sEndingBslExplosionFlashPal[CUTSCENE_PALETTE_TRANSFER_1_ROW * PAL_ROW], PALRAM_BASE + 9 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
     }
 }
 
