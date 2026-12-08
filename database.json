@@ -12569,10 +12569,18 @@
     "size": 2
   },
   {
-    "path": "Blob_388224_39f4b0.bin",
-    "count": "0x1728C",
+    "path": "Blob_388224_39aae0.bin",
+    "count": "0x128BC",
     "addr": {
       "us": "0x388224"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_39ad58_39f4b0.bin",
+    "count": "0x4758",
+    "addr": {
+      "us": "0x39AD58"
     },
     "size": 1
   },

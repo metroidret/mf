@@ -7,6 +7,7 @@
 #include "constants/sprite.h"
 
 #include "data/sprites/gunship.h"
+#include "data/sprites/gunship_end.h"
 #include "data/samus_data.h"
 
 #include "structs/samus.h"
@@ -22,10 +23,6 @@
 #define GUNSHIPEND_POSE_TAKINGOFF 0x3B
 #define GUNSHIPEND_POSE_DONE 0x3C
 #define GUNSHIPEND_BEAM_POSE_MOVINGUP 0x18
-
-extern const u16 unk2F474E_palette_array[7][16]; //todo: 0x082F474E
-extern const s16 unk39aae0_short_array[114];
-extern const u16 unk39ac90_short_array[32];
 
 void GunshipEndSpawnBeams(void)
 {
@@ -135,23 +132,23 @@ void GunshipEndWaiting(void)
 void GunshipEndMovingUp(void)
 {
     u8 tmp;
-    u16 tmp2; //todo: better var names?
+    u16 gunshipPosition;
 
     if (gCurrentSprite.work1 != 0)
     {
         gCurrentSprite.work1--;
         if (gCurrentSprite.work1 == 0)
         {
-            SoundPlay_3b1c(SOUND_249); //todo: use enum value
+            SoundPlay_3b1c(SOUND_249);;
         }
     }
     tmp = 0;
-    tmp2 = (gCurrentSprite.xPosition >> 2) - (gBg1XPosition >> 2);
-    if (tmp2 <= 0x6F) //todo: block macro conversion?
+    gunshipPosition = (gCurrentSprite.xPosition >> 2) - (gBg1XPosition >> 2);
+    if (gunshipPosition <= 0x6F)
     {
         gCurrentSprite.xPosition++;
     }
-    else if (tmp2 > 0x80) //todo: block macro conversion?
+    else if (gunshipPosition > 0x80)
     {
         gCurrentSprite.xPosition--;
     }
@@ -160,12 +157,12 @@ void GunshipEndMovingUp(void)
         tmp = 1;
     }
 
-    tmp2 = (gCurrentSprite.yPosition >> 2) - (gBg1YPosition >> 2);
-    if (tmp2 <= 0x2B) //todo: block macro conversion?
+    gunshipPosition = (gCurrentSprite.yPosition >> 2) - (gBg1YPosition >> 2);
+    if (gunshipPosition <= 0x2B)
     {
         gCurrentSprite.yPosition++;
     }
-    else if (tmp2 > 0x3C) //todo: block macro conversion?
+    else if (gunshipPosition > 0x3C)
     {
         gCurrentSprite.yPosition--;
     }
@@ -185,17 +182,16 @@ void GunshipEndMovingUp(void)
 }
 
 
-extern const s16 unk839AAE0[114];
 void GunshipEndWaitingToEnter(void)
 {
     s16 yPositionOffset;
     u8 tmp;
 
     tmp = gCurrentSprite.work4;
-    yPositionOffset = unk839AAE0[gCurrentSprite.work4];
-    if (yPositionOffset == 0x7fff)
+    yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
+    if (yPositionOffset == 0x7FFF)
     {
-        yPositionOffset = unk839AAE0[0];
+        yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
         tmp = 0;
     }
 
@@ -205,7 +201,7 @@ void GunshipEndWaitingToEnter(void)
 
     if (gCurrentSprite.work1 == 0)
     {
-        gCurrentSprite.pose = 0x18;
+        gCurrentSprite.pose = GUNSHIPEND_POSE_ENTERING;
         gCurrentSprite.work1 = 0;
     }
 }
@@ -218,15 +214,15 @@ void GunshipEndEntering(void)
     u8 tmp;
 
     tmp = gCurrentSprite.work4;
-    yPositionOffset = unk39aae0_short_array[gCurrentSprite.work4];
+    yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
     if (yPositionOffset == 0x7fff)
     {
-        yPositionOffset = unk39aae0_short_array[0];
+        yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
         tmp = 0;
     }
     gCurrentSprite.work4 = ++tmp;
     gCurrentSprite.yPosition += yPositionOffset;
-    gCurrentSprite.scaling = unk39ac90_short_array[gCurrentSprite.work1 >> 2];
+    gCurrentSprite.scaling = sGunshipEndScaling[gCurrentSprite.work1 >> 2];
     if (gCurrentSprite.work1 < 0x70)
     {
         gCurrentSprite.work1++;
@@ -244,7 +240,7 @@ void GunshipEndEntering(void)
         gCurrentSprite.currentAnimationFrame = 0;
         gCurrentSprite.work2 = 0;
         gCurrentSprite.properties = gCurrentSprite.properties | SP_ALWAYS_ACTIVE;
-        newSecondarySpriteSlot = SpawnNewSecondarySprite(
+        newSecondarySpriteSlot = SpriteSpawnSecondary(
             SSPRITE_GUNSHIP_END_BOTTOM,
             gCurrentSprite.roomSlot,
             gCurrentSprite.spritesetGfxSlot,
@@ -296,7 +292,7 @@ void GunshipEndWaitingForSamus(void)
             {
                 gSamusData.invincibilityTimer = 0;
             }
-            sSamusSetPoseFunctionPointer[gSamusData.unk_0](0x20); //todo: use decimal/enum?
+            sSamusSetPoseFunctionPointer[gSamusData.unk_0](SPOSE_ON_SAVE_PAD);
             gSamusData.yPosition = gCurrentSprite.yPosition + BLOCK_TO_SUB_PIXEL(4.5f);
             gSamusData.xPosition = gCurrentSprite.xPosition;
             gCurrentSprite.pose = GUNSHIPEND_POSE_LOCKINGSAMUS;
@@ -353,10 +349,10 @@ void GunshipEndStartingEngine1(void)
         gCurrentSprite.rotation = 0;
         gSpriteData[tmp].status = 0;
 
-        pPal = unk2F474E_palette_array[0];
+        pPal = &sGunshipFlashingPal[0xB];
         DMA3_COPY_16(
             pPal,
-            PALRAM_OBJ + 0x136, //todo: fix magic number
+            PALRAM_OBJ + 0x136,
             5
         );
         SoundPlay_3b1c(SOUND_24A);
@@ -364,8 +360,6 @@ void GunshipEndStartingEngine1(void)
 }
 
 
-
-extern s16 unk839ABC4[96];
 void GunshipEndStartingEngine2(void)
 {
     s16 yPositionOffset;
@@ -414,9 +408,6 @@ void GunshipEndStartingEngine2(void)
 }
 
 
-//todo: Extract array data
-extern u16 unk839ACD0[68];
-extern u8 unk839AC84[12];
 void GunshipEndTakingOff(void)
 {
     u8 tmp;
@@ -467,7 +458,6 @@ void GunshipEndDone(void)
 }
 
 
-//todo: extract palette array
 void GunshipEndBottomIdle(void)
 {
     const u16* pPal;
@@ -475,10 +465,10 @@ void GunshipEndBottomIdle(void)
     gCurrentSprite.work3++;
     if (!(gCurrentSprite.work3 & 7))
     {
-        pPal = unk2F474E_palette_array[gCurrentSprite.work1];
+        pPal = &sGunshipFlashingPal[(gCurrentSprite.work1 * PAL_ROW) + 0xB];
         DMA3_COPY_16(
             pPal,
-            PALRAM_OBJ + 0x136, //todo: fix magic number
+            PALRAM_OBJ + 0x136,
             5
         );
 
@@ -522,7 +512,7 @@ void GunshipEndBeamInit(void)
     gCurrentSprite.hitboxBottom = BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.hitboxLeft = -BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.hitboxRight = BLOCK_TO_SUB_PIXEL(1.f/16);
-    gCurrentSprite.pOam = sGunshipBeamOam_Idle;
+    gCurrentSprite.pOam = (struct FrameData*) 0x0839EBB8;
     gCurrentSprite.animationDurationCounter = 0;
     gCurrentSprite.currentAnimationFrame = 0;
     gCurrentSprite.pose = SPRITE_POSE_IDLE;
