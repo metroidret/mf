@@ -222,7 +222,7 @@ void GunshipEndEntering(void)
     }
     gCurrentSprite.work4 = ++tmp;
     gCurrentSprite.yPosition += yPositionOffset;
-    gCurrentSprite.scaling = sGunshipEndScaling[gCurrentSprite.work1 >> 2];
+    gCurrentSprite.scaling = sGunshipEnd_ApproachScaling[gCurrentSprite.work1 >> 2];
     if (gCurrentSprite.work1 < 0x70)
     {
         gCurrentSprite.work1++;
@@ -366,10 +366,10 @@ void GunshipEndStartingEngine2(void)
     u8 tmp;
 
     tmp = gCurrentSprite.work4;
-    yPositionOffset = unk839ABC4[gCurrentSprite.work4];
+    yPositionOffset = sGunshipEnd_VerticalHoverOffset[gCurrentSprite.work4];
     if (yPositionOffset == 0x7fff)
     {
-        yPositionOffset = unk839ABC4[0];
+        yPositionOffset = sGunshipEnd_VerticalHoverOffset[0];
         tmp = 0;
     }
 
@@ -442,11 +442,11 @@ void GunshipEndTakingOff(void)
 
     }
 
-    gCurrentSprite.scaling = unk839ACD0[gCurrentSprite.work1];
+    gCurrentSprite.scaling = sGunshipEnd_TakeoffScaling[gCurrentSprite.work1];
     if (gCurrentSprite.work1 >= 32)
     {
         tmp = (gCurrentSprite.work1 - 32) >> 2;
-        gCurrentSprite.rotation = unk839AC84[tmp];
+        gCurrentSprite.rotation = sGunshipEnd_Rotation[tmp];
     }
 }
 

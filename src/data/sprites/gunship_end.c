@@ -32,7 +32,7 @@ const s16 sGunshipEnd_WaitingToEnter_YVelocity[114] = {
     0, 0, 0, 0,
     0, 0x7FFF
 };
-const s16 unk839ABC4[96] = {
+const s16 sGunshipEnd_VerticalHoverOffset[96] = {
     0, -1, 0, 0,
     -1, 0, -1, 0,
     -1, 0, -1, 0,
@@ -58,12 +58,12 @@ const s16 unk839ABC4[96] = {
     1, 0, 0, 1,
     0, 0, 0, 0x7FFF
 };
-const u8 unk839AC84[12] = {
+const u8 sGunshipEnd_Rotation[12] = {
     1, 1, 2, 2,
     3, 3, 4, 4,
     4, 4, 4, 4
 };
-const u16 sGunshipEndScaling[32] = {
+const u16 sGunshipEnd_ApproachScaling[32] = {
     0x90, 0x94, 0x98, 0x9B,
     0xA0, 0xA4, 0xA8, 0xAB,
     0xB0, 0xB4, 0xB8, 0xBB,
@@ -73,7 +73,7 @@ const u16 sGunshipEndScaling[32] = {
     0xF0, 0xF4, 0xF8, 0xFB,
     0x100, 0x100, 0x100, 0x100
 };
-const u16 unk839ACD0[68] = {
+const u16 sGunshipEnd_TakeoffScaling[68] = {
     0x100, 0x104, 0x108, 0x10B,
     0x110, 0x114, 0x118, 0x11B,
     0x120, 0x124, 0x128, 0x12B,
