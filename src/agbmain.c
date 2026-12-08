@@ -41,7 +41,7 @@ void AgbMain(void)
                 }
                 else if (gSubGameMode2 == 1)
                 {
-                    if (IntroHandler())
+                    if (TitleIntroHandler())
                     {
                         gSubGameMode1 = 0;
                         gSubGameMode2 = 4;
@@ -255,7 +255,7 @@ void AgbMain(void)
                 break;
 
             case GAME_MODE_ERASE_SRAM_MENU:
-                if (EraseSramMenuHandler())
+                if (EraseSramHandler())
                 {
                     if (gSubGameMode2 == 1)
                         gRebootGame = 2;
@@ -302,7 +302,7 @@ void AgbMain(void)
                 break;
 
             case GAME_MODE_DIED_FROM_SR388_COLLISION:
-                if (DiedFromSr388CollisionHandler())
+                if (DiedOnSr388CollisionHandler())
                 {
                     gMainGameMode = GAME_MODE_GAME_OVER;
                     gSubGameMode1 = 0;

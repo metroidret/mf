@@ -72,25 +72,6 @@ enum Elevator {
     ELEVATOR_END
 };
 
-// TODO: Move?
-enum NavigationTargetLocation {
-    NAV_TARGET_LOC_NONE,
-    NAV_TARGET_LOC_OPERATIONS_DECK,
-    NAV_TARGET_LOC_DOCKING_BAYS,
-    NAV_TARGET_LOC_HABITATION_DECK,
-    NAV_TARGET_LOC_MAIN_DECK,
-    NAV_TARGET_LOC_REACTOR_SILO,
-    NAV_TARGET_LOC_RESTRICTED_LAB,
-    NAV_TARGET_LOC_SECTOR_1,
-    NAV_TARGET_LOC_SECTOR_2,
-    NAV_TARGET_LOC_SECTOR_3,
-    NAV_TARGET_LOC_SECTOR_4,
-    NAV_TARGET_LOC_SECTOR_5,
-    NAV_TARGET_LOC_SECTOR_6,
-
-    NAV_TARGET_LOC_END
-};
-
 enum HatchLockType {
     HATCH_LOCK_GRAY,
     HATCH_LOCK_LEVEL_1,
@@ -104,13 +85,20 @@ enum HatchLockType {
 };
 
 enum HatchState {
-    HATCH_STATE_0,
-    HATCH_STATE_1, // Unlocked and waiting to open?
-    HATCH_STATE_2,
-    HATCH_STATE_3,
+    HATCH_STATE_CLOSED,
+    HATCH_STATE_OPENING,
+    HATCH_STATE_OPENED,
+    HATCH_STATE_CLOSING,
 
     HATCH_STATE_COUNT
 };
+
+/**
+ * @brief Represents the number of areas for arrays that store data related to each area
+ * (ex: never reform blocks, visited minimap tiles)
+ * 
+ */
+#define MAX_AMOUNT_OF_AREAS 8
 
 #define HATCH_VERTICAL_SIZE 4
 

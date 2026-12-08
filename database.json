@@ -12545,12 +12545,84 @@
     "size": 2
   },
   {
-    "path": "Blob_37faf8_386718.bin",
-    "count": "0x6c20",
+    "path": "sprites/zebesian_aqua.gfx",
+    "count": "0x400",
     "addr": {
-      "us": "0x37faf8"
+      "us": "0x37FAF8"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "sprites/zebesian_aqua.pal",
+    "count": "0x20",
+    "addr": {
+      "us": "0x380AF8"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/animals.gfx",
+    "count": "0x800",
+    "addr": {
+      "us": "0x3818A8"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/animals.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x3838A8"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/metroid.gfx",
+    "count": "0x200",
+    "addr": {
+      "us": "0x38499C"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/metroid.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x38519C"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/lab_debris.gfx",
+    "count": "0x200",
+    "addr": {
+      "us": "0x38537C"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/lab_debris.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x385B7C"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/powamp.gfx",
+    "count": "0x200",
+    "addr": {
+      "us": "0x385CAC"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/powamp.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x3864AC"
+    },
+    "size": 2
   },
   {
     "path": "sprites/zozoro.gfx",
@@ -12569,10 +12641,58 @@
     "size": 2
   },
   {
-    "path": "Blob_388224_39aae0.bin",
-    "count": "0x128BC",
+    "path": "sprites/sa_x_monster.gfx",
+    "count": "0x1000",
     "addr": {
-      "us": "0x388224"
+      "us": "0x388FB4"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/sa_x_monster.pal",
+    "count": "0x80",
+    "addr": {
+      "us": "0x38CFB4"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/box_2.gfx",
+    "count": "0xE00",
+    "addr": {
+      "us": "0x391554"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/box_2.pal",
+    "count": "0x70",
+    "addr": {
+      "us": "0x394D54"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/omega_metroid.gfx",
+    "count": "0xA00",
+    "addr": {
+      "us": "0x396948"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/omega_metroid.pal",
+    "count": "0x50",
+    "addr": {
+      "us": "0x399148"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_39aa34_39aae0.bin",
+    "count": "0xAC",
+    "addr": {
+      "us": "0x39AA34"
     },
     "size": 1
   },
@@ -12737,12 +12857,12 @@
     "size": 2
   },
   {
-    "path": "Blob_3be740_3bf5c0.bin",
-    "count": "0xE80",
+    "path": "common/common_tilemap.tt",
+    "count": "0x740",
     "addr": {
       "us": "0x3BE740"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "rooms/destroyed_docking_bay_animated.pal",
@@ -12757,38 +12877,6 @@
     "count": "0x34",
     "addr": {
       "us": "0x3BF850"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_3c88a4_3c88f0.bin",
-    "count": "0x4C",
-    "addr": {
-      "us": "0x3C88A4"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_3c8d58_3c8f90.bin",
-    "count": "0x238",
-    "addr": {
-      "us": "0x3C8D58"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_3c8f90_3c9230.bin",
-    "count": "0x2A0",
-    "addr": {
-      "us": "0x3C8F90"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_3c923b_3e392c.bin",
-    "count": "0x1A6F1",
-    "addr": {
-      "us": "0x3C923B"
     },
     "size": 1
   },
@@ -13057,10 +13145,10 @@
     "size": 1
   },
   {
-    "path": "Blob_3f21a1_3f2250.bin",
-    "count": "0xAF",
+    "path": "rooms/door_transition.tm.rle",
+    "count": "0xAC",
     "addr": {
-      "us": "0x3F21A1"
+      "us": "0x3F21A4"
     },
     "size": 1
   },
@@ -13249,12 +13337,12 @@
     "size": 2
   },
   {
-    "path": "Blob_40605c_4060dc.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/4.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x40605C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/63.pal",
@@ -13321,12 +13409,12 @@
     "size": 2
   },
   {
-    "path": "Blob_406edc_406f5c.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/19.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x406EDC"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/12.pal",
@@ -13337,12 +13425,12 @@
     "size": 2
   },
   {
-    "path": "Blob_40711c_40719c.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/3.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x40711C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/59.pal",
@@ -13353,12 +13441,12 @@
     "size": 2
   },
   {
-    "path": "Blob_40735c_40741c.bin",
-    "count": "0xC0",
+    "path": "tilesets/animated_palettes/30.pal",
+    "count": "0x60",
     "addr": {
       "us": "0x40735C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/60.pal",
@@ -13369,12 +13457,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4075dc_40769c.bin",
-    "count": "0xC0",
+    "path": "tilesets/animated_palettes/31.pal",
+    "count": "0x60",
     "addr": {
       "us": "0x4075DC"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/9.pal",
@@ -13385,12 +13473,12 @@
     "size": 2
   },
   {
-    "path": "Blob_40785c_4078dc.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/1.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x40785C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/74.pal",
@@ -13409,12 +13497,12 @@
     "size": 2
   },
   {
-    "path": "Blob_407c5c_407cdc.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/2.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x407C5C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/43.pal",
@@ -14217,12 +14305,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46b0d4_46b194.bin",
-    "count": "0xC0",
+    "path": "tilesets/animated_palettes/29.pal",
+    "count": "0x60",
     "addr": {
       "us": "0x46B0D4"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/15.pal",
@@ -14233,12 +14321,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46b354_46b494.bin",
-    "count": "0x140",
+    "path": "tilesets/animated_palettes/5.pal",
+    "count": "0xA0",
     "addr": {
       "us": "0x46B354"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/76.pal",
@@ -14265,12 +14353,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46b9d4_46bb14.bin",
-    "count": "0x140",
+    "path": "tilesets/animated_palettes/27.pal",
+    "count": "0xA0",
     "addr": {
       "us": "0x46B9D4"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/50.pal",
@@ -14289,12 +14377,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46be94_46bf94.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/6.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46BE94"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/32.pal",
@@ -14305,12 +14393,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46c154_46c254.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/10.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46C154"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/33.pal",
@@ -14321,12 +14409,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46c414_46c514.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/11.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46C414"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/34.pal",
@@ -14337,12 +14425,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46c6d4_46c7d4.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/12.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46C6D4"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/35.pal",
@@ -14353,12 +14441,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46c994_46ca94.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/13.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46C994"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/36.pal",
@@ -14369,12 +14457,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46cc54_46cd54.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/14.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46CC54"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/28.pal",
@@ -14385,12 +14473,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46cf14_46d014.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/8.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46CF14"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/5.pal",
@@ -14425,12 +14513,20 @@
     "size": 2
   },
   {
-    "path": "Blob_46d714_46d934.bin",
-    "count": "0x220",
+    "path": "tilesets/animated_palettes/28.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46D714"
     },
-    "size": 1
+    "size": 2
+  },
+  {
+    "path": "tilesets/animated_palettes/32.pal",
+    "count": "0x90",
+    "addr": {
+      "us": "0x46D814"
+    },
+    "size": 2
   },
   {
     "path": "tilesets/65.pal",
@@ -14465,12 +14561,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46e034_46e134.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/21.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46E034"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/61.pal",
@@ -14497,12 +14593,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46e674_46e6f4.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/26.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x46E674"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/17.pal",
@@ -14529,12 +14625,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46ec34_46ecb4.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/7.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x46EC34"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/57.pal",
@@ -14545,12 +14641,12 @@
     "size": 2
   },
   {
-    "path": "Blob_46ee74_46ef74.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/24.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x46EE74"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/66.pal",
@@ -17281,12 +17377,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4989c8_498ac8.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/17.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x4989C8"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/38.pal",
@@ -20569,12 +20665,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4f1ef8_4f1f98.bin",
-    "count": "0xA0",
+    "path": "tilesets/animated_palettes/23.pal",
+    "count": "0x50",
     "addr": {
       "us": "0x4F1EF8"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/62.pal",
@@ -20585,12 +20681,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4f2158_4f21f8.bin",
-    "count": "0xA0",
+    "path": "tilesets/animated_palettes/25.pal",
+    "count": "0x50",
     "addr": {
       "us": "0x4F2158"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/30.pal",
@@ -20617,12 +20713,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4f2738_4f27b8.bin",
-    "count": "0x80",
+    "path": "tilesets/animated_palettes/22.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x4F2738"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/37.pal",
@@ -20633,12 +20729,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4f2978_4f2a58.bin",
-    "count": "0xE0",
+    "path": "tilesets/animated_palettes/15.pal",
+    "count": "0x70",
     "addr": {
       "us": "0x4F2978"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/39.pal",
@@ -20649,12 +20745,12 @@
     "size": 2
   },
   {
-    "path": "Blob_4f2c18_4f2d18.bin",
-    "count": "0x100",
+    "path": "tilesets/animated_palettes/16.pal",
+    "count": "0x80",
     "addr": {
       "us": "0x4F2C18"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/39.tm",
@@ -23321,12 +23417,12 @@
     "size": 2
   },
   {
-    "path": "Blob_5354b0_5355d0.bin",
-    "count": "0x120",
+    "path": "tilesets/animated_palettes/20.pal",
+    "count": "0x90",
     "addr": {
       "us": "0x5354B0"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/48.pal",
@@ -24673,12 +24769,12 @@
     "size": 2
   },
   {
-    "path": "Blob_54d29c_54d37c.bin",
-    "count": "0xE0",
+    "path": "tilesets/animated_palettes/18.pal",
+    "count": "0x70",
     "addr": {
       "us": "0x54D29C"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "tilesets/73.pal",
@@ -25769,44 +25865,597 @@
     "size": 4
   },
   {
-    "path": "Blob_5594a8_575a60.bin",
-    "count": "0x1C5B8",
+    "path": "animated_tiles/tiles.gfx",
+    "count": "0x7500",
     "addr": {
       "us": "0x5594A8"
     },
     "size": 1
   },
   {
-    "path": "Blob_5760e8_576168.bin",
+    "path": "animated_tiles/tanks.gfx",
+    "count": "0x600",
+    "addr": {
+      "us": "0x5609A8"
+    },
+    "size": 1
+  },
+  {
+    "path": "animated_tiles/liquids.gfx",
+    "count": "0x1000",
+    "addr": {
+      "us": "0x560FA8"
+    },
+    "size": 1
+  },
+  {
+    "path": "menus/pause_screen/minimap_tiles.gfx",
+    "count": "0x3800",
+    "addr": {
+      "us": "0x561FA8"
+    },
+    "size": 1
+  },
+  {
+    "path": "menus/pause_screen/minimap_tiles.pal",
+    "count": "0x30",
+    "addr": {
+      "us": "0x5657A8"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/bg_565808.pal",
+    "count": "0xD0",
+    "addr": {
+      "us": "0x565808"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/bg_5659a8.pal",
+    "count": "0xD0",
+    "addr": {
+      "us": "0x5659A8"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/obj_565b48.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x565B48"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_conversation_samus.pal",
+    "count": "0x30",
+    "addr": {
+      "us": "0x565D48"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/bg.gfx.lz",
+    "count": "0x985",
+    "addr": {
+      "us": "0x56A254"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_convo_room.gfx.lz",
+    "count": "0x586",
+    "addr": {
+      "us": "0x56C868"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_convo_ship.gfx.lz",
+    "count": "0x627",
+    "addr": {
+      "us": "0x56DE80"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/obj.gfx.lz",
+    "count": "0xD4C",
+    "addr": {
+      "us": "0x56F71C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/blank_minimap.tm.lz",
+    "count": "0x3F",
+    "addr": {
+      "us": "0x572C4C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/main_deck_minimap.tm.lz",
+    "count": "0x95",
+    "addr": {
+      "us": "0x572D48"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_1_minimap.tm.lz",
+    "count": "0x78",
+    "addr": {
+      "us": "0x572F9C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_3_minimap.tm.lz",
+    "count": "0x7A",
+    "addr": {
+      "us": "0x57317C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_6_minimap.tm.lz",
+    "count": "0x75",
+    "addr": {
+      "us": "0x573364"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_4_minimap.tm.lz",
+    "count": "0x84",
+    "addr": {
+      "us": "0x573538"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_2_minimap.tm.lz",
+    "count": "0x85",
+    "addr": {
+      "us": "0x573748"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sector_5_minimap.tm.lz",
+    "count": "0x7E",
+    "addr": {
+      "us": "0x57395C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/main_deck_no_lab_minimap.tm.lz",
+    "count": "0x94",
+    "addr": {
+      "us": "0x573B54"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/573da4.tm.lz",
+    "count": "0x3F",
+    "addr": {
+      "us": "0x573DA4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/pause_debug.tm.lz",
+    "count": "0x97",
+    "addr": {
+      "us": "0x573EA0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/map_screen_outline.tm.lz",
+    "count": "0x7B",
+    "addr": {
+      "us": "0x5740FC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_conversation_text_boxes.tm.lz",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x5742E8"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/sleep.tm.lz",
+    "count": "0xC1",
+    "addr": {
+      "us": "0x5745A8"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/status_screen.tm.lz",
+    "count": "0x127",
+    "addr": {
+      "us": "0x5748AC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_conversation_room.tm.lz",
+    "count": "0x167",
+    "addr": {
+      "us": "0x574D48"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/5752e4.tm.lz",
+    "count": "0x41",
+    "addr": {
+      "us": "0x5752E4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_conversation_ship.tm.lz",
+    "count": "0x19E",
+    "addr": {
+      "us": "0x5753E8"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_geron.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x576804"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_geron_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x576824"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_yellow_x_parasite.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x576844"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_yellow_x_parasite_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x576864"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_animals.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x576884"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_animals_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768A4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_blue_x_parasite.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768C4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_blue_x_parasite_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x5768E4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_geron.gfx.lz",
+    "count": "0x1C8",
+    "addr": {
+      "us": "0x576904"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_x_parasite.gfx.lz",
+    "count": "0x5CB",
+    "addr": {
+      "us": "0x577024"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/nav_pop_up_animals.gfx.lz",
+    "count": "0xD1D",
+    "addr": {
+      "us": "0x578750"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/minimap_normal_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BCD4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/minimap_hidden_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BCF4"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/minimap_unused_tile_anim_colors.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x57BD14"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_conv_room_animated.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x57BD34"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/pause_screen/nav_conv_ship_animated.pal",
     "count": "0x80",
     "addr": {
-      "us": "0x5760E8"
+      "us": "0x57BDB4"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_576217_581510.bin",
-    "count": "0xB2F9",
+    "path": "menus/pause_screen/samus_close_up.pal",
+    "count": "0x100",
     "addr": {
-      "us": "0x576217"
+      "us": "0x57BEC4"
     },
-    "size": 1
+    "size": 2
   },
   {
-    "path": "Blob_58217b_58225c.bin",
-    "count": "0xE1",
+    "path": "menus/pause_screen/samus_close_up.gfx.lz",
+    "count": "0xEF7",
     "addr": {
-      "us": "0x58217B"
+      "us": "0x57C0C4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_1.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x57FCA0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_2.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x580238"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_3.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x5807D0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/samus_close_up_4.tm.lz",
+    "count": "0x166",
+    "addr": {
+      "us": "0x580D68"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/pause_screen/bsl_diagram_target.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x581300"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_5821e2_58225c.bin",
+    "count": "0x7A",
+    "addr": {
+      "us": "0x5821E2"
     },
     "size": 1
   },
   {
-    "path": "Blob_582288_58b3cc.bin",
-    "count": "0x9144",
+    "path": "Blob_582288_5822f0.bin",
+    "count": "0x68",
     "addr": {
       "us": "0x582288"
     },
     "size": 1
+  },
+  {
+    "path": "menus/erase_sram_menu_obj.pal",
+    "count": "0x70",
+    "addr": {
+      "us": "0x5822F0"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5823D0"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/erase_sram_menu_obj.gfx.lz",
+    "count": "0x214",
+    "addr": {
+      "us": "0x582BBC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.gfx.lz",
+    "count": "0x141B",
+    "addr": {
+      "us": "0x58340C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_english.gfx.lz",
+    "count": "0xB9",
+    "addr": {
+      "us": "0x588478"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_french.gfx.lz",
+    "count": "0xBB",
+    "addr": {
+      "us": "0x58875C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_german.gfx.lz",
+    "count": "0xCD",
+    "addr": {
+      "us": "0x588A48"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_italian.gfx.lz",
+    "count": "0xDD",
+    "addr": {
+      "us": "0x588D7C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_japanese.gfx.lz",
+    "count": "0xF5",
+    "addr": {
+      "us": "0x5890F0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_spanish.gfx.lz",
+    "count": "0xD0",
+    "addr": {
+      "us": "0x5894C4"
+    },
+    "size": 4
+  },
+
+  {
+    "path": "menus/erase_sram_menu_confirm_english.gfx.lz",
+    "count": "0xBF",
+    "addr": {
+      "us": "0x589804"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_french.gfx.lz",
+    "count": "0xD1",
+    "addr": {
+      "us": "0x589B00"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_german.gfx.lz",
+    "count": "0xDE",
+    "addr": {
+      "us": "0x589E44"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_italian.gfx.lz",
+    "count": "0xC9",
+    "addr": {
+      "us": "0x58A1BC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_japanese.gfx.lz",
+    "count": "0xF5",
+    "addr": {
+      "us": "0x58A4E0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_spanish.gfx.lz",
+    "count": "0xCC",
+    "addr": {
+      "us": "0x58A8B4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_box.tm.lz",
+    "count": "0x83",
+    "addr": {
+      "us": "0x58ABE4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x58ADF0"
+    },
+    "size": 4
   },
   {
     "path": "projectiles/normal_beam.pal",
@@ -26145,14 +26794,6 @@
     "size": 2
   },
   {
-    "path": "Blob_597708_5980b0.bin",
-    "count": "0x9A8",
-    "addr": {
-      "us": "0x597708"
-    },
-    "size": 1
-  },
-  {
     "path": "new_file_intro/samus_ship.pal",
     "count": "0x50",
     "addr": {
@@ -26169,12 +26810,28 @@
     "size": 2
   },
   {
-    "path": "Blob_598190_598898.bin",
-    "count": "0x708",
+    "path": "new_file_intro/samus_helmet_closeup.tm.lz",
+    "count": "0xAC",
     "addr": {
       "us": "0x598190"
     },
+    "size": 4
+  },
+  {
+    "path": "Blob_598440_598818.bin",
+    "count": "0x3D8",
+    "addr": {
+      "us": "0x598440"
+    },
     "size": 1
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x598818"
+    },
+    "size": 2
   },
   {
     "path": "new_file_intro/samus_ship_flying_text.tm.lz",
@@ -26185,10 +26842,722 @@
     "size": 4
   },
   {
-    "path": "Blob_598a8c_0x60b148.bin",
-    "count": "0x726BC",
+    "path": "new_file_intro/598a8c.pal",
+    "count": "0x10",
     "addr": {
       "us": "0x598A8C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_grayscale.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x598AAC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/sr388_space_and_surface.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x598B2C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/sr388_surface.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x598D2C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_space_bg.tm.lz",
+    "count": "0x109",
+    "addr": {
+      "us": "0x5995C8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet.tm.lz",
+    "count": "0xC7",
+    "addr": {
+      "us": "0x5999EC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_space_and_surface_objects.gfx.lz",
+    "count": "0xDD2",
+    "addr": {
+      "us": "0x59A1B8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_space_and_surface_objects.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x59D900"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/hornoad_encounter_obj.gfx.lz",
+    "count": "0x109C",
+    "addr": {
+      "us": "0x59DB08"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/hornoad_encounter_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5A1D78"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/hornoad_encounter_bg.gfx.lz",
+    "count": "0xFBB",
+    "addr": {
+      "us": "0x5A44CC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5a83b8.tm.lz",
+    "count": "0xC4",
+    "addr": {
+      "us": "0x5A83B8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5a86c8.tm.lz",
+    "count": "0x1DF",
+    "addr": {
+      "us": "0x5A86C8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5a8e44.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5A8E44"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5a9044.tm.lz",
+    "count": "0x87",
+    "addr": {
+      "us": "0x5A9044"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5a9260.pal",
+    "count": "0xF0",
+    "addr": {
+      "us": "0x5A9260"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5a9440.pal",
+    "count": "0xF0",
+    "addr": {
+      "us": "0x5A9440"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_obj.gfx.lz",
+    "count": "0x5CD",
+    "addr": {
+      "us": "0x5A965C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5B0F3C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_bg.gfx.lz",
+    "count": "0xAEA",
+    "addr": {
+      "us": "0x5B113C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5B3CE4"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_bg1.tm.lz",
+    "count": "0x6A",
+    "addr": {
+      "us": "0x5B3EE4"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_bg2.tm.lz",
+    "count": "0x6D",
+    "addr": {
+      "us": "0x5B408C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_bg3.tm.lz",
+    "count": "0xD0",
+    "addr": {
+      "us": "0x5B4240"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_obj.gfx.lz",
+    "count": "0x9BF",
+    "addr": {
+      "us": "0x5B4580"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5BA054"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_bg.gfx.lz",
+    "count": "0x1305",
+    "addr": {
+      "us": "0x5BA254"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5BEE68"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_bg3.tm.lz",
+    "count": "0x171",
+    "addr": {
+      "us": "0x5BF068"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_bg2.tm.lz",
+    "count": "0x3F",
+    "addr": {
+      "us": "0x5BF62C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_nervous_system_bg1.tm.lz",
+    "count": "0x44",
+    "addr": {
+      "us": "0x5BF728"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5bf838.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BF838"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bf8b8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BF8B8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bf938.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BF938"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bf9b8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BF9B8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfa38.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFA38"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfab8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFAB8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfb38.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFB38"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfbb8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFBB8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfc38.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFC38"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfcb8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFCB8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfd38.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFD38"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5bfdb8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5BFDB8"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/suit_covered_in_parasites.gfx.lz",
+    "count": "0x1086",
+    "addr": {
+      "us": "0x5BFE38"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/hazmat_team.gfx.lz",
+    "count": "0x1333",
+    "addr": {
+      "us": "0x5C4050"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_found.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5C8D1C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/suit_covered_in_parasites.tm.lz",
+    "count": "0x181",
+    "addr": {
+      "us": "0x5C8F1C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/hazmat_team.tm.lz",
+    "count": "0x18B",
+    "addr": {
+      "us": "0x5C9520"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/suit_removal_surgery.gfx.lz",
+    "count": "0x1B5B",
+    "addr": {
+      "us": "0x5C9B4C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/suit_removal_surgery.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x5D08B8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_vial.gfx.lz",
+    "count": "0xDC5",
+    "addr": {
+      "us": "0x5D1154"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/metroid_vaccine_vial.tm.lz",
+    "count": "0x181",
+    "addr": {
+      "us": "0x5D4868"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_top.gfx.lz",
+    "count": "0x19D8",
+    "addr": {
+      "us": "0x5D4E6C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_bottom.gfx.lz",
+    "count": "0xDD1",
+    "addr": {
+      "us": "0x5DB5CC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5DED10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_top.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x5DEF10"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_bottom.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x5DF7AC"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_5dfd6c_5e116c.bin",
+    "count": "0x1400",
+    "addr": {
+      "us": "0x5DFD6C"
+    },
+    "size": 1
+  },
+  {
+    "path": "new_file_intro/approaching_bsl_obj.gfx.lz",
+    "count": "0xE1E",
+    "addr": {
+      "us": "0x5E116C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5e49e4.gfx.lz",
+    "count": "0x100B",
+    "addr": {
+      "us": "0x5E49E4"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/space_map_bg",
+    "count": "0x882",
+    "addr": {
+      "us": "0x5E8A10"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5eac18.gfx.lz",
+    "count": "0xCD6",
+    "addr": {
+      "us": "0x5EAC18"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg.gfx.lz",
+    "count": "0xCD2",
+    "addr": {
+      "us": "0x5EDF70"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_5f4e54_5f4ed4.bin",
+    "count": "0x80",
+    "addr": {
+      "us": "0x5F4E54"
+    },
+    "size": 1
+  },
+  {
+    "path": "new_file_intro/5f4ed4.pal",
+    "count": "0xC0",
+    "addr": {
+      "us": "0x5F4ED4"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/space_map.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5F5054"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/approaching_bsl_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5F5254"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5f5454.tm.lz",
+    "count": "0x181",
+    "addr": {
+      "us": "0x5F5454"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5f5a58.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x5F5A58"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x5F6018"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/5f65d8.tm.lz",
+    "count": "0xEE",
+    "addr": {
+      "us": "0x5F65D8"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_5f6990_5f7190.bin",
+    "count": "0x800",
+    "addr": {
+      "us": "0x5F6990"
+    },
+    "size": 1
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_bg.gfx.lz",
+    "count": "0xE71",
+    "addr": {
+      "us": "0x5F7190"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_obj.gfx.lz",
+    "count": "0xCE1",
+    "addr": {
+      "us": "0x5FAB54"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5FF708"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5ff908.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5FF908"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/5ffb08.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5FFB08"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5FFD08"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_space.tm.lz",
+    "count": "0x101",
+    "addr": {
+      "us": "0x5FFF08"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/landing_on_bsl_hangar.tm.lz",
+    "count": "0x18C",
+    "addr": {
+      "us": "0x60030C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting.gfx.lz",
+    "count": "0x12D2",
+    "addr": {
+      "us": "0x60093C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x605484"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_sitting.tm.lz",
+    "count": "0xAB",
+    "addr": {
+      "us": "0x605684"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_605930_605d08.bin",
+    "count": "0x3D8",
+    "addr": {
+      "us": "0x605930"
+    },
+    "size": 1
+  },
+  {
+    "path": "menus/title_screen/space_background.gfx.lz",
+    "count": "0x33E",
+    "addr": {
+      "us": "0x605D08"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_606a00_609020.bin",
+    "count": "0x2620",
+    "addr": {
+      "us": "0x606A00"
+    },
+    "size": 1
+  },
+  {
+    "path": "new_file_intro/drifting_into_asteroids_bg.pal",
+    "count": "0x80",
+    "addr": {
+      "us": "0x609020"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/title_screen/space_background.pal",
+    "count": "0x80",
+    "addr": {
+      "us": "0x609120"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/title_screen/space_background.tm.lz",
+    "count": "0xAC",
+    "addr": {
+      "us": "0x609220"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_6094d0_6098a8.bin",
+    "count": "0x3D8",
+    "addr": {
+      "us": "0x6094D0"
     },
     "size": 1
   },
@@ -26217,12 +27586,12 @@
     "size": 4
   },
   {
-    "path": "Blob_6101b8_612e48.bin",
-    "count": "0x2C90",
+    "path": "title_intro/bsl_obj.gfx.lz",
+    "count": "0xB24",
     "addr": {
       "us": "0x6101B8"
     },
-    "size": 1
+    "size": 4
   },
   {
     "path": "new_file_intro/bsl_space_bg.pal",
@@ -26233,12 +27602,12 @@
     "size": 2
   },
   {
-    "path": "Blob_612f48_613148.bin",
-    "count": "0x200",
+    "path": "new_file_intro/drifting_into_asteroids_obj.pal",
+    "count": "0x100",
     "addr": {
       "us": "0x612F48"
     },
-    "size": 1
+    "size": 2
   },
   {
     "path": "new_file_intro/next_page_arrow.gfx",
@@ -26249,14 +27618,6 @@
     "size": 4
   },
   {
-    "path": "Blob_613168_6131a8.bin",
-    "count": "0x40",
-    "addr": {
-      "us": "0x613168"
-    },
-    "size": 1
-  },
-  {
     "path": "new_file_intro/next_page_arrow.pal",
     "count": "0x10",
     "addr": {
@@ -26265,20 +27626,292 @@
     "size": 2
   },
   {
-    "path": "Blob_6131c8_63a19c.bin",
-    "count": "0x26FD4",
+    "path": "ending_cutscene/space_map.gfx.lz",
+    "count": "0x7C8",
     "addr": {
       "us": "0x6131C8"
     },
-    "size": 1
+    "size": 4
   },
   {
-    "path": "Blob_63a1a0_642a30.bin",
-    "count": "0x8890",
+    "path": "ending_cutscene/monologue_obj.gfx.lz",
+    "count": "0xD6F",
+    "addr": {
+      "us": "0x6150E8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/monologue_bg.gfx.lz",
+    "count": "0xC7E",
+    "addr": {
+      "us": "0x6186A4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/animals_top.gfx.lz",
+    "count": "0x17C3",
+    "addr": {
+      "us": "0x61B89C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/animals_bottom.gfx.lz",
+    "count": "0x853",
+    "addr": {
+      "us": "0x6217A8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/bsl_crashing_obj.gfx.lz",
+    "count": "0xB91",
+    "addr": {
+      "us": "0x6238F4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/ship_front_view_bg.gfx.lz",
+    "count": "0x13AF",
+    "addr": {
+      "us": "0x626738"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/bsl_crashing_bg.gfx.lz",
+    "count": "0x124B",
+    "addr": {
+      "us": "0x62B5F4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/monologue_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636438"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/monologue_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636638"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/animals_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636838"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/bsl_explosion_flash.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636A38"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/bsl_crashing_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636C38"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/ship_front_view_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x636E38"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/bsl_crashing_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x637038"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending_cutscene/space_map.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x637238"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/samus_sitting.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x6377F8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/animals_top.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x637DB8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/animals_bottom.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x638654"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/bsl_exploding.tm.lz",
+    "count": "0x1A2",
+    "addr": {
+      "us": "0x638C14"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/ship_front.tm.lz",
+    "count": "0xC7",
+    "addr": {
+      "us": "0x63929C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/space_explosion.tm.lz",
+    "count": "0x183",
+    "addr": {
+      "us": "0x6395B8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending_cutscene/sr388.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x639BC4"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_0.gfx.lz",
+    "count": "0x2AE",
     "addr": {
       "us": "0x63A1A0"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_1.gfx.lz",
+    "count": "0x2FF",
+    "addr": {
+      "us": "0x63AC58"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_2.gfx.lz",
+    "count": "0x350",
+    "addr": {
+      "us": "0x63B854"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_3.gfx.lz",
+    "count": "0x281",
+    "addr": {
+      "us": "0x63C594"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_4.gfx.lz",
+    "count": "0x241",
+    "addr": {
+      "us": "0x63CF98"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_5.gfx.lz",
+    "count": "0x28F",
+    "addr": {
+      "us": "0x63D89C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_6.gfx.lz",
+    "count": "0x201",
+    "addr": {
+      "us": "0x63E2D8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_surface_bg_7.gfx.lz",
+    "count": "0xB1",
+    "addr": {
+      "us": "0x63EADC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet_bg_0.gfx.lz",
+    "count": "0x2CF",
+    "addr": {
+      "us": "0x63EDA0"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet_bg_1.gfx.lz",
+    "count": "0x329",
+    "addr": {
+      "us": "0x63F8DC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet_bg_2.gfx.lz",
+    "count": "0x31A",
+    "addr": {
+      "us": "0x640580"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet_bg_3.gfx.lz",
+    "count": "0x30E",
+    "addr": {
+      "us": "0x6411E8"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/sr388_planet_bg_4.gfx.lz",
+    "count": "0x304",
+    "addr": {
+      "us": "0x641E20"
+    },
+    "size": 4
   },
   {
     "path": "new_file_intro/bsl_object_0.gfx.lz",
@@ -26345,10 +27978,498 @@
     "size": 4
   },
   {
-    "path": "Blob_64578c_72eee0.bin",
-    "count": "0xE9754",
+    "path": "new_file_intro/samus_sitting_bg_0.gfx.lz",
+    "count": "0x398",
     "addr": {
       "us": "0x64578C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting_bg_1.gfx.lz",
+    "count": "0x3D2",
+    "addr": {
+      "us": "0x6465EC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting_bg_2.gfx.lz",
+    "count": "0x3C2",
+    "addr": {
+      "us": "0x647534"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting_bg_3.gfx.lz",
+    "count": "0x3B0",
+    "addr": {
+      "us": "0x64843C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_sitting_bg_4.gfx.lz",
+    "count": "0x320",
+    "addr": {
+      "us": "0x6492FC"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_0.gfx.lz",
+    "count": "0x256",
+    "addr": {
+      "us": "0x649F7C"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_1.gfx.lz",
+    "count": "0x350",
+    "addr": {
+      "us": "0x64A8D4"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_2.gfx.lz",
+    "count": "0x38C",
+    "addr": {
+      "us": "0x64B614"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_3.gfx.lz",
+    "count": "0x32C",
+    "addr": {
+      "us": "0x64C444"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_4.gfx.lz",
+    "count": "0x34C",
+    "addr": {
+      "us": "0x64D0F4"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/samus_helmet_closeup_bg_5.gfx.lz",
+    "count": "0x193",
+    "addr": {
+      "us": "0x64DE24"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_64e470_658be0.bin",
+    "count": "0xA770",
+    "addr": {
+      "us": "0x64E470"
+    },
+    "size": 1
+  },
+  {
+    "path": "title_intro/space_bg_unused.tm.lz",
+    "count": "0x181",
+    "addr": {
+      "us": "0x658BE0"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/samus_sitting_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x6591E4"
+    },
+    "size": 2
+  },
+  {
+    "path": "title_intro/collision_warning_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x6593E4"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x6599A4"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_659ba4_65c268.bin",
+    "count": "0x26C4",
+    "addr": {
+      "us": "0x659BA4"
+    },
+    "size": 1
+  },
+  {
+    "path": "title_intro/collision_warning_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x65C268"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_sectors.gfx.lz",
+    "count": "0xDBD",
+    "addr": {
+      "us": "0x65C468"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/text_cursor.gfx.lz",
+    "count": "0x32",
+    "addr": {
+      "us": "0x65FB5C"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_obj_power_suit.gfx.lz",
+    "count": "0xAF8",
+    "addr": {
+      "us": "0x65FC24"
+    },
+    "size": 4
+  },
+  {
+    "path": "new_file_intro/text_tilemap.tm.lz",
+    "count": "0x13E",
+    "addr": {
+      "us": "0x662804"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_sectors.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x662CFC"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_light_beam.tm.lz",
+    "count": "0x42",
+    "addr": {
+      "us": "0x663598"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/background.pal",
+    "count": "0xC0",
+    "addr": {
+      "us": "0x6636A0"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/cutscene_text.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x663820"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/text_cursor.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x6638A0"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_sectors",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x6638C0"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_power_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x663A20"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.gfx.lz",
+    "count": "0xF5B",
+    "addr": {
+      "us": "0x663EAC"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_obj_varia_suit.gfx.lz",
+    "count": "0xAD3",
+    "addr": {
+      "us": "0x667C18"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.pal",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x66AA68"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_varia_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x66ABC8"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_main_deck.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x66AC88"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.gfx.lz",
+    "count": "0xDBD",
+    "addr": {
+      "us": "0x66B524"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_obj_gravity_suit.gfx.lz",
+    "count": "0xAD2",
+    "addr": {
+      "us": "0x66EC18"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.pal",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x671A04"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_obj_gravity_suit.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x671B64"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/elevator_bg_restricted_lab.tm.lz",
+    "count": "0x227",
+    "addr": {
+      "us": "0x671C24"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/federation_monologue_bg.gfx.lz",
+    "count": "0x926",
+    "addr": {
+      "us": "0x6724C0"
+    },
+    "size": 4
+  },
+  {
+    "path": "monologue/federation_monologue_bg.pal",
+    "count": "0xC0",
+    "addr": {
+      "us": "0x674958"
+    },
+    "size": 2
+  },
+  {
+    "path": "monologue/federation_monologue_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x674AD8"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.gfx.lz",
+    "count": "0x9F7",
+    "addr": {
+      "us": "0x675098"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.pal",
+    "count": "0x50",
+    "addr": {
+      "us": "0x677874"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/federation_dispatch/foreground.tm.lz",
+    "count": "0xBF",
+    "addr": {
+      "us": "0x677914"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/animated_bg.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x677C10"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/federation_dispatch/background.tm.lz",
+    "count": "0x133",
+    "addr": {
+      "us": "0x677C90"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/object.gfx.lz",
+    "count": "0x1D3",
+    "addr": {
+      "us": "0x67815C"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/federation_dispatch/object.pal",
+    "count": "0x20",
+    "addr": {
+      "us": "0x6788A8"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/background.gfx.lz",
+    "count": "0x10EB",
+    "addr": {
+      "us": "0x679420"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/object.gfx.lz",
+    "count": "0xC38",
+    "addr": {
+      "us": "0x67D7CC"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/explosion_flash.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68101C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/object.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68121C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_1.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68141C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_2.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68161C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/bsl_lights_3.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68181C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/explosion_flash.tm.lz",
+    "count": "0x1A2",
+    "addr": {
+      "us": "0x681A1C"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/space.tm.lz",
+    "count": "0x13E",
+    "addr": {
+      "us": "0x6820A4"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/restricted_lab_detaching/background.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x68259C"
+    },
+    "size": 2
+  },
+  {
+    "path": "cutscene/bsl_exploding/light_beams_through_cracks.tm.lz",
+    "count": "0x115",
+    "addr": {
+      "us": "0x6827A8"
+    },
+    "size": 4
+  },
+  {
+    "path": "cutscene/bsl_exploding/bsl_close_up_space.tm.lz",
+    "count": "0xEC",
+    "addr": {
+      "us": "0x682BFC"
+    },
+    "size": 4
+  },
+  {
+    "path": "text_characters.gfx",
+    "count": "0x30000",
+    "addr": {
+      "us": "0x682FAC"
     },
     "size": 1
   },
@@ -26393,66 +28514,714 @@
     "size": 4
   },
   {
-    "path": "Blob_73421e_79a29c.bin",
-    "count": "0x6607E",
+    "path": "game_over/background.gfx.lz",
+    "count": "0x1613",
     "addr": {
-      "us": "0x73421E"
+      "us": "0x73422C"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/object.gfx.lz",
+    "count": "0xB8",
+    "addr": {
+      "us": "0x739A78"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text_english.gfx.lz",
+    "count": "0x1B6",
+    "addr": {
+      "us": "0x739D58"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text_german.gfx.lz",
+    "count": "0x1BE",
+    "addr": {
+      "us": "0x73A430"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text_french.gfx.lz",
+    "count": "0x1F8",
+    "addr": {
+      "us": "0x73AB28"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text_italian.gfx.lz",
+    "count": "0x1E9",
+    "addr": {
+      "us": "0x73B308"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text_spanish.gfx.lz",
+    "count": "0x1DB",
+    "addr": {
+      "us": "0x73BAAC"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/background.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x73C2E4"
+    },
+    "size": 2
+  },
+  {
+    "path": "game_over/object.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x73C4E4"
+    },
+    "size": 2
+  },
+  {
+    "path": "game_over/background.tm.lz",
+    "count": "0x171",
+    "addr": {
+      "us": "0x73C6E4"
+    },
+    "size": 4
+  },
+  {
+    "path": "game_over/text.tm.lz",
+    "count": "0xC1",
+    "addr": {
+      "us": "0x73CCA8"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_73cfac_740f08.bin",
+    "count": "3F5C",
+    "addr": {
+      "us": "0x73CFAC"
     },
     "size": 1
   },
   {
-    "path": "Blob_79b458_79b708.bin",
-    "count": "0x2B0",
+    "path": "Blob_742f66_7478a0.bin",
+    "count": "0x493A",
     "addr": {
-      "us": "0x79B458"
+      "us": "0x742F66"
     },
     "size": 1
   },
   {
-    "path": "Blob_79bb30_79bbcc.bin",
-    "count": "0x9C",
+    "path": "ending/7478a0.pal",
+    "count": "0x30",
     "addr": {
-      "us": "0x79BB30"
+      "us": "0x7478A0"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/credits_character.gfx",
+    "count": "0x500",
+    "addr": {
+      "us": "0x747900"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/copyright_text_1.gfx",
+    "count": "0x70",
+    "addr": {
+      "us": "0x748D00"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/copyright_text_2.gfx",
+    "count": "0x90",
+    "addr": {
+      "us": "0x748EC0"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/copyright_text_3.gfx",
+    "count": "0xB0",
+    "addr": {
+      "us": "0x749100"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/copyright_text_4.gfx",
+    "count": "0x90",
+    "addr": {
+      "us": "0x7493C0"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/749600.pal",
+    "count": "0x60",
+    "addr": {
+      "us": "0x749600"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/7496c0.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x7496C0"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/samus_without_helmet_bg.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x749800"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/samus_suitless_bg.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x749940"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/samus_obj.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x749A80"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/ending_0.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x749D58"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/ending_1.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x749F58"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/ending_2.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x74A158"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/ending_3.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x74A358"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/ending_4.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x74A558"
+    },
+    "size": 2
+  },
+  {
+    "path": "ending/results_text.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x74A758"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_74a7d8_74b0b0.bin",
+    "count": "0x8D8",
+    "addr": {
+      "us": "0x74A7D8"
     },
     "size": 1
   },
   {
-    "path": "Blob_79bddc_79c27c.bin",
-    "count": "0x4A0",
+    "path": "Blob_74dc48_74e620.bin",
+    "count": "0x9D8",
     "addr": {
-      "us": "0x79BDDC"
+      "us": "0x74DC48"
     },
     "size": 1
   },
   {
-    "path": "Blob_79c2c8_79c3fc.bin",
-    "count": "0x134",
+    "path": "Blob_74e650_74eb50.bin",
+    "count": "0x500",
     "addr": {
-      "us": "0x79C2C8"
+      "us": "0x74E650"
     },
     "size": 1
   },
   {
-    "path": "Blob_79c41c_79c5a4.bin",
-    "count": "0x188",
+    "path": "ending/space_bg.gfx.lz",
+    "count": "0x12A4",
     "addr": {
-      "us": "0x79C41C"
+      "us": "0x74EB50"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/7535e0.tm.lz",
+    "count": "0x8A0",
+    "addr": {
+      "us": "0x7535E0"
     },
     "size": 1
   },
   {
-    "path": "Blob_79c5c0_79e6a0.bin",
-    "count": "0x20E0",
+    "path": "ending/753e80.tm.lz",
+    "count": "0x178",
     "addr": {
-      "us": "0x79C5C0"
+      "us": "0x753E80"
     },
     "size": 1
   },
   {
-    "path": "Blob_79e868_79ecc8.bin",
-    "count": "0x460",
+    "path": "ending/samus_suited_1.gfx.lz",
+    "count": "0x355",
     "addr": {
-      "us": "0x79E868"
+      "us": "0x753FF8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_2.gfx.lz",
+    "count": "0x275",
+    "addr": {
+      "us": "0x754D4C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_3.gfx.lz",
+    "count": "0x354",
+    "addr": {
+      "us": "0x755720"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_4.gfx.lz",
+    "count": "0x354",
+    "addr": {
+      "us": "0x756470"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_5.gfx.lz",
+    "count": "0x350",
+    "addr": {
+      "us": "0x7571C0"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_6.gfx.lz",
+    "count": "0x3AD",
+    "addr": {
+      "us": "0x757F00"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_7.gfx.lz",
+    "count": "0x393",
+    "addr": {
+      "us": "0x758DB4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_8.gfx.lz",
+    "count": "0x30A",
+    "addr": {
+      "us": "0x759C00"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_9.gfx.lz",
+    "count": "0x39B",
+    "addr": {
+      "us": "0x75A828"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suited_10.gfx.lz",
+    "count": "0x1F0",
+    "addr": {
+      "us": "0x75B694"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_without_helmet_bg_1.gfx.lz",
+    "count": "0x381",
+    "addr": {
+      "us": "0x75BE54"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_without_helmet_bg_2.gfx.lz",
+    "count": "0x7C",
+    "addr": {
+      "us": "0x75CC58"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suitless_bg_1.gfx.lz",
+    "count": "0x2C6",
+    "addr": {
+      "us": "0x75CE48"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/samus_suitless_bg_2.gfx.lz",
+    "count": "0x7C",
+    "addr": {
+      "us": "0x75D960"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/75db50.tm.lz",
+    "count": "0x2B4",
+    "addr": {
+      "us": "0x75DB50"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75de04.tm.lz",
+    "count": "0x2FC",
+    "addr": {
+      "us": "0x75DE04"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75e100.tm.lz",
+    "count": "0x314",
+    "addr": {
+      "us": "0x75E100"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75e414.tm.lz",
+    "count": "0x2E8",
+    "addr": {
+      "us": "0x75E414"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75e6fc.tm.lz",
+    "count": "0x294",
+    "addr": {
+      "us": "0x75E6FC"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75e990.tm.lz",
+    "count": "0x204",
+    "addr": {
+      "us": "0x75E990"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/75eb94.tm.lz",
+    "count": "0x1D8",
+    "addr": {
+      "us": "0x75EB94"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/samus_obj.gfx.lz",
+    "count": "0xB47",
+    "addr": {
+      "us": "0x75ED6C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_0_top.gfx.lz",
+    "count": "0x15FC",
+    "addr": {
+      "us": "0x761A88"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_0_bottom.gfx.lz",
+    "count": "0xC77",
+    "addr": {
+      "us": "0x767278"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_1_top.gfx.lz",
+    "count": "0x170C",
+    "addr": {
+      "us": "0x76A454"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_1_bottom.gfx.lz",
+    "count": "0xBAA",
+    "addr": {
+      "us": "0x770084"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_2_top.gfx.lz",
+    "count": "0x1663",
+    "addr": {
+      "us": "0x772F2C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_2_bottom.gfx.lz",
+    "count": "0xCDD",
+    "addr": {
+      "us": "0x7788B8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_3_top.gfx.lz",
+    "count": "0x18DC",
+    "addr": {
+      "us": "0x77BC2C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_3_bottom.gfx.lz",
+    "count": "0xEEA",
+    "addr": {
+      "us": "0x781F9C"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_4_top.gfx.lz",
+    "count": "0x1AC3",
+    "addr": {
+      "us": "0x785B44"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_4_bottom.gfx.lz",
+    "count": "0xDB0",
+    "addr": {
+      "us": "0x78C650"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/ending_0_top.tm.lz",
+    "count": "0x89C",
+    "addr": {
+      "us": "0x78FD10"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_0_bottom.tm.lz",
+    "count": "0x5C0",
+    "addr": {
+      "us": "0x7905AC"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_1_top.tm.lz",
+    "count": "0x89C",
+    "addr": {
+      "us": "0x790B6C"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_1_bottom.tm.lz",
+    "count": "0x5C0",
+    "addr": {
+      "us": "0x791408"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_2_top.tm.lz",
+    "count": "0x89C",
+    "addr": {
+      "us": "0x7919C8"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_2_bottom.tm.lz",
+    "count": "0x5C0",
+    "addr": {
+      "us": "0x792264"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_3_top.tm.lz",
+    "count": "0x89C",
+    "addr": {
+      "us": "0x792824"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_3_bottom.tm.lz",
+    "count": "0x5C4",
+    "addr": {
+      "us": "0x7930C0"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_4_top.tm.lz",
+    "count": "0x89C",
+    "addr": {
+      "us": "0x793684"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/ending_4_bottom.tm.lz",
+    "count": "0x5C4",
+    "addr": {
+      "us": "0x793F20"
+    },
+    "size": 1
+  },
+  {
+    "path": "ending/results_english_text.gfx.lz",
+    "count": "0x4B1",
+    "addr": {
+      "us": "0x7944E4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/results_french_text.gfx.lz",
+    "count": "0x493",
+    "addr": {
+      "us": "0x7957A8"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/results_italian_text.gfx.lz",
+    "count": "0x4C5",
+    "addr": {
+      "us": "0x7969F4"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/results_spanish_text.gfx.lz",
+    "count": "0x4AD",
+    "addr": {
+      "us": "0x797D08"
+    },
+    "size": 4
+  },
+  {
+    "path": "ending/results_german_text.gfx.lz",
+    "count": "0x478",
+    "addr": {
+      "us": "0x798FBC"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_79a19c_79a29c.bin",
+    "count": "0x100",
+    "addr": {
+      "us": "0x79A19C"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_79bec0_79c128.bin",
+    "count": "0x268",
+    "addr": {
+      "us": "0x79BEC0"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_79c394_79c3ac.bin",
+    "count": "0x18",
+    "addr": {
+      "us": "0x79C394"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_79c474_79c4a8.bin",
+    "count": "0x34",
+    "addr": {
+      "us": "0x79C474"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_79e890_79ea08.bin",
+    "count": "0x178",
+    "addr": {
+      "us": "0x79E890"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_79ec60_79eca0.bin",
+    "count": "0x40",
+    "addr": {
+      "us": "0x79EC60"
     },
     "size": 1
   }

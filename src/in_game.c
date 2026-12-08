@@ -11,6 +11,7 @@
 
 #include "structs/bg_clip.h"
 #include "structs/demo.h"
+#include "structs/haze.h"
 #include "structs/samus.h"
 #include "structs/sa_x.h"
 
@@ -23,7 +24,7 @@ u32 InGameHandler(void)
 {
     u32 leaving;
 
-    InGameSetVblank();
+    InGameSetVBlank();
 
     leaving = FALSE;
 
@@ -47,7 +48,7 @@ u32 InGameHandler(void)
         case SUB_GAME_MODE_DOOR_TRANSITION:
             IoWriteRegisters();
 
-            if (!unk_6e3c0())
+            if (!ColorFadingReveal())
                 break;
 
             if (gSaXElevatorData.stage != 0)
@@ -92,7 +93,7 @@ u32 InGameHandler(void)
         case SUB_GAME_MODE_LOADING_ROOM:
             IoWriteRegistersDuringTransition();
 
-            if (unk_6e4bc())
+            if (ColorFadingProcess())
             {
                 gSubGameMode1 = 0;
                 if (gPauseScreenFlag != 0 || gCurrentCutscene != 0)
@@ -121,21 +122,21 @@ u32 InGameHandler(void)
     if (gSubGameMode1 == SUB_GAME_MODE_SA_X_ELEVATOR || gSubGameMode1 == SUB_GAME_MODE_DYING || gSaXElevatorData.unk_0 != 0)
     {
         ResetFreeOam();
-        UpdateRoom();
+        RoomUpdate();
     }
     else if (gSubGameMode1 != 0)
     {
-        UpdateAnimatedGraphicsAndPalette();
+        RoomUpdateAnimatedGraphicsAndPalette();
         SpriteUpdate();
 
         if (!gDisableDrawingSamusAndScrollingFlag)
         {
-            ProcessGeneralScrolling();
+            ScrollProcessGeneral();
             SamusCallUpdateGraphics();
         }
         else if (gDisableScrolling == 0x2)
         {
-            ProcessGeneralScrolling();
+            ScrollProcessGeneral();
         }
 
         ProjectileUpdate();
@@ -153,7 +154,7 @@ u32 InGameHandler(void)
         ProjectileDrawAll_True();
         
         ResetFreeOam();
-        UpdateRoom();
+        RoomUpdate();
         SamusCallCheckPlayLowHealthSound();
     }
 
@@ -164,7 +165,7 @@ u32 InGameHandler(void)
  * @brief df58 | 3c | Sets the correct in game v-blank code
  * 
  */
-void InGameSetVblank(void)
+void InGameSetVBlank(void)
 {
     switch (gSubGameMode1)
     {
@@ -447,7 +448,7 @@ void InitAndLoadGenerics(void)
             break;
     }
 
-    LoadRoom();
+    RoomLoad();
 
     for (;;)
     {
@@ -489,7 +490,7 @@ void InitAndLoadGenerics(void)
     }
 
     RoomEffectSetupCurrentEventBased();
-    unk_6dd30();
+    ColorFadingTransferPaletteOnTransition();
     CheckUpdateMusicDuringRoomLoad();
 
     if (gUnk_3000be3 == 0)

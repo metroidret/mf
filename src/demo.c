@@ -10,6 +10,7 @@
 #include "constants/samus.h"
 
 #include "structs/audio.h"
+#include "structs/color_effects.h"
 #include "structs/connection.h"
 #include "structs/demo.h"
 #include "structs/event.h"
@@ -19,7 +20,7 @@
  * @brief 716f8 | c | Demo, empty v-blank
  * 
  */
-void DemoVblank_Empty(void)
+void DemoVBlank_Empty(void)
 {
     vu8 c = 0;
 }
@@ -28,7 +29,7 @@ void DemoVblank_Empty(void)
  * @brief 71704 | c | Demo v-blank
  * 
  */
-void DemoVblank(void)
+void DemoVBlank(void)
 {
     UpdateAudio();
 }
@@ -41,7 +42,7 @@ void DemoLoadInputs(void)
 {
     u8 demoId;
 
-    CallbackSetVBlank(DemoVblank);
+    CallbackSetVBlank(DemoVBlank);
 
     if (gCurrentDemo >= DEMO_ID_END)
         gCurrentDemo = 0;
@@ -63,7 +64,7 @@ void DemoLoadInputs(void)
     gDemoInputCounter = 0;
     gCurrentDemo |= DEMO_ID_HALF_LOADED_FLAG;
 
-    CallbackSetVBlank(DemoVblank_Empty);
+    CallbackSetVBlank(DemoVBlank_Empty);
 }
 
 /**
@@ -175,7 +176,7 @@ void DemoEnd(void)
 
         gSubGameMode2 = 0x1;
     }
-    else if (gColorFading == 0x10)
+    else if (gColorFading.type == COLOR_FADING_DEMO_END_AUTO)
     {
         gMusicInfo.priority = 0x10;
         gDemoState = DEMO_STATE_NONE;

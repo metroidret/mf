@@ -166,7 +166,7 @@ void MessageBannerPopUp(void)
             if (roomSlot != 0)
                 TextDrawMessageBanner(roomSlot, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.work1);
             else
-                DisplayMessage(gCurrentSprite.spritesetGfxSlot, gCurrentSprite.work1);
+                TextDisplayMessage(gCurrentSprite.spritesetGfxSlot, gCurrentSprite.work1);
         }
     }
     else if (SpriteUtilHasCurrentAnimationEnded())
@@ -247,7 +247,7 @@ void MessageBannerRemovalInit(void)
     {
         gPreventMovementTimer = 0;
         if (roomSlot == 18 || roomSlot == 19 || roomSlot == 20)
-            FinishCollectingTank();
+            BgClipFinishCollectingTank();
     }
 
     gCurrentSprite.pOam = sMessageBannerOam_Removal;
@@ -301,7 +301,7 @@ void MessageBanner(void)
     }
 
     gCurrentSprite.yPosition = 0x36;
-    gCurrentSprite.xPosition = SCREEN_SIZE_X / 2;
+    gCurrentSprite.xPosition = SCREEN_X_MIDDLE;
 }
 
 void SaveYesNoCursor(void)

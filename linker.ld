@@ -11,9 +11,12 @@ gUnk_Audio0x50 = 0x50;
 
 SECTIONS {
     ewram (NOLOAD) : ALIGN(4) {
-        . = 0x0001c000; gCommonSpriteGfxBackup = .;
-        . = 0x00020000; gRoomSpriteGfxBackup = .;
-        . = 0x00035400; gBackgroundPalette = .;
+        . = 0x0001c000; gSpriteGfxBackup = .;
+        . = 0x00026000; gDecompClipdataMap = .;
+        . = 0x00029000; gDecompBg0Map = .;
+        . = 0x0002c000; gDecompBg1Map = .;
+        . = 0x0002f000; gDecompBg2Map = .;
+        . = 0x00032000; gDecompBg3Map = .;
         . = 0x00035d20; gMakeSolidBlocks = .;
     } >ewram
 
@@ -23,6 +26,7 @@ SECTIONS {
         . = 0x00000004; gWrittenToBldalpha = .;
         . = 0x00000006; gWrittenToBldcnt = .;
         . = 0x00000008; gWrittenToDispcnt = .;
+        . = 0x0000000a; gWrittenToBg3cnt = .;
         . = 0x0000000c; gWrittenToWinin_H = .;
         . = 0x0000000d; gWrittenToWinout_L = .;
         . = 0x0000000e; gBackdropColor = .;
@@ -41,12 +45,21 @@ SECTIONS {
         . = 0x00000022; gDisableMusicFlag = .;
         . = 0x00000024; gSkipDoorTransition = .;
         . = 0x00000025; gDisableSoftReset = .;
+        . = 0x00000026; gCollectingTank = .;
+        . = 0x00000027; gDisableAnimatedGraphicsTimer = .;
+        . = 0x00000028; gAnimatedGraphicsToUpdate = .;
         . = 0x0000002a; gDisableDoorsAndTanks = .;
         . = 0x0000002b; gDisablePauseFlag = .;
         . = 0x0000002c; gCurrentArea = .;
         . = 0x0000002d; gCurrentRoom = .;
         . = 0x0000002e; gLastDoorUsed = .;
+        . = 0x0000002f; gLastDoorProperties = .;
         . = 0x00000030; gDisplayLocationName = .;
+        . = 0x00000031; gMinimapX = .;
+        . = 0x00000032; gMinimapY = .;
+        . = 0x00000033; gNumberOfNeverReformBlocks = .;
+        . = 0x0000003b; gNumberOfCollectedTanks = .;
+        . = 0x00000043; gCurrentHazeValue = .;
         . = 0x00000044; gEffectYPosition = .;
         . = 0x00000046; gDoorUnlockTimer = .;
         . = 0x00000047; gUnk_3000047 = .;
@@ -54,11 +67,15 @@ SECTIONS {
         . = 0x00000049; gLastElevatorUsed = .;
         . = 0x0000004a; gCurrentEventBasedEffect = .;
         . = 0x0000004b; gQueuedEventBasedEffect = .;
+        . = 0x0000004c; gNavTargetLocation = .;
+        . = 0x0000004d; gNavTargetArea = .;
         . = 0x0000004e; gScreenShakeXOffset = .;
         . = 0x0000004f; gScreenShakeYOffset = .;
         . = 0x00000050; gUnk_3000050 = .;
         . = 0x00000052; gSpritesetNumber = .;
         . = 0x00000053; gCurrentClipdataAffectingAction = .;
+        . = 0x00000054; gSpritesetEntryUsed = .;
+        . = 0x00000058; gUseAlternateAnimatedTilesetFlags = .;
         . = 0x00000060; gSoundEventCounter = .;
         . = 0x00000062; gPreviousSoundEvent = .;
         . = 0x00000064; gUnk_3000064 = .;
@@ -72,7 +89,9 @@ SECTIONS {
         . = 0x000000e8; gWindow1Border = .;
         . = 0x000000f0; gScreenShakeY = .;
         . = 0x000000f4; gScreenShakeX = .;
+        . = 0x000000f8; gCurrentScrolls = .;
         . = 0x00000110; gCurrentPowerBomb = .;
+        . = 0x00000124; gCamera = .;
         . = 0x00000138; gInGameTimer = .;
         . = 0x0000013c; gMaxInGameTimeFlag = .;
         . = 0x00000140; gSpriteData = .;
@@ -134,13 +153,13 @@ SECTIONS {
         . = 0x00000b85; gUnk_3000b85 = .;
         . = 0x00000b86; gPreviousArea = .;
         . = 0x00000b87; gEventCounter = .;
-        . = 0x00000b88; gPreviousNavigationConversation = .;
+        . = 0x00000b88; gPreviousNavConversation = .;
         . = 0x00000b89; gPreviousCutscene = .;
         . = 0x00000b8a; gRoomEventTrigger = .;
         . = 0x00000b8b; gIsLoadingFile = .;
         . = 0x00000b8d; gMostRecentSaveFile = .;
         . = 0x00000b8f; gUnk_3000b8f = .;
-        . = 0x00000bd0; gPauseDebugOptions = .;
+        . = 0x00000bd0; gBootDebugOptions = .;
         . = 0x00000bdc; gCurrentCutscene = .;
         . = 0x00000bde; gMainGameMode = .;
         . = 0x00000be0; gSubGameMode1 = .;
@@ -169,6 +188,9 @@ SECTIONS {
         . = 0x0000122E; gBg2YPosition = .;
         . = 0x00001230; gBg3XPosition = .;
         . = 0x00001232; gBg3YPosition = .;
+        . = 0x00001234; gUnk_3001234 = .;
+        . = 0x00001236; gUnk_3001236 = .;
+        . = 0x00001238; gCutsceneOamAffineIndex = .;
         . = 0x00001242; gDemoState = .;
         . = 0x00001243; gPoseLock = .;
         . = 0x00001244; gSamusData = .;
@@ -238,7 +260,11 @@ SECTIONS {
         . = 0x00004dec; gHatchData = .;
         . = 0x00004e04; gHatchDoorIds = .;
         . = 0x00004e0c; gDoorPositionStart = .;
+        . = 0x00004e10; gScreenBlockPadding = .;
         . = 0x00004e18; gBg3Movement = .;
+        . = 0x00004e20; gBg0Movement = .;
+        . = 0x00004e28; gTilesetTransparentColor = .;
+        . = 0x00004e30; gUnk_3004e30 = .;
         . = 0x00004e38; gSamusDoorPositionOffset = .;
         . = 0x00004e3a; gUnk_3004e3a = .;
         . = 0x00004e3b; gLockedHatches = .;
@@ -248,13 +274,32 @@ SECTIONS {
         . = 0x00004e42; gUnk_3004e42 = .;
         . = 0x00004e44; gUnk_3004e44 = .;
         . = 0x00004e48; gUnk_3004e48 = .;
-        . = 0x00004e4c; gUnk_3004e4c = .;
+        . = 0x00004e4c; gWaterMovement = .;
         . = 0x00004e58; gColorFading = .;
+        . = 0x00004e60; gBrokenReformBlocks = .;
+        . = 0x00004ee0; gBrokenNonReformBlocks = .;
+        . = 0x00004f60; gBrokenBlockBg1Values = .;
         . = 0x00004fa0; gEventBasedEffectInfo = .;
+        . = 0x00004fa4; gLastTankCollected = .;
+        . = 0x00004fa8; gBombChains = .;
+        . = 0x00004fb8; gActiveBombChainTypes = .;
         . = 0x00004fbc; gDefaultTransparency = .;
         . = 0x00004fc0; gAnimatedPaletteTiming = .;
+        . = 0x00004fc4; gHatchFlashAnimation = .;
         . = 0x00004fc8; gAnimatedPaletteAndTileset = .;
+        . = 0x00004fcc; gScrollCounter = .;
+        . = 0x00004fd0; gHorizontalTilemap = .;
+        . = 0x00005138; gVerticalTilemap = .;
         . = 0x00005318; gClipdataCodePointer = .;
+        . = 0x0000531c; gAnimatedGraphicsData = .;
+        . = 0x000053dc; gTankAnimations = .;
+        . = 0x000053e8; gCurrentRoomScrollDataPointer = .;
+        . = 0x000053ec; gHazeLoops = .;
+        . = 0x000053f8; gUnk_30053f8 = .;
+        . = 0x000053f9; gUnk_30053f9 = .;
+        . = 0x000053fc; gHazeProcessCodePointer = .;
+        . = 0x00005400; gMaintainedInput = .;
+        . = 0x00005404; gSpecialCutsceneRandomNumber = .;
 
         . = 0x00005408; *libgcc.a:dp-bit.o(.bss);
         . = 0x00005420; *libgcc.a:fp-bit.o(.bss);
@@ -387,16 +432,18 @@ SECTIONS {
         src/sprites_AI/puyo.o(.text);
         src/sprites_AI/mimic.o(.text);
         src/sprites_AI/flashing_number.o(.text);
-
-        asm/disasm_0x0804C744.o(.text);
-
+        src/sprites_AI/zebesian_aqua.o(.text);
+        src/sprites_AI/animals.o(.text);
+        src/sprites_AI/metroid.o(.text);
+        src/sprites_AI/lab_debris.o(.text);
+        src/sprites_AI/powamp.o(.text);
         src/sprites_AI/zozoro.o(.text);
-
-        asm/disasm_0x080507F4.o(.text);
-
+        src/sprites_AI/sa_x_monster.o(.text);
         src/sprites_AI/continual_x_spawner.o(.text);
+        src/sprites_AI/box_2.o(.text);
+        src/sprites_AI/omega_metroid.o(.text);
 
-        asm/disasm_0x080519AC.o(.text);
+        /*asm/disasm_0x08056140.o(.text);*/
 
         src/sprites_AI/gunship_end.o(.text);
         src/sprites_AI/electric_water_damage_box2.o(.text);
@@ -414,48 +461,63 @@ SECTIONS {
         src/x_parasite_util.o(.text);
         src/screen_shake.o(.text);
         src/room_effect.o(.text);
-
-        asm/disasm_0x080645c4.o(.text);
-
+        src/room.o(.text);
         src/power_bomb_explosion.o(.text);
-
         src/gadora_hatch.o(.text);
         src/in_game_timer.o(.text);
         src/display.o(.text);
         src/process_pause_press.o(.text);
-
         src/clipdata.o(.text);
         src/connection.o(.text);
-
-        asm/disasm_0x080695b4.o(.text);
-
+        src/animated_graphics.o(.text);
+        src/scroll.o(.text);
+        src/block.o(.text);
+        src/bg_clip.o(.text);
+        src/color_effects.o(.text);
+        src/color_fading.o(.text);
+        src/haze.o(.text);
+        src/animated_palette.o(.text);
         src/sound_event.o(.text);
-
         src/demo.o(.text);
         src/hud.o(.text);
         src/escape.o(.text);
         src/hud_generic.o(.text);
         src/particle.o(.text);
-
-        asm/update_menu_oam_data_id.o(.text);
-
+        src/oam_id.o(.text);
         src/event.o(.text);
-
-        asm/disasm_0x08074ffc.o(.text);
-
+        src/minimap.o(.text);
+        src/menus/pause_screen_map.o(.text);
+        src/menus/pause_screen.o(.text);
+        src/text.o(.text);
+        src/nav_conversation.o(.text);
+        src/nav_conversation_graphics.o(.text);
         src/menus/pause_debug.o(.text);
+        src/menus/status_screen.o(.text);
 
-        asm/disasm_0x0807e678.o(.text);
+        asm/disasm_0x0807eea4.o(.text);
 
+        src/menus/erase_sram.o(.text);
         src/projectile.o(.text);
         src/menus/title_screen.o(.text);
         src/new_file_intro.o(.text);
+        src/title_intro.o(.text);
 
-        asm/disasm_0x08087a04.o(.text);
+        asm/disasm_0x080930C0.o(.text);
 
+        src/ending_cutscene.o(.text);
+        src/cutscenes/died_from_sr388_collision.o(.text);
+        src/cutscenes/special_cutscene.o(.text);
+        src/cutscenes/monologue.o(.text);
+        src/cutscenes/federation_dispatch.o(.text);
+        src/cutscenes/restricted_lab_detaching.o(.text);
+        src/cutscenes/bsl_exploding.o(.text);
+        src/cutscenes/cutscene_util.o(.text);
         src/sa_x_close_up.o(.text);
+        src/menus/game_over.o(.text);
 
-        asm/disasm_0x0809deb4.o(.text);
+        asm/disasm_0x0809e598.o(.text);
+
+        src/ending.o(.text);
 
         *libgcc.a:_call_via_rX.o(.text);
         *libgcc.a:_divsi3.o(.text);
@@ -572,8 +634,15 @@ SECTIONS {
         src/data/sprites/puyo.o(.rodata);
         src/data/sprites/mimic.o(.rodata);
         src/data/sprites/flashing_number.o(.rodata);
-
+        src/data/sprites/zebesian_aqua.o(.rodata);
+        src/data/sprites/animals.o(.rodata);
+        src/data/sprites/metroid.o(.rodata);
+        src/data/sprites/lab_debris.o(.rodata);
+        src/data/sprites/powamp.o(.rodata);
         src/data/sprites/zozoro.o(.rodata);
+        src/data/sprites/sa_x_monster.o(.rodata);
+        src/data/sprites/box_2.o(.rodata);
+        src/data/sprites/omega_metroid.o(.rodata);
         src/data/sprites/gunship_end.o(.rodata);
 
         src/data/sprites/electric_water_damage_box2.o(.rodata);
@@ -589,8 +658,14 @@ SECTIONS {
         src/data/sprites/x_parasite.o(.rodata);
         src/data/clipdata_data.o(.rodata);
         src/data/rooms_data.o(.rodata);
+        src/data/empty_data.o(.rodata);
         src/data/connection_data.o(.rodata);
         src/data/animated_graphics_data.o(.rodata);
+        src/data/scroll_data.o(.rodata);
+        src/data/block_data.o(.rodata);
+        src/data/color_fading_data.o(.rodata);
+        src/data/haze_data.o(.rodata);
+        src/data/animated_palette_data.o(.rodata);
         src/data/demo_data.o(.rodata);
         src/data/hud_data.o(.rodata);
         src/data/particle_data.o(.rodata);
@@ -1011,13 +1086,25 @@ SECTIONS {
         src/data/rooms/sector_6/sector_6_40.o(.rodata);
         src/data/rooms/sector_6/bg3.o(.rodata);
 
+        src/data/animated_tiles_data.o(.rodata);
+        src/data/menus/pause_screen_data.o(.rodata);
         src/data/event_data.o(.rodata);
-        src/data/menus/pause_debug.o(.rodata);
+        src/data/menus/pause_screen_misc_data.o(.rodata);
+        src/data/nav_conversation_data.o(.rodata);
+        src/data/menus/pause_debug_data.o(.rodata);
+        src/data/menus/status_screen_data.o(.rodata);
         src/data/sram_pointers.o(.rodata);
+        src/data/menus/erase_sram_data.o(.rodata);
         src/data/projectile_data.o(.rodata);
         src/data/menus/title_screen.o(.rodata);
-        src/data/new_file_intro_data.o(.rodata);
+        src/data/cutscene_data.o(.rodata);
+        src/data/cutscenes/federation_dispatch_data.o(.rodata);
+        src/data/cutscenes/restricted_lab_detaching_data.o(.rodata);
+        src/data/text_data.o(.rodata);
         src/data/sa_x_close_up.o(.rodata);
+        src/data/menus/game_over_data.o(.rodata);
+        src/data/menus/file_select_data.o(.rodata);
+        src/data/ending_data.o(.rodata);
         src/data/sprite_pointers.o(.rodata);
         src/data/frame_data_pointers.o(.rodata);
     } >rom
@@ -1025,9 +1112,21 @@ SECTIONS {
     .data : ALIGN(2) {
         src/room.o(.data);
         src/scroll.o(.data);
+        src/block.o(.data);
+        src/color_effects.o(.data);
+        src/haze.o(.data);
         src/sound_event.o(.data);
         src/particle.o(.data);
+        src/minimap.o(.data);
+        src/menus/pause_screen.o(.data);
+        src/text.o(.data);
+        src/nav_conversation_graphics.o(.data);
+        src/menus/erase_sram.o(.data);
         src/projectile.o(.data);
         src/new_file_intro.o(.data);
+        src/data/text_pointers.o(.data);
+        src/menus/game_over.o(.data);
+        src/menus/file_select.o(.data);
+        src/ending.o(.data);
     } >rom
 }

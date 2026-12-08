@@ -8,6 +8,7 @@
 
 #include "structs/bg_clip.h"
 #include "structs/block.h"
+#include "structs/color_effects.h"
 #include "structs/connection.h"
 #include "structs/event.h"
 #include "structs/samus.h"
@@ -111,7 +112,7 @@ u32 ConnectionCheckEnterDoor(u16 yPosition, u16 xPosition)
 
             if (i != 0x0)
             {
-                gColorFading = 0x2;
+                gColorFading.type = COLOR_FADING_BLACK;
 
                 if (i == 0x2)
                 {
@@ -120,7 +121,7 @@ u32 ConnectionCheckEnterDoor(u16 yPosition, u16 xPosition)
                 }
                 else if (i == 0x3)
                 {
-                    gColorFading = 0xA;
+                    gColorFading.type = COLOR_FADING_LAB_ESCAPE;
                 }
             }
 
@@ -195,14 +196,14 @@ u32 ConnectionCheckAreaConnection(u16 yPosition, u16 xPosition)
 
     gSubGameMode1 = SUB_GAME_MODE_LOADING_ROOM;
 
-    StartColorFading(0x6);
-    unk_6cf0c();
+    ColorFadingStart(0x6);
+    ColorEffectCopyPalramToEwramPal2And1();
 
     pDoor = sAreaDoorPointers[gCurrentArea];
     pDoor = &pDoor[gLastDoorUsed];
 
     if (EventCheckPlayCutsceneDuringTransition(pDoor->srcRoom))
-        gColorFading = 0x2;
+        gColorFading.type = COLOR_FADING_BLACK;
 
     RoomEffectSetCurrentNavigationRoom(pDoor->srcRoom);
     PlayRoomMusicTrack(gCurrentArea, pDoor->srcRoom);
@@ -233,8 +234,8 @@ void ConnectionProcessDoorType(u8 type)
             gWhichBgPositionIsWrittenToBg3Ofs = 4;
     }
 
-    unk_6cf0c();
-    StartColorFading(transition);
+    ColorEffectCopyPalramToEwramPal2And1();
+    ColorFadingStart(transition);
 }
 
 /**

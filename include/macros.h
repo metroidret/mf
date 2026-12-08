@@ -1,5 +1,8 @@
 #include "types.h"
 
+#define LOW_NIBBLE(value) ((value) & 0xF)
+#define HIGH_NIBBLE(value) ((value) >> 4)
+
 #define LOW_BYTE(value) ((value) & UCHAR_MAX)
 #define HIGH_BYTE(value) (((value) & UCHAR_MAX << 8) >> 8)
 
@@ -11,6 +14,8 @@
 #define GET_OAM_DATA_SIZE(size) (((size) - 1) / OAM_PART_SIZE)
 
 #define OPPOSITE_DIRECTION(dir) ((dir) ^ (KEY_RIGHT | KEY_LEFT))
+
+#define CAST_TO_ARRAY(type, sizes, ptr) (*((type (*)sizes)((ptr))))
 #define ARRAY_SIZE(a) ((int)(sizeof((a)) / sizeof((a)[0])))
 #define OFFSET_OF(type, element) ((int)&(((type*)0)->element))
 #define CHECK_ALL_FLAGS(value, flags) (((value) & (flags)) == (flags))
@@ -65,6 +70,15 @@
 #define DIV_SHIFT(value, div) ((value) >> ((div) == 2 ? 1 : ((div) == 4 ? 2 : ((div) == 8 ? 3 : ((div) == 16 ? 4 : ((div) == 32 ? 5 : ((div) == 64 ? 6 : ((div) == 128 ? 7 : ((div) == 256 ? 8 : ((div) == 512 ? 9 : ((div) == 1024 ? 10 : 0)))))))))))
 
 /**
+ * @brief Performs a multiplaction (value * mul) operation on a value using the left shift operation (WARNING only use a value for div that is a power of 2 and <= 256)
+ * 
+ * @param value Value
+ * @param mul Multiplier
+ * @return Result (value * mul)
+ */
+#define MUL_SHIFT(value, mul) ((value) << ((mul) == 2 ? 1 : ((mul) == 4 ? 2 : ((mul) == 8 ? 3 : ((mul) == 16 ? 4 : ((mul) == 32 ? 5 : ((mul) == 64 ? 6 : ((mul) == 128 ? 7 : ((mul) == 256 ? 8 : ((mul) == 512 ? 9 : ((mul) == 1024 ? 10 : 0)))))))))))
+
+/**
  * @brief Multiplies a number by a fraction (num/den)
  * 
  * @param value Value
@@ -88,6 +102,15 @@
  * @param low Low
  */
 #define C_16_2_8(high, low) ((high) << 8 | (low))
+
+/**
+ * @brief Constructs an @c u16 from 2 @c u8
+ * 
+ * @param high High
+ * @param low Low
+ * @return Value (low | high << 8)
+ */
+#define C_16_2_8_(high, low) ((low) | (high) << 8)
 
 /**
  * @brief Creates a signed 8-bit value from an @c s16
@@ -145,14 +168,17 @@
 
 #define EMPTY_DO_WHILE {do {} while(0);}
 
-#define COLOR_MASK 0x1F
+#define COLOR_RANGE (1 << 5)
+#define COLOR_MASK (COLOR_RANGE - 1)
+#define COLOR_MAX (COLOR_RANGE - 1)
 #define RED(c) ((c) & COLOR_MASK)
 #define GREEN(c) (((c) & (COLOR_MASK << 5)) >> 5)
 #define BLUE(c) (((c) & (COLOR_MASK << 10)) >> 10)
 #define COLOR(r, g, b) (((b) << 10) | ((g) << 5) | (r))
 #define COLOR_GRAD(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
-#define COLOR_WHITE COLOR(COLOR_MASK, COLOR_MASK, COLOR_MASK)
+#define COLOR_WHITE COLOR(COLOR_MAX, COLOR_MAX, COLOR_MAX)
 #define COLOR_BLACK COLOR(0, 0, 0)
+#define COLOR_GREEN COLOR(0, COLOR_MAX, 0)
 
 #define SET_BACKDROP_COLOR(color) (WRITE_16(PALRAM_BASE, (color)))
 
@@ -160,6 +186,7 @@
 #define SUB_PIXEL_TO_PIXEL_(pixel) (DIV_SHIFT(pixel, SUB_PIXEL_RATIO))
 #define PIXEL_TO_SUB_PIXEL(pixel) ((s32)((pixel) * SUB_PIXEL_RATIO))
 #define SUB_PIXEL_TO_BLOCK(pixel) ((pixel) / BLOCK_SIZE)
+#define SUB_PIXEL_TO_BLOCK_(pixel) (DIV_SHIFT((pixel), BLOCK_SIZE))
 #define BLOCK_TO_SUB_PIXEL(block) ((s32)((block) * BLOCK_SIZE))
 #define BLOCK_TO_PIXEL(block) ((s32)((block) * PIXEL_PER_BLOCK))
 #define VELOCITY_TO_SUB_PIXEL(velocity) (DIV_SHIFT((velocity), 8))
@@ -172,7 +199,32 @@
 #define SCREEN_SIZE_X_BLOCKS (SUB_PIXEL_TO_BLOCK(SCREEN_SIZE_X_SUB_PIXEL))
 #define SCREEN_SIZE_Y_BLOCKS (SUB_PIXEL_TO_BLOCK(SCREEN_SIZE_Y_SUB_PIXEL))
 
-#define INCTEXT(x)  {0}
+/**
+ * @brief How many blocks of padding there is on each X edge of a room
+ * 
+ */
+#define SCREEN_X_PADDING 2
+
+/**
+ * @brief How many blocks of padding there is on each X edge of a room, in sub-pixel
+ * 
+ */
+#define SCREEN_X_BLOCK_PADDING (BLOCK_TO_SUB_PIXEL(SCREEN_X_PADDING))
+
+/**
+ * @brief How many blocks of padding there is on each Y edge of a room
+ * 
+ */
+#define SCREEN_Y_PADDING 2
+
+/**
+ * @brief How many blocks of padding there is on each Y edge of a room, in sub-pixel
+ * 
+ */
+#define SCREEN_Y_BLOCK_PADDING (BLOCK_TO_SUB_PIXEL(SCREEN_Y_PADDING))
+
+#define INCTEXT(x) {0}
+#define INCTEXT_(x) {0}
 #define SHIFT_JIS(x) {0}
 
 #define INCBIN(...) {0}

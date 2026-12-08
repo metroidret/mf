@@ -4,18 +4,21 @@
 #include "macros.h"
 #include "event.h"
 
-#include "data/menus/pause_debug.h"
 #include "data/event_data.h"
+#include "data/menus/pause_debug_data.h"
+#include "data/menus/pause_screen_misc_data.h"
 
 #include "constants/menus/pause_debug.h"
 #include "constants/connection.h"
 #include "constants/samus.h"
 
-#include "structs/menus/pause_debug.h"
 #include "structs/connection.h"
 #include "structs/event.h"
+#include "structs/menus/boot_debug.h"
 #include "structs/samus.h"
 #include "structs/sprite.h"
+
+#define DEBUG_EDITING_VALUE subMenuStage
 
 // FIXME temp
 void Sram_QuickSave(u8);
@@ -26,23 +29,27 @@ void Sram_QuickSave(u8);
  */
 void PauseDebugHandler(void)
 {
-    if (gChangedInput & (KEY_B | KEY_L | KEY_R) && !PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+    if (gChangedInput & (KEY_B | KEY_L | KEY_R) && !PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
     {
-        PAUSE_SCREEN_DATA.unk_28 = 0x7;
+        PAUSE_SCREEN_SUB_STATE.state = 0x7;
         PAUSE_SCREEN_DATA.timer = 0;
-        PAUSE_SCREEN_DATA.pauseDebugEditingValue = FALSE;
-        PAUSE_SCREEN_DATA.oam[0].oamId = 0;
+        PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = FALSE;
+        PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_NONE;
         return;
     }
 
     if (gChangedInput != 0)
         PauseDebugModifyValues();
 
-    if (PAUSE_SCREEN_DATA.unk_284 != gInGameTimer.minutes)
+#ifndef BUGFIX
+    // OVERSIGHT: In-game time does not advance on the pause screen
+    if (PAUSE_SCREEN_DATA.lastDrawnIgtMinutes != gInGameTimer.minutes)
         PauseDebugDrawIgt();
 
+    // BUG: If opened on frame 0, the colon will not be drawn
     if (gInGameTimer.frames == 0)
         unk_7e224();
+#endif
 }
 
 // BUG: return type should be void
@@ -64,13 +71,13 @@ u32 PauseDebugModifyValues(void)
     u8 ebeQueuedBackup;
 
     // Get cursor tile position
-    cursorY = PAUSE_SCREEN_DATA.oam[0].yPosition / PAUSE_DEBUG_TILE_SIZE;
-    cursorX = PAUSE_SCREEN_DATA.oam[0].xPosition / PAUSE_DEBUG_TILE_SIZE;
+    cursorY = PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].yPosition / TILE_DIM;
+    cursorX = PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition / TILE_DIM;
 
     updateFlag = PAUSE_DEBUG_EDIT_NONE;
 
     // Find which section is currently selected
-    for (i = 0; i < PAUSE_DEBUG_SECTION_END; i++)
+    for (i = 0; i < PAUSE_DEBUG_SECTION_COUNT; i++)
     {
         if (PAUSE_DEBUG_SECTION_INFO_TOP(i) > cursorY)
             continue;
@@ -95,11 +102,12 @@ u32 PauseDebugModifyValues(void)
     }
 
     // Check stop editing mode
-    if (PAUSE_DEBUG_SECTION_INFO_SECTION(i) != PAUSE_DEBUG_SECTION_EVENT && gChangedInput & KEY_B && PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+    if (PAUSE_DEBUG_SECTION_INFO_SECTION(i) != PAUSE_DEBUG_SECTION_EVENT &&
+        (gChangedInput & KEY_B) && PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
     {
         // Reset cursor
-        PAUSE_SCREEN_DATA.pauseDebugEditingValue = FALSE;
-        UpdateMenuOamDataId(0, 0x1);
+        PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = FALSE;
+        UpdateMenuOamDataId(PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR, PAUSE_OAM_ID_BLINKING_SQUARE);
 
         if (PAUSE_DEBUG_SECTION_INFO_SECTION(i) == PAUSE_DEBUG_SECTION_IN_GAME_TIME)
             gMaxInGameTimeFlag = FALSE;
@@ -118,7 +126,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected beam and clear ability count
-                gEquipment.beamStatus ^= sPauseDebugBeamFlags[cursorY];
+                gEquipment.beamStatus ^= sStatusScreenBeamFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -127,7 +135,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected missile and clear ability count
-                gEquipment.weaponsStatus ^= sPauseDebugMissileFlags[cursorY];
+                gEquipment.weaponsStatus ^= sStatusScreenMissileFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -136,7 +144,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected bomb and clear ability count
-                gEquipment.weaponsStatus ^= sPauseDebugBombFlags[cursorY];
+                gEquipment.weaponsStatus ^= sStatusScreenBombFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -145,7 +153,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected suit and clear ability count
-                gEquipment.suitMiscStatus ^= sPauseDebugSuitFlags[cursorY];
+                gEquipment.suitMiscStatus ^= sStatusScreenSuitFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -154,7 +162,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Toggle selected misc and clear ability count
-                gEquipment.suitMiscStatus ^= sPauseDebugMiscFlags[cursorY];
+                gEquipment.suitMiscStatus ^= sStatusScreenMiscFlags[cursorY];
                 gAbilityCount = ABILITY_COUNT_NONE;
             }
             break;
@@ -170,11 +178,11 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Set editing value
-                PAUSE_SCREEN_DATA.oam[0].oamId = 0x9;
-                PAUSE_SCREEN_DATA.pauseDebugEditingValue = TRUE;
+                PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_PAUSE_DEBUG_CURSOR_ARROWS;
+                PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = TRUE;
             }
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
                 break;
 
             // Handle editing
@@ -191,11 +199,11 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Set editing value
-                PAUSE_SCREEN_DATA.oam[0].oamId = 0x9;
-                PAUSE_SCREEN_DATA.pauseDebugEditingValue = TRUE;
+                PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_PAUSE_DEBUG_CURSOR_ARROWS;
+                PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = TRUE;
             }
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
                 break;
 
             // Handle editing
@@ -210,7 +218,7 @@ u32 PauseDebugModifyValues(void)
             if (gChangedInput & KEY_A)
             {
                 // Check is selecting level 0 and current level is already zero
-                if (gEquipment.securityHatchLevel == SECURITY_LEVEL_END - 1 - cursorX)
+                if (gEquipment.securityHatchLevel == SECURITY_LEVEL_COUNT - 1 - cursorX)
                 {
                     // This should result in 0xFF, or SECURITY_LEVEL_NO_HATCHES
                     gEquipment.securityHatchLevel = SECURITY_LEVEL_3 - cursorX;
@@ -223,7 +231,7 @@ u32 PauseDebugModifyValues(void)
 
                 // Sync security hatch level
                 gSecurityHatchLevel = gEquipment.securityHatchLevel;
-                gPauseDebugOptions.securityHatchLevel = gSecurityHatchLevel;
+                gBootDebugOptions.securityHatchLevel = gSecurityHatchLevel;
             }
             break;
 
@@ -238,20 +246,20 @@ u32 PauseDebugModifyValues(void)
             }
 
             // Sync downloaded maps
-            gPauseDebugOptions.downloadedMaps = gEquipment.downloadedMaps;
+            gBootDebugOptions.downloadedMaps = gEquipment.downloadedMaps;
             break;
 
         case PAUSE_DEBUG_SECTION_EVENT:
             updateFlag = PAUSE_DEBUG_EDIT_NONE;
             editflag = FALSE;
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
             {
                 if (gChangedInput & KEY_A)
                 {
                     // Start edit mode
-                    PAUSE_SCREEN_DATA.pauseDebugEditingValue = TRUE;
-                    PAUSE_SCREEN_DATA.oam[0].oamId = 0x9;
+                    PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = TRUE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_PAUSE_DEBUG_CURSOR_ARROWS;
     
                     updateFlag = PAUSE_DEBUG_EDIT_REDRAW_SECTION;
 
@@ -271,8 +279,8 @@ u32 PauseDebugModifyValues(void)
                 if (gChangedInput & (KEY_A | KEY_B))
                 {
                     // Stop edit mode
-                    PAUSE_SCREEN_DATA.pauseDebugEditingValue = FALSE;
-                    UpdateMenuOamDataId(0, 0x1);
+                    PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = FALSE;
+                    UpdateMenuOamDataId(PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR, PAUSE_OAM_ID_BLINKING_SQUARE);
 
                     updateFlag = PAUSE_DEBUG_EDIT_REDRAW_SECTION;
 
@@ -282,7 +290,7 @@ u32 PauseDebugModifyValues(void)
                 }
             }
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
                 break;
 
             if (!editflag)
@@ -311,13 +319,13 @@ u32 PauseDebugModifyValues(void)
                 {
                     // Move cursor to the right
                     if (cursorX != 0)
-                        PAUSE_SCREEN_DATA.oam[0].xPosition += PAUSE_DEBUG_TILE_SIZE;
+                        PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition += TILE_DIM;
                 }
                 else if (gChangedInput & KEY_LEFT)
                 {
                     // Move cursor to the left
                     if (cursorX < 2)
-                        PAUSE_SCREEN_DATA.oam[0].xPosition -= PAUSE_DEBUG_TILE_SIZE;
+                        PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition -= TILE_DIM;
                 }
                 else
                 {
@@ -342,7 +350,7 @@ u32 PauseDebugModifyValues(void)
             for (updateFlag = EVENT_NONE; updateFlag <= editflag; updateFlag++)
                 EventSet(updateFlag);
             
-            #ifdef BUGFIX
+#ifdef BUGFIX
             // Suits aren't equipped in EventSet, so equip them here
             if (gAbilityCount >= ABILITY_COUNT_VARIA_SUIT)
             {
@@ -351,7 +359,7 @@ u32 PauseDebugModifyValues(void)
                 if (gAbilityCount >= ABILITY_COUNT_GRAVITY_SUIT)
                     gEquipment.suitMiscStatus |= SMF_GRAVITY_SUIT;
             }
-            #endif // BUGFIX
+#endif // BUGFIX
 
             // Restore event based effect
             gCurrentEventBasedEffect = ebeBackup;
@@ -364,7 +372,7 @@ u32 PauseDebugModifyValues(void)
 
             // Sync security hatch level
             gSecurityHatchLevel = gEquipment.securityHatchLevel;
-            gPauseDebugOptions.securityHatchLevel = gEquipment.securityHatchLevel;
+            gBootDebugOptions.securityHatchLevel = gEquipment.securityHatchLevel;
 
             PauseDebugDrawEventText(gEventCounter);
 
@@ -384,13 +392,13 @@ u32 PauseDebugModifyValues(void)
             updateFlag = PAUSE_DEBUG_EDIT_NONE;
             editflag = FALSE;
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
             {
                 if (gChangedInput & KEY_A)
                 {
                     // Start edit mode
-                    PAUSE_SCREEN_DATA.pauseDebugEditingValue = TRUE;
-                    PAUSE_SCREEN_DATA.oam[0].oamId = 0x9;
+                    PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = TRUE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_PAUSE_DEBUG_CURSOR_ARROWS;
                 }
             }
             else
@@ -398,12 +406,12 @@ u32 PauseDebugModifyValues(void)
                 if (gChangedInput & (KEY_A | KEY_B))
                 {
                     // Stop edit mode
-                    PAUSE_SCREEN_DATA.pauseDebugEditingValue = FALSE;
-                    UpdateMenuOamDataId(0, 0x1);
+                    PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = FALSE;
+                    UpdateMenuOamDataId(PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR, PAUSE_OAM_ID_BLINKING_SQUARE);
                 }
             }
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
                 break;
 
             if (editflag)
@@ -436,13 +444,13 @@ u32 PauseDebugModifyValues(void)
             {
                 // Move cursor to the right
                 if (cursorX != 0)
-                    PAUSE_SCREEN_DATA.oam[0].xPosition += PAUSE_DEBUG_TILE_SIZE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition += TILE_DIM;
             }
             else if (gChangedInput & KEY_LEFT)
             {
                 // Move cursor to the left
                 if (cursorX < 2)
-                    PAUSE_SCREEN_DATA.oam[0].xPosition -= PAUSE_DEBUG_TILE_SIZE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition -= TILE_DIM;
             }
 
             if (editflag)
@@ -455,13 +463,13 @@ u32 PauseDebugModifyValues(void)
         case PAUSE_DEBUG_SECTION_IN_GAME_TIME:
             updateFlag = PAUSE_DEBUG_EDIT_NONE;
 
-            if (!PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (!PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
             {
                 if (gChangedInput & KEY_A)
                 {
                     // Start edit mode
-                    PAUSE_SCREEN_DATA.oam[0].oamId = 0x9;
-                    PAUSE_SCREEN_DATA.pauseDebugEditingValue = TRUE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].oamId = PAUSE_OAM_ID_PAUSE_DEBUG_CURSOR_ARROWS;
+                    PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE = TRUE;
                     gMaxInGameTimeFlag = TRUE;
                     gInGameTimer.seconds = 0;
                     gInGameTimer.frames = 0;
@@ -524,13 +532,13 @@ u32 PauseDebugModifyValues(void)
             {
                 // Move cursor to the right
                 if (cursorX != 0)
-                    PAUSE_SCREEN_DATA.oam[0].xPosition += PAUSE_DEBUG_TILE_SIZE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition += TILE_DIM;
             }
             else if (gChangedInput & KEY_LEFT)
             {
                 // Move cursor to the left
                 if (cursorX < 5)
-                    PAUSE_SCREEN_DATA.oam[0].xPosition -= PAUSE_DEBUG_TILE_SIZE;
+                    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition -= TILE_DIM;
             }
 
             if (editflag)
@@ -588,7 +596,7 @@ void PauseDebugDrawEventText(u8 event)
         // Converts a char from 0b12345678 to 0b1_23045678
         character = ((sPauseDebugEventNames[event][i] & 0xE0) << 1) | (sPauseDebugEventNames[event][i] & 0x1F);
 
-        DrawCharacterPauseDebug(character, &dst[i * PAUSE_DEBUG_TILE_SIZE * 2], 0);
+        TextDrawCharacterPauseDebug(character, &dst[i * TILE_DIM * 2], 0);
     }
 }
 
@@ -614,12 +622,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_BEAM || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugBeamFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenBeamFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_BEAM) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_BEAM)];
 
-            if (gEquipment.beamStatus & sPauseDebugBeamFlags[i])
+            if (gEquipment.beamStatus & sStatusScreenBeamFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -633,12 +641,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_MISSILE || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugMissileFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenMissileFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_MISSILE) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_MISSILE)];
 
-            if (gEquipment.weaponsStatus & sPauseDebugMissileFlags[i])
+            if (gEquipment.weaponsStatus & sStatusScreenMissileFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -652,12 +660,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_BOMB || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugBombFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenBombFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_BOMB) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_BOMB)];
 
-            if (gEquipment.weaponsStatus & sPauseDebugBombFlags[i])
+            if (gEquipment.weaponsStatus & sStatusScreenBombFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -671,12 +679,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_SUIT || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugSuitFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenSuitFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_SUIT) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_SUIT)];
 
-            if (gEquipment.suitMiscStatus & sPauseDebugSuitFlags[i])
+            if (gEquipment.suitMiscStatus & sStatusScreenSuitFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -690,12 +698,12 @@ void PauseDebugDrawSection(u8 section)
 
     if (section == PAUSE_DEBUG_SECTION_MISC || drawAll)
     {
-        for (i = 0; i < ARRAY_SIZE(sPauseDebugMiscFlags); i++)
+        for (i = 0; i < ARRAY_SIZE(sStatusScreenMiscFlags); i++)
         {
             dst = VRAM_BASE + 0xC800;
             dst = &dst[(PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_MISC) + i) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_MISC)];
 
-            if (gEquipment.suitMiscStatus & sPauseDebugMiscFlags[i])
+            if (gEquipment.suitMiscStatus & sStatusScreenMiscFlags[i])
                 palette = 9;
             else
                 palette = 3;
@@ -749,7 +757,7 @@ void PauseDebugDrawSection(u8 section)
 
         for (j = 0; j <= PAUSE_DEBUG_SECTION_INFO_HSIZE(PAUSE_DEBUG_SECTION_EVENT); j++, dst++)
         {
-            if (PAUSE_SCREEN_DATA.pauseDebugEditingValue)
+            if (PAUSE_SCREEN_DATA.DEBUG_EDITING_VALUE)
                 palette = 9;
             else
                 palette = 3;
@@ -829,12 +837,12 @@ u32 PauseDebugModifiyAbilityCount(u8 cursorX)
     else if (gChangedInput & KEY_RIGHT)
     {
         if (cursorX != 0)
-            PAUSE_SCREEN_DATA.oam[0].xPosition += PAUSE_DEBUG_TILE_SIZE;
+            PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition += TILE_DIM;
     }
     else if (gChangedInput & KEY_LEFT)
     {
         if (cursorX == 0)
-            PAUSE_SCREEN_DATA.oam[0].xPosition -= PAUSE_DEBUG_TILE_SIZE;
+            PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition -= TILE_DIM;
     }
     else
     {
@@ -897,7 +905,7 @@ void PauseDebugDrawMenuAndDoor(void)
     s32 i;
 
     dst = VRAM_BASE + 0xC800;
-    position = sDebugLocationSectionInfo[0][0] * HALF_BLOCK_SIZE + sDebugLocationSectionInfo[0][1];
+    position = sPauseDebugLocationSectionInfo[0][0] * HALF_BLOCK_SIZE + sPauseDebugLocationSectionInfo[0][1];
     position += 2;
 
     for (i = position, value = 100; value > 0; value /= 10, i++)
@@ -905,7 +913,7 @@ void PauseDebugDrawMenuAndDoor(void)
         dst[i] = 0x3080 + (gCurrentRoom + 1) / value % 10;
     }
 
-    position = sDebugLocationSectionInfo[1][0] * HALF_BLOCK_SIZE + sDebugLocationSectionInfo[1][1];
+    position = sPauseDebugLocationSectionInfo[1][0] * HALF_BLOCK_SIZE + sPauseDebugLocationSectionInfo[1][1];
     position += 2;
 
     for (i = position, value = 100; value > 0; value /= 10, i++)
@@ -944,7 +952,7 @@ void PauseDebugDrawIgt(void)
         dst[position] = 0x3080 + gInGameTimer.minutes / power % 10;
     }
 
-    PAUSE_SCREEN_DATA.unk_284 = gInGameTimer.minutes;
+    PAUSE_SCREEN_DATA.lastDrawnIgtMinutes = gInGameTimer.minutes;
 }
 
 /**
@@ -957,7 +965,8 @@ void unk_7e224(void)
     u32 position;
 
     dst = VRAM_BASE + 0xC800;
-    position = PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_IN_GAME_TIME) * HALF_BLOCK_SIZE + PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_IN_GAME_TIME) + 3;
+    position = PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_IN_GAME_TIME) * HALF_BLOCK_SIZE +
+        PAUSE_DEBUG_SECTION_INFO_LEFT(PAUSE_DEBUG_SECTION_IN_GAME_TIME) + 3;
 
     if (MOD_AND(gInGameTimer.seconds, 2))
         dst[position] = 0x308C;
@@ -1055,7 +1064,7 @@ u32 PauseDebugModifyHealthAndAmmo(u8 cursorX, u8 section)
     {
         // Check move right
         if (cursorX != 0)
-            PAUSE_SCREEN_DATA.oam[0].xPosition += PAUSE_DEBUG_TILE_SIZE;
+            PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition += TILE_DIM;
 
         return FALSE;
     }
@@ -1064,7 +1073,7 @@ u32 PauseDebugModifyHealthAndAmmo(u8 cursorX, u8 section)
     {
         // Check move left
         if (cursorX < length)
-            PAUSE_SCREEN_DATA.oam[0].xPosition -= PAUSE_DEBUG_TILE_SIZE;
+            PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition -= TILE_DIM;
 
         return FALSE;
     }
@@ -1239,15 +1248,15 @@ void PauseDebugCheckSetMaxHealthOrAmmo(void)
         // Set max value, update current, max then re-draw
         gEquipment.currentEnergy = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_HEALTH];
         gEquipment.maxEnergy = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_HEALTH];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
 
         gEquipment.currentMissiles = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_MISSILES];
         gEquipment.maxMissiles = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_MISSILES];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
 
         gEquipment.currentPowerBombs = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_POWER_BOMBS];
         gEquipment.maxPowerBombs = sPauseDebugNumbersMaxValues[PAUSE_DEBUG_AMMO_TYPE_POWER_BOMBS];
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
 
         return;
     }
@@ -1257,15 +1266,15 @@ void PauseDebugCheckSetMaxHealthOrAmmo(void)
         // Set min value, update current, max then re-draw
         gEquipment.currentEnergy = 99;
         gEquipment.maxEnergy = 99;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_ENERGY_CURRENT][4]);
 
         gEquipment.currentMissiles = 10;
         gEquipment.maxMissiles = 10;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_MISSILE_CURRENT][4]);
 
         gEquipment.currentPowerBombs = 10;
         gEquipment.maxPowerBombs = 10;
-        PauseDebugDrawHealthAmmoAndEvent(sDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
+        PauseDebugDrawHealthAmmoAndEvent(sPauseDebugSectionInfo[PAUSE_DEBUG_SECTION_POWER_BOMB_CURRENT][4]);
     }
 }
 
@@ -1288,9 +1297,11 @@ void PauseDebugDrawEverything(void)
  */
 void PauseDebugSetupCursor(void)
 {
-    UpdateMenuOamDataId(0, 0x1);
+    UpdateMenuOamDataId(PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR, PAUSE_OAM_ID_BLINKING_SQUARE);
 
     // Start at the ability count section
-    PAUSE_SCREEN_DATA.oam[0].yPosition = PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_ABILITY_COUNT) * PAUSE_DEBUG_TILE_SIZE;
-    PAUSE_SCREEN_DATA.oam[0].xPosition = PAUSE_DEBUG_SECTION_INFO_RIGHT(PAUSE_DEBUG_SECTION_ABILITY_COUNT) * PAUSE_DEBUG_TILE_SIZE;
+    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].yPosition =
+        PAUSE_DEBUG_SECTION_INFO_TOP(PAUSE_DEBUG_SECTION_ABILITY_COUNT) * TILE_DIM;
+    PAUSE_SCREEN_DATA.oam[PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR].xPosition =
+        PAUSE_DEBUG_SECTION_INFO_RIGHT(PAUSE_DEBUG_SECTION_ABILITY_COUNT) * TILE_DIM;
 }

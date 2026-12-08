@@ -579,7 +579,7 @@ void SpriteDraw(s32 slot)
             x += tmpX;
             y += tmpY;
         
-            // Offset to 0;0 temporarly to apply the rotation
+            // Offset to 0;0 temporarily to apply the rotation
             unk_2 = x - xPosition + xOffset;
             unk_3 = y - yPosition + yOffset;
         

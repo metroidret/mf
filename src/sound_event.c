@@ -7,6 +7,7 @@
 #include "constants/connection.h"
 #include "constants/clipdata.h"
 #include "constants/event.h"
+#include "constants/navigation.h"
 
 #include "structs/connection.h"
 #include "structs/clipdata.h"
@@ -23,91 +24,91 @@ enum SoundEventUpdateType {
 
 static u16 sSoundEventNavConversations[22][2] = {
     {
-        NAV_CONVO_UNLOCKED_LEVEL_0_HATCHES,
+        NAV_CONV_UNLOCKED_LEVEL_0_HATCHES,
         SOUND_EVENT_CONVERSATION_AFTER_QUARANTINE_BAY_ENDED
     },
     {
-        NAV_CONVO_GO_TO_SRX1,
+        NAV_CONV_GO_TO_SRX1,
         SOUND_EVENT_POST_ARACHNUS_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_CLEAR_ATMOSPHERIC_STABILIZERS,
+        NAV_CONV_CLEAR_ATMOSPHERIC_STABILIZERS,
         SOUND_EVENT_ENTERING_SRX1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_TRO1,
+        NAV_CONV_GO_TO_TRO1,
         SOUND_EVENT_28
     },
     {
-        NAV_CONVO_FIND_SECURITY_ROOM_AND_DOWNLOAD_BOMBS,
+        NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_BOMBS,
         SOUND_EVENT_ENTERING_TRO1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_AQA1,
+        NAV_CONV_GO_TO_AQA1,
         SOUND_EVENT_LEAVING_TRO1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_DEFEAT_SERRIS,
+        NAV_CONV_GO_DEFEAT_SERRIS,
         SOUND_EVENT_ENTERING_AQA1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_PYR1,
+        NAV_CONV_GO_TO_PYR1,
         SOUND_EVENT_LEAVING_AQA1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_NOC1,
+        NAV_CONV_GO_TO_NOC1,
         SOUND_EVENT_LEAVING_PYR1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_DOWNLOAD_VARIA_SUIT,
+        NAV_CONV_GO_DOWNLOAD_VARIA_SUIT,
         SOUND_EVENT_ENTERING_NOC1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_FIND_SECURITY_ROOM_AND_DOWNLOAD_ICE_MISSILES,
+        NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_ICE_MISSILES,
         SOUND_EVENT_ENTERING_ARC1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_THE_MAIN_BOILER,
+        NAV_CONV_GO_TO_THE_MAIN_BOILER,
         SOUND_EVENT_LEAVING_ARC1_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_THE_HABITATION_DECK,
+        NAV_CONV_GO_TO_THE_HABITATION_DECK,
         SOUND_EVENT_LEAVING_PYR2_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_DOWNLOAD_POWER_BOMBS,
+        NAV_CONV_GO_DOWNLOAD_POWER_BOMBS,
         SOUND_EVENT_ENTERING_ARC2_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_RETURN_TO_YOUR_SHIP,
+        NAV_CONV_RETURN_TO_YOUR_SHIP,
         SOUND_EVENT_LEAVING_ARC2_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_REACTIVATE_THE_AUXILIARY_POWER_SYSTEM,
+        NAV_CONV_REACTIVATE_THE_AUXILIARY_POWER_SYSTEM,
         SOUND_EVENT_POWER_OUTAGE_SHIP_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_FIND_SOURCE_OF_VEGETATION,
+        NAV_CONV_FIND_SOURCE_OF_VEGETATION,
         SOUND_EVENT_AFTER_AUXILIARY_POWER_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_DEFEAT_NIGHTMARE,
+        NAV_CONV_DEFEAT_NIGHTMARE,
         SOUND_EVENT_ENTERING_ARC3_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_NOC2,
+        NAV_CONV_GO_TO_NOC2,
         SOUND_EVENT_LEAVING_AQA2_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_DEFEAT_BOX_2,
+        NAV_CONV_DEFEAT_BOX_2,
         SOUND_EVENT_ENTERING_NOC2_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_METROID_BREEDING_PROGRAM,
+        NAV_CONV_METROID_BREEDING_PROGRAM,
         SOUND_EVENT_RESTRICTED_LAB_CONVERSATION_ENDED
     },
     {
-        NAV_CONVO_GO_TO_OPERATIONS_ROOM,
+        NAV_CONV_GO_TO_OPERATIONS_ROOM,
         SOUND_EVENT_SELF_DESTRUCT_CONVERSATION_ENDED
     },
 };
@@ -318,7 +319,7 @@ void SoundEventUpdateForNavConversation(void)
 
     for (i = 0; i < ARRAY_SIZE(sSoundEventNavConversations); i++)
     {
-        if (gPreviousNavigationConversation == sSoundEventNavConversations[i][0])
+        if (gPreviousNavConversation == sSoundEventNavConversations[i][0])
         {
             // Found nav conversation, set sound event and update music
             gSoundEventCounter = sSoundEventNavConversations[i][1];
@@ -326,7 +327,7 @@ void SoundEventUpdateForNavConversation(void)
             break;
         }
 
-        if (gPreviousNavigationConversation < sSoundEventNavConversations[i][0])
+        if (gPreviousNavConversation < sSoundEventNavConversations[i][0])
             break;
     }
 }

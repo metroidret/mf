@@ -3,30 +3,20 @@
 
 #include "types.h"
 #include "gba.h"
+#include "structs/menus/erase_sram.h"
 #include "structs/menus/pause_screen.h"
 #include "structs/menus/title_screen.h"
 #include "structs/sa_x_close_up.h"
+#include "structs/ending.h"
+#include "structs/cutscene.h"
+#include "structs/game_over.h"
+#include "structs/monologue.h"
+#include "structs/misc_cutscene.h"
+#include "structs/non_gameplay_ram_unused.h"
 
 struct InGameData {
     u8 clipdataCode[640];
-};
-
-struct IntroData {
-    u16* pText;
-    u32 padding1;
-    u16 stage;
-    u16 unk_A;
-    u16 unk_C;
-    u16 unk_E;
-    u8 padding2[510];
-    u16 unk_20E;
-    u16 timer;
-    u8 unk_212;
-    u8 unk_213;
-    u8 unk_214;
-    u8 unk_215;
-    u8 padding4[2];
-    u8 unk_218;
+    u8 hazeCode[512];
 };
 
 union NonGameplayRam {
@@ -34,7 +24,13 @@ union NonGameplayRam {
     struct InGameData inGame;
     struct TitleScreenData titleScreen;
     struct SaXCloseUpData saXCloseUp;
-    struct IntroData intro;
+    struct CutsceneData cutscene;
+    struct EndingData ending;
+    struct GameOverData gameOver;
+    struct MonologueData monologue;
+    struct MiscCutsceneData miscCutscene;
+    struct EraseSramData eraseSram;
+    struct NonGameplayRamUnused unused;
     u8 size[1344];
 };
 
@@ -44,10 +40,54 @@ extern union NonGameplayRam gNonGameplayRam;
 #define IN_GAME_DATA gNonGameplayRam.inGame
 #define TITLE_SCREEN_DATA gNonGameplayRam.titleScreen
 #define SA_X_CLOSE_UP_DATA gNonGameplayRam.saXCloseUp
+#define CUTSCENE_DATA gNonGameplayRam.cutscene
+#define ENDING_DATA gNonGameplayRam.ending
+#define GAME_OVER_DATA gNonGameplayRam.gameOver
+#define MONOLOGUE_DATA gNonGameplayRam.monologue
+#define MISC_CUTSCENE_DATA gNonGameplayRam.miscCutscene
+#define ERASE_SRAM_DATA gNonGameplayRam.eraseSram
 
-extern u8 gCommonSpriteGfxBackup[0x4000];
-extern u8 gRoomSpriteGfxBackup[0x4000];
-extern u16 gBackgroundPalette[COLORS_IN_PAL];
+extern u8 gSpriteGfxBackup[0x8000];
+
+enum BackgroundPaletteRow {
+    BG_PAL_ROW_BLOCKS,
+    BG_PAL_ROW_HATCHES,
+    BG_PAL_ROW_ANIMATED = 15
+};
+
+enum ObjectPaletteRow {
+    OBJ_PAL_ROW_SAMUS_1,
+    OBJ_PAL_ROW_SAMUS_2,
+    OBJ_PAL_ROW_BEAM,
+    OBJ_PAL_ROW_RED_X = OBJ_PAL_ROW_BEAM,
+    OBJ_PAL_ROW_HUD_AMMO,
+    OBJ_PAL_ROW_GREEN_X = OBJ_PAL_ROW_HUD_AMMO,
+    OBJ_PAL_ROW_ICE_EFFECTS,
+    OBJ_PAL_ROW_YELLOW_X = OBJ_PAL_ROW_ICE_EFFECTS,
+    OBJ_PAL_ROW_FLASHING_SPRITE,
+    OBJ_PAL_ROW_MINIMAP,
+    OBJ_PAL_ROW_FROZEN_SPRITE
+};
+
+#ifdef USE_EWRAM_SYMBOLS
+extern u16 gBackgroundPalette1[COLORS_IN_PAL];
+extern u16 gObjectPalette1[COLORS_IN_PAL];
+
+extern u16 gBackgroundPalette2[COLORS_IN_PAL];
+extern u16 gObjectPalette2[COLORS_IN_PAL];
+
+extern u16 gBackgroundPalette3[COLORS_IN_PAL];
+extern u16 gObjectPalette3[COLORS_IN_PAL];
+#else
+#define gBackgroundPalette1 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35000)
+#define gObjectPalette1 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35200)
+
+#define gBackgroundPalette2 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35400)
+#define gObjectPalette2 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35600)
+
+#define gBackgroundPalette3 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35800)
+#define gObjectPalette3 CAST_TO_ARRAY(u16, [COLORS_IN_PAL], EWRAM_BASE + 0x35a00)
+#endif // USE_EWRAM_SYMBOLS
 
 extern u8 gRebootGame;
 extern u8 gClearedEveryFrame;
@@ -61,7 +101,7 @@ extern u16 gFrameCounter16Bit;
 extern s8 gPauseScreenFlag;
 extern u8 gCurrentCutscene;
 extern s8 gIsLoadingFile;
-extern s8 gUnk_3000be3;
+extern bools8 gUnk_3000be3;
 extern u8 gUnk_3000b8f;
 extern u8 gUnk_3000064;
 
@@ -83,6 +123,9 @@ extern u16 gBg2XPosition;
 extern u16 gBg2YPosition;
 extern u16 gBg3XPosition;
 extern u16 gBg3YPosition;
+
+extern u16 gUnk_3001234;
+extern u16 gUnk_3001236;
 
 extern u8 gSpritesetNumber;
 
@@ -130,16 +173,6 @@ struct BackgroundPositions {
 
 extern struct BackgroundPositions gBackgroundPositions;
 
-struct Haze {
-    void* pAffected;
-    u16 unk_4;
-    u8 size;
-    u8 enabled:7;
-    u8 active:1;
-};
-
-extern struct Haze gHazeInfo;
-
 extern u16 gBackdropColor;
 
 struct InGameTime {
@@ -162,7 +195,8 @@ enum Cutscene {
     CUTSCENE_ELEVATOR_MONOLOGUE_INCIDENT,
     CUTSCENE_MONOLOGUE_FEDERATION,
     CUTSCENE_MONOLOGUE_END,
-    CUTSCENE_SECRET_CONVERSATION,
+    CUTSCENE_MONOLOGUE_COUNT,
+    CUTSCENE_FEDERATION_DISPATCH = CUTSCENE_MONOLOGUE_COUNT,
     CUTSCENE_RESTRICTED_LAB_DETACHING,
     CUTSCENE_RESTRICTED_LAB_DETACHING_DYING,
     CUTSCENE_BSL_EXPLODING,
@@ -214,7 +248,6 @@ extern u16 gWrittenToMosaic_H;
 extern u16 gWrittenToMosaic_L;
 
 extern u8 gDisableDoorsAndTanks;
-extern u8 gColorFading;
 
 enum GameMode {
     GAME_MODE_TITLE,
@@ -254,22 +287,15 @@ enum SubGameMode {
 
 
 extern u16 gUnk_3000050;
-extern s8 gUnk_3004e3a;
 extern u8 gUnk_3004e42;
 
 struct Unk_3004e44 {
-    s8 unk_0;
+    u8 unk_0_L:4;
+    u8 unk_0_H:4;
     u8 unk_1;
 };
 
 extern struct Unk_3004e44 gUnk_3004e44;
-
-struct Unk_3004e4c {
-    u8 unk_0[8]; // Padding
-    s16 unk_8;
-};
-
-extern struct Unk_3004e4c gUnk_3004e4c;
 
 struct EventBasedEffectInfo {
     u16 stage;

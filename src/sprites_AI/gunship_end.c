@@ -416,7 +416,7 @@ void GunshipEndTakingOff(void)
     {
         gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/8);
         gCurrentSprite.pose = GUNSHIPEND_POSE_DONE;
-        unk_6df04();
+        ColorFadingStartFinalEscape();
     }
     else
     {
