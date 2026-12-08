@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "gba.h"
+#include "structs/menus/erase_sram.h"
 #include "structs/menus/pause_screen.h"
 #include "structs/menus/title_screen.h"
 #include "structs/sa_x_close_up.h"
@@ -28,6 +29,7 @@ union NonGameplayRam {
     struct GameOverData gameOver;
     struct MonologueData monologue;
     struct MiscCutsceneData miscCutscene;
+    struct EraseSramData eraseSram;
     struct NonGameplayRamUnused unused;
     u8 size[1344];
 };
@@ -43,6 +45,7 @@ extern union NonGameplayRam gNonGameplayRam;
 #define GAME_OVER_DATA gNonGameplayRam.gameOver
 #define MONOLOGUE_DATA gNonGameplayRam.monologue
 #define MISC_CUTSCENE_DATA gNonGameplayRam.miscCutscene
+#define ERASE_SRAM_DATA gNonGameplayRam.eraseSram
 
 extern u8 gSpriteGfxBackup[0x8000];
 

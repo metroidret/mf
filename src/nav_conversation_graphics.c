@@ -125,8 +125,6 @@ static s8 sBslDiagramMainDeckTargetOffsets[7][3] = {
     [NAV_TARGET_LOC_RESTRICTED_LAB] = { 0, 30, 0 }
 };
 
-static u8 sBlob_79c225_79c27c[] = INCBIN_U8("data/Blob_79c225_79c27c.bin");
-
 
 /**
  * @brief 7b8d4 | 11c | Processes text on the pause screen

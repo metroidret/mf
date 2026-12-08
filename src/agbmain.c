@@ -255,7 +255,7 @@ void AgbMain(void)
                 break;
 
             case GAME_MODE_ERASE_SRAM_MENU:
-                if (EraseSramMenuHandler())
+                if (EraseSramHandler())
                 {
                     if (gSubGameMode2 == 1)
                         gRebootGame = 2;

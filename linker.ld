@@ -495,6 +495,7 @@ SECTIONS {
 
         asm/disasm_0x0807eea4.o(.text);
 
+        src/menus/erase_sram.o(.text);
         src/projectile.o(.text);
         src/menus/title_screen.o(.text);
         src/new_file_intro.o(.text);
@@ -1091,6 +1092,7 @@ SECTIONS {
         src/data/menus/pause_debug_data.o(.rodata);
         src/data/menus/status_screen_data.o(.rodata);
         src/data/sram_pointers.o(.rodata);
+        src/data/menus/erase_sram_data.o(.rodata);
         src/data/projectile_data.o(.rodata);
         src/data/menus/title_screen.o(.rodata);
         src/data/cutscene_data.o(.rodata);
@@ -1117,6 +1119,7 @@ SECTIONS {
         src/menus/pause_screen.o(.data);
         src/text.o(.data);
         src/nav_conversation_graphics.o(.data);
+        src/menus/erase_sram.o(.data);
         src/projectile.o(.data);
         src/new_file_intro.o(.data);
         src/data/text_pointers.o(.data);

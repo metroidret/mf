@@ -16,4 +16,6 @@ MAKE_ENUM(s8, Language) {
     LANGUAGE_COUNT
 };
 
+#define INVALID_EU_LANGUAGE(lang) ((lang) < LANGUAGE_ENGLISH || (lang) >= LANGUAGE_COUNT)
+
 #endif /* GAME_STATE_CONSTANTS_H */

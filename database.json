@@ -26297,12 +26297,157 @@
     "size": 1
   },
   {
-    "path": "Blob_582288_58b3cc.bin",
-    "count": "0x9144",
+    "path": "Blob_582288_5822f0.bin",
+    "count": "0x68",
     "addr": {
       "us": "0x582288"
     },
     "size": 1
+  },
+  {
+    "path": "menus/erase_sram_menu_obj.pal",
+    "count": "0x70",
+    "addr": {
+      "us": "0x5822F0"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x5823D0"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/erase_sram_menu_obj.gfx.lz",
+    "count": "0x214",
+    "addr": {
+      "us": "0x582BBC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.gfx.lz",
+    "count": "0x141B",
+    "addr": {
+      "us": "0x58340C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_english.gfx.lz",
+    "count": "0xB9",
+    "addr": {
+      "us": "0x588478"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_french.gfx.lz",
+    "count": "0xBB",
+    "addr": {
+      "us": "0x58875C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_german.gfx.lz",
+    "count": "0xCD",
+    "addr": {
+      "us": "0x588A48"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_italian.gfx.lz",
+    "count": "0xDD",
+    "addr": {
+      "us": "0x588D7C"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_japanese.gfx.lz",
+    "count": "0xF5",
+    "addr": {
+      "us": "0x5890F0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_prompt_spanish.gfx.lz",
+    "count": "0xD0",
+    "addr": {
+      "us": "0x5894C4"
+    },
+    "size": 4
+  },
+
+  {
+    "path": "menus/erase_sram_menu_confirm_english.gfx.lz",
+    "count": "0xBF",
+    "addr": {
+      "us": "0x589804"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_french.gfx.lz",
+    "count": "0xD1",
+    "addr": {
+      "us": "0x589B00"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_german.gfx.lz",
+    "count": "0xDE",
+    "addr": {
+      "us": "0x589E44"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_italian.gfx.lz",
+    "count": "0xC9",
+    "addr": {
+      "us": "0x58A1BC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_japanese.gfx.lz",
+    "count": "0xF5",
+    "addr": {
+      "us": "0x58A4E0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_confirm_spanish.gfx.lz",
+    "count": "0xCC",
+    "addr": {
+      "us": "0x58A8B4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_box.tm.lz",
+    "count": "0x83",
+    "addr": {
+      "us": "0x58ABE4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/erase_sram_menu_bg.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x58ADF0"
+    },
+    "size": 4
   },
   {
     "path": "projectiles/normal_beam.pal",
@@ -29037,14 +29182,6 @@
     "count": "0x268",
     "addr": {
       "us": "0x79BEC0"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_79c225_79c27c.bin",
-    "count": "0x57",
-    "addr": {
-      "us": "0x79C225"
     },
     "size": 1
   },
