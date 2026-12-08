@@ -31,7 +31,6 @@ boolu32 NewFileIntroSamusFainting(void);
 u8 NewFileIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSearchOrder);
 boolu32 NewFileIntroSamusDrifting(void);
 void NewFileIntroProcessOam_Empty(struct SpecialCutsceneOam* pOam);
-void NewFileIntroProcessTextCursor(struct SpecialCutsceneOam* pOam);
 void NewFileIntroSr388PreviewVBlank(void);
 u8 NewFileIntroSr388SetupOam(u8 type, s16 xPosition, s16 yPosition);
 boolu32 NewFileIntroSr388Preview(void);

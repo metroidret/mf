@@ -504,9 +504,6 @@ SECTIONS {
 
         src/ending_cutscene.o(.text);
         src/cutscenes/died_from_sr388_collision.o(.text);
-
-        asm/disasm_0x08097dd0.o(.text);
-
         src/cutscenes/special_cutscene.o(.text);
         src/cutscenes/monologue.o(.text);
         src/cutscenes/federation_dispatch.o(.text);

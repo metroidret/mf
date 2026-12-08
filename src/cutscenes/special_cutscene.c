@@ -1,17 +1,894 @@
 #include "cutscenes/special_cutscene.h"
-#include "fixed_point.h"
 
-#include "oam.h"
-#include "data/cutscene_data.h"
-#include "data/generic_data.h"
-#include "data/sprite_data.h"
-#include "macros.h"
+#include "fixed_point.h"
 #include "globals.h"
-#include "structs/cutscene.h"
+#include "macros.h"
+#include "oam.h"
+#include "text.h"
 #include "types.h"
 
+#include "constants/text.h"
+
+#include "data/cutscene_data.h"
+#include "data/generic_data.h"
+#include "data/haze_data.h"
+#include "data/sprite_data.h"
+
+#include "structs/cutscene.h"
+
+#define VRAM_TILES_PER_LINE 32
+
 /**
- * @brief 98C38 | 34 | Clears all the OAM in the cutscene data by setting the drawn flag to false
+ * @brief 97dd0 | d8 | Checks if a new file intro monologue has ended
+ */
+boolu32 NewFileIntroCheckMonologueEnded(void)
+{
+    boolu32 finished;
+
+    finished = FALSE;
+
+    CUTSCENE_DATA.unk_20C++;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+        CUTSCENE_DATA.unk_213 = 100;
+        finished = TRUE;
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        if (CUTSCENE_DATA.unk_218 == 1)
+        {
+            CUTSCENE_DATA.pText++;
+            CUTSCENE_DATA.unk_213 = CUTSCENE_DATA.unk_218;
+
+            if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+            {
+                CUTSCENE_DATA.unk_218 = 2;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+            {
+                CUTSCENE_DATA.unk_218 = 3;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+            {
+                CUTSCENE_DATA.unk_218 = 4;
+
+                CUTSCENE_DATA.pText++;
+                if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+                    CUTSCENE_DATA.unk_218 = 3;
+            }
+            else
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+        }
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        if ((*CUTSCENE_DATA.pText & 0xFF) <= CUTSCENE_DATA.unk_20C)
+        {
+            CUTSCENE_DATA.unk_213 = 1;
+            CUTSCENE_DATA.unk_20C = 0;
+        }
+    }
+    else if (CUTSCENE_DATA.unk_20C > 2)
+    {
+        CUTSCENE_DATA.unk_213 = 1;
+        CUTSCENE_DATA.unk_20C = 0;
+    }
+
+    return finished;
+}
+
+/**
+ * @brief 97ea8 | d8 | Checks if an ending monologue has ended
+ */
+boolu32 EndingCheckMonologueEnded(void)
+{
+    boolu32 finished;
+
+    finished = FALSE;
+
+    CUTSCENE_DATA.unk_20C++;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+        CUTSCENE_DATA.unk_213 = 100;
+        finished = TRUE;
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        if (CUTSCENE_DATA.unk_218 == 1)
+        {
+            CUTSCENE_DATA.pText++;
+            CUTSCENE_DATA.unk_213 = CUTSCENE_DATA.unk_218;
+
+            if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+            {
+                CUTSCENE_DATA.unk_218 = 2;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+            {
+                CUTSCENE_DATA.unk_218 = 3;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+            {
+                CUTSCENE_DATA.unk_218 = 4;
+
+                CUTSCENE_DATA.pText++;
+                if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+                    CUTSCENE_DATA.unk_218 = 3;
+            }
+            else
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+        }
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        if ((*CUTSCENE_DATA.pText & 0xFF) <= CUTSCENE_DATA.unk_20C)
+        {
+            CUTSCENE_DATA.unk_213 = 1;
+            CUTSCENE_DATA.unk_20C = 0;
+        }
+    }
+    else if (CUTSCENE_DATA.unk_20C > 3)
+    {
+        CUTSCENE_DATA.unk_213 = 1;
+        CUTSCENE_DATA.unk_20C = 0;
+    }
+
+    return finished;
+}
+
+/**
+ * @brief 97f80 | 1d8 | Processes a special cutscene monologue
+ */
+void SpecialCutsceneProcessMonologue(void)
+{
+    u16 i;
+    u32* charDst;
+    u32 charWidth;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        return;
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
+    {
+        for (i = CUTSCENE_DATA.textTileX + 1; i < MONOLOGUE_TEXT_TILES_PER_LINE; i++)
+            CUTSCENE_DATA.charPalOffsets1[i + CUTSCENE_DATA.textTileY / 2 * MONOLOGUE_TEXT_TILES_PER_LINE] = -1;
+
+        CUTSCENE_DATA.textTileX = 0;
+        CUTSCENE_DATA.textTileY += 2;
+        CUTSCENE_DATA.pText++;
+        CUTSCENE_DATA.indent = 0;
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+    {
+        DMA3_FILL_32(0, VRAM_BASE, 0x4800);
+
+        CUTSCENE_DATA.textTileStartY = 0;
+        CUTSCENE_DATA.textTileStartX = 0;
+        CUTSCENE_DATA.textTileY = 0;
+        CUTSCENE_DATA.textTileX = 0;
+        CUTSCENE_DATA.pText++;
+        CUTSCENE_DATA.indent = 0;
+
+        DMA3_FILL_32(0, &CUTSCENE_DATA.charPalOffsets1, sizeof(CUTSCENE_DATA.charPalOffsets1));
+        DMA3_FILL_32(0, &CUTSCENE_DATA.charPalOffsets2, sizeof(CUTSCENE_DATA.charPalOffsets2));
+
+        DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0x4800, 0x800 / sizeof(u32));
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.textTileX++;
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        CUTSCENE_DATA.pText++;
+    }
+    else
+    {
+        charDst = CUTSCENE_DATA.textTileX * 0x20 + CUTSCENE_DATA.textTileY * 0x400 + VRAM_BASE;
+        charWidth = TextGetCharacterWidth(*CUTSCENE_DATA.pText);
+        TextDrawCharacter(*CUTSCENE_DATA.pText, charDst, charWidth, CUTSCENE_DATA.indent, 0);
+
+        if (CUTSCENE_DATA.textTileX < MONOLOGUE_TEXT_TILES_PER_LINE)
+        {
+            CUTSCENE_DATA.charPalOffsets1[CUTSCENE_DATA.textTileY / 2 * MONOLOGUE_TEXT_TILES_PER_LINE + CUTSCENE_DATA.textTileX] = 4;
+
+            CUTSCENE_DATA.indent += charWidth;
+            while (CUTSCENE_DATA.indent > 7)
+            {
+                CUTSCENE_DATA.indent -= 8;
+
+                CUTSCENE_DATA.textTileX++;
+                if (CUTSCENE_DATA.textTileX >= MONOLOGUE_TEXT_TILES_PER_LINE)
+                    break;
+
+                if (CUTSCENE_DATA.indent != 0)
+                    CUTSCENE_DATA.charPalOffsets1[CUTSCENE_DATA.textTileY / 2 * MONOLOGUE_TEXT_TILES_PER_LINE + CUTSCENE_DATA.textTileX] = 4;
+            }
+        }
+
+        CUTSCENE_DATA.pText++;
+    }
+}
+
+/**
+ * @brief 98158 | 134 | Processes the monologue text color fading effect by modifying the text tilemap
+ */
+void SpecialCutsceneProcessMonologueTextColorFade(void)
+{
+    u16 lineIndex;
+    u16 lineEnd;
+    u32 offset;
+    u16* pTmEntry1;
+    u16* pTmEntry2;
+    u32 tmEntry1;
+    u32 tmEntry2;
+    u16 palette1;
+    u16 palette2;
+    u16 currLine;
+
+    lineIndex = CUTSCENE_DATA.textTileStartX;
+
+    for (currLine = CUTSCENE_DATA.textTileStartY / 2; currLine <= CUTSCENE_DATA.textTileY / 2; currLine++)
+    {
+        if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+        {
+            if (CUTSCENE_DATA.textTileX < MONOLOGUE_TEXT_TILES_PER_LINE)
+                lineEnd =  CUTSCENE_DATA.textTileX + 1;
+            else
+                lineEnd = MONOLOGUE_TEXT_TILES_PER_LINE;
+        }
+        else if (currLine == CUTSCENE_DATA.textTileY / 2)
+        {
+            if (CUTSCENE_DATA.textTileX < MONOLOGUE_TEXT_TILES_PER_LINE)
+                lineEnd = CUTSCENE_DATA.textTileX;
+            else
+                lineEnd = MONOLOGUE_TEXT_TILES_PER_LINE;
+        }
+        else
+        {
+            lineEnd = MONOLOGUE_TEXT_TILES_PER_LINE;
+        }
+
+        for (; lineIndex < lineEnd; lineIndex++)
+        {
+            if (CUTSCENE_DATA.charPalOffsets2[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE] == 5)
+            {
+                CUTSCENE_DATA.charPalOffsets2[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE] = 0;
+                CUTSCENE_DATA.charPalOffsets1[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE]--;
+
+                if (CUTSCENE_DATA.charPalOffsets1[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE] > 0)
+                {
+                    offset = lineIndex * 2 + currLine * 0x80;
+
+                    // Get pointers to the tilemap entries for the character
+                    pTmEntry1 = VRAM_BASE + 0x4842 + offset; // Upper tile
+                    pTmEntry2 = VRAM_BASE + 0x4882 + offset; // Lower tile
+
+                    // Get tilemap entries
+                    tmEntry1 = *pTmEntry1;
+                    tmEntry2 = *pTmEntry2;
+
+                    // Extract the palette components
+                    palette1 = tmEntry1 >> 12;
+                    palette2 = tmEntry2 >> 12;
+
+                    palette1--;
+                    palette2--;
+
+                    // Write back the modified tilemap entries
+                    *pTmEntry1 = (palette1 << 12) | (tmEntry1 & 0xFFF);
+                    *pTmEntry2 = (palette2 << 12) | (tmEntry2 & 0xFFF);
+                }
+                else if (CUTSCENE_DATA.charPalOffsets1[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE] == 0)
+                {
+                    CUTSCENE_DATA.textTileStartX = lineIndex;
+                    CUTSCENE_DATA.textTileStartY = currLine * 2;
+                }
+                else
+                {
+                    CUTSCENE_DATA.charPalOffsets1[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE] = -1;
+                    break;
+                }
+            }
+            else
+            {
+                CUTSCENE_DATA.charPalOffsets2[lineIndex + currLine * MONOLOGUE_TEXT_TILES_PER_LINE]++;
+            }
+        }
+
+        lineIndex = 0;
+    }
+}
+
+/**
+ * @brief 9828c | 220 | Processes Adam's text in the ending cutscene
+ */
+boolu32 EndingProcessAdamText(void)
+{
+    boolu32 finished;
+    u32* charDst;
+    u32 charWidth;
+
+    finished = FALSE;
+
+    CUTSCENE_DATA.unk_20C++;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        if (CUTSCENE_DATA.unk_20C > 15)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            finished = TRUE;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
+    {
+        if (CUTSCENE_DATA.textTileY < 2)
+        {
+            if (CUTSCENE_DATA.unk_20C > 5)
+            {
+                CUTSCENE_DATA.unk_20C = 0;
+                CUTSCENE_DATA.textTileY = 2;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.pText++;
+            }
+        }
+        else if (CUTSCENE_DATA.unk_20C > 125)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            CUTSCENE_DATA.pText++;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+    {
+        if (CUTSCENE_DATA.unk_20C > 15)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.pText++;
+            CUTSCENE_DATA.indent = 0;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        if (CUTSCENE_DATA.unk_218 == 1)
+        {
+            CUTSCENE_DATA.pText++;
+
+            if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+                CUTSCENE_DATA.unk_218 = 2;
+            else if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+                CUTSCENE_DATA.unk_218 = 3;
+            else
+                CUTSCENE_DATA.unk_218 = 0;
+        }
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        if ((*CUTSCENE_DATA.pText & 0xFF) <= CUTSCENE_DATA.unk_20C)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.pText++;
+        }
+    }
+    else if (CUTSCENE_DATA.unk_20C > 5)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        charDst = CUTSCENE_DATA.textTileX * 0x20 + CUTSCENE_DATA.textTileY * 0x400 + VRAM_BASE + 0xD000;
+        charWidth = TextGetCharacterWidth(*CUTSCENE_DATA.pText);
+        TextDrawCharacter(*CUTSCENE_DATA.pText, charDst, charWidth, CUTSCENE_DATA.indent, 0);
+
+        if (*CUTSCENE_DATA.pText != CHAR_SPACE)
+            PlayCharacterAppearingSound(*CUTSCENE_DATA.pText, 1);
+
+        if (CUTSCENE_DATA.textTileX < VRAM_TILES_PER_LINE)
+        {
+            CUTSCENE_DATA.indent += charWidth;
+            while (CUTSCENE_DATA.indent > 7)
+            {
+                CUTSCENE_DATA.indent -= 8;
+
+                CUTSCENE_DATA.textTileX++;
+                if (CUTSCENE_DATA.textTileX >= VRAM_TILES_PER_LINE)
+                    break;
+            }
+        }
+
+        CUTSCENE_DATA.pText++;
+    }
+
+    return finished;
+}
+
+/**
+ * @brief 984ac | 244 | Processes the text in the intro cutscene
+ */
+boolu32 IntroProcessText(void)
+{
+    boolu32 finished;
+    u32* charDst;
+    u32 charWidth;
+
+    finished = FALSE;
+
+    CUTSCENE_DATA.unk_20C++;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        if (CUTSCENE_DATA.unk_20C > 12)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            finished = TRUE;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
+    {
+        if (CUTSCENE_DATA.textTileY < 2)
+        {
+            if (CUTSCENE_DATA.unk_20C > 2)
+            {
+                CUTSCENE_DATA.unk_20C = 0;
+                CUTSCENE_DATA.textTileY = 2;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.pText++;
+            }
+        }
+        else if (CUTSCENE_DATA.unk_20C > 122)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            CUTSCENE_DATA.pText++;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+    {
+        if (CUTSCENE_DATA.unk_20C > 12)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.pText++;
+            CUTSCENE_DATA.indent = 0;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        if (CUTSCENE_DATA.unk_218 == 1)
+        {
+            CUTSCENE_DATA.pText++;
+            if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+            {
+                CUTSCENE_DATA.unk_218 = 2;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+            {
+                CUTSCENE_DATA.unk_218 = 3;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+            {
+                CUTSCENE_DATA.pText++;
+                if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+                    CUTSCENE_DATA.unk_218 = 3;
+                else
+                    CUTSCENE_DATA.unk_218 = 4;
+            }
+            else
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+        }
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        if ((*CUTSCENE_DATA.pText & 0xFF) <= CUTSCENE_DATA.unk_20C)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.pText++;
+        }
+    }
+    else if (CUTSCENE_DATA.unk_20C > 2)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        charDst = CUTSCENE_DATA.textTileX * 0x20 + CUTSCENE_DATA.textTileY * 0x400 + VRAM_BASE + 0xD000;
+        charWidth = TextGetCharacterWidth(*CUTSCENE_DATA.pText);
+        TextDrawCharacter(*CUTSCENE_DATA.pText, charDst, charWidth, CUTSCENE_DATA.indent, 0);
+
+        if (CUTSCENE_DATA.textTileX < VRAM_TILES_PER_LINE)
+        {
+            CUTSCENE_DATA.indent += charWidth;
+            while (CUTSCENE_DATA.indent > 7)
+            {
+                CUTSCENE_DATA.indent -= 8;
+
+                CUTSCENE_DATA.textTileX++;
+                if (CUTSCENE_DATA.textTileX >= VRAM_TILES_PER_LINE)
+                    break;
+            }
+        }
+
+        CUTSCENE_DATA.pText++;
+    }
+
+    return finished;
+}
+
+/**
+ * @brief 986f0 | 250 | Processes Adam's text in the new file intro cutscene
+ */
+boolu32 NewFileIntroProcessAdamText(void)
+{
+    boolu32 finished;
+    u32* charDst;
+    u32 charWidth;
+
+    finished = FALSE;
+
+    CUTSCENE_DATA.unk_20C++;
+
+    if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+    {
+        if (CUTSCENE_DATA.unk_20C > 12)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            finished = TRUE;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEWLINE)
+    {
+        if (CUTSCENE_DATA.textTileY < 2)
+        {
+            if (CUTSCENE_DATA.unk_20C > 2)
+            {
+                CUTSCENE_DATA.unk_20C = 0;
+                CUTSCENE_DATA.textTileY = 2;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.pText++;
+            }
+        }
+        else if (CUTSCENE_DATA.unk_20C > 122)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.indent = 0;
+            CUTSCENE_DATA.pText++;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+    {
+        if (CUTSCENE_DATA.unk_20C > 12)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+
+            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+
+            CUTSCENE_DATA.textTileY = 0;
+            CUTSCENE_DATA.textTileX = 0;
+            CUTSCENE_DATA.pText++;
+            CUTSCENE_DATA.indent = 0;
+        }
+    }
+    else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        if (CUTSCENE_DATA.unk_218 == 1)
+        {
+            CUTSCENE_DATA.pText++;
+
+            if (*CUTSCENE_DATA.pText == CHAR_NEW_PAGE)
+            {
+                CUTSCENE_DATA.unk_218 = 2;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+            {
+                CUTSCENE_DATA.unk_218 = 3;
+            }
+            else if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+            {
+                CUTSCENE_DATA.pText++;
+                if (*CUTSCENE_DATA.pText == CHAR_TERMINATOR)
+                    CUTSCENE_DATA.unk_218 = 3;
+                else
+                    CUTSCENE_DATA.unk_218 = 4;
+            }
+            else
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+        }
+    }
+    else if ((*CUTSCENE_DATA.pText & CHAR_MASK) == CHAR_DELAY_MASK)
+    {
+        if ((*CUTSCENE_DATA.pText & 0xFF) <= CUTSCENE_DATA.unk_20C)
+        {
+            CUTSCENE_DATA.unk_20C = 0;
+            CUTSCENE_DATA.pText++;
+        }
+    }
+    else if (CUTSCENE_DATA.unk_20C > 2)
+    {
+        CUTSCENE_DATA.unk_20C = 0;
+
+        charDst = CUTSCENE_DATA.textTileX * 0x20 + CUTSCENE_DATA.textTileY * 0x400 + VRAM_BASE + 0xD000;
+        charWidth = TextGetCharacterWidth(*CUTSCENE_DATA.pText);
+        TextDrawCharacter(*CUTSCENE_DATA.pText, charDst, charWidth, CUTSCENE_DATA.indent, 0);
+
+        if (*CUTSCENE_DATA.pText != CHAR_SPACE)
+            PlayCharacterAppearingSound(*CUTSCENE_DATA.pText, 1);
+
+        if (CUTSCENE_DATA.textTileX < VRAM_TILES_PER_LINE)
+        {
+            CUTSCENE_DATA.indent += charWidth;
+            while (CUTSCENE_DATA.indent > 7)
+            {
+                CUTSCENE_DATA.indent -= 8;
+
+                CUTSCENE_DATA.textTileX++;
+                if (CUTSCENE_DATA.textTileX >= VRAM_TILES_PER_LINE)
+                    break;
+            }
+        }
+
+        CUTSCENE_DATA.pText++;
+    }
+
+    return finished;
+}
+
+/**
+ * @brief 98940 | 40 | Unused DMA3 transfer function
+ */
+void Dma3Transfer32_Unused(void* src, void* dst, u16 transferSize, u16 transferCount)
+{
+    u16 size;
+    u16 i;
+
+    size = transferSize * 0x20;
+
+    for (i = 0; i < transferCount; i++)
+    {
+        DMA3_COPY_32(src, dst, size / sizeof(u32));
+        src += 0x400;
+        dst += 0x400;
+    }
+}
+
+/**
+ * @brief 98980 | 3c | Unused DMA3 transfer function
+ */
+void Dma3Transfer16_Unused(void* src, void* dst, u16 transferSize, u16 transferCount)
+{
+    u16 size;
+    u16 i;
+
+    size = transferSize * 2;
+
+    for (i = 0; i < transferCount; i++)
+    {
+        DMA3_COPY_16(src, dst, size / sizeof(u16));
+        src += 0x40;
+        dst += 0x40;
+    }
+}
+
+/**
+ * @brief 989bc | 48 | Unused DMA3 clear function
+ */
+void Dma3Clear_Unused(void* dst, u16 size, u16 count)
+{
+    u16 fillSize;
+    u16 i;
+
+    fillSize = size * 0x20;
+
+    for (i = 0; i < count; i++)
+    {
+        DMA3_FILL_32(0, dst, fillSize);
+        dst += 0x400;
+    }
+}
+
+/**
+ * @brief 98a04 | 9c | Unused, purpose unknown
+ */
+void unk_98a04(void)
+{
+    u8 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (gNonGameplayRam.unused.unk_110[i] <= gNonGameplayRam.unused.unk_12C[i])
+        {
+            gNonGameplayRam.unused.unk_12C[i] = 0;
+            gNonGameplayRam.unused.unk_164[i] = 1;
+
+            if (gNonGameplayRam.unused.unk_148[i] < 38)
+                gNonGameplayRam.unused.unk_148[i]++;
+            else
+                gNonGameplayRam.unused.unk_148[i] = 0;
+        }
+        else
+        {
+            gNonGameplayRam.unused.unk_12C[i]++;
+        }
+    }
+
+    if (gNonGameplayRam.unused.unk_11A <= gNonGameplayRam.unused.unk_136)
+    {
+        gNonGameplayRam.unused.unk_136 = 0;
+        gNonGameplayRam.unused.unk_16E = 1;
+
+        if (gNonGameplayRam.unused.unk_152 < 15)
+            gNonGameplayRam.unused.unk_152++;
+        else
+            gNonGameplayRam.unused.unk_152 = 0;
+    }
+    else
+    {
+        gNonGameplayRam.unused.unk_136++;
+    }
+}
+
+/**
+ * @brief 98aa0 | 12c | Sets up a window for the Samus getting cured cutscene
+ */
+void NewFileIntroSamusGettingCuredSetupWindow(void)
+{
+    s16 startScanline;
+    s16 endScanline;
+    u16 i;
+    const s16* src;
+    s16* dst;
+    s16 scanline;
+    s16 left;
+    s16 right;
+
+    DMA3_COPY_32(EWRAM_BASE + 0x1000, EWRAM_BASE + 0x2000, 0x58);
+
+    startScanline = CUTSCENE_WINDOW_CENTER_Y - CUTSCENE_WINDOW_RADIUS;
+    endScanline = CUTSCENE_WINDOW_CENTER_Y + CUTSCENE_WINDOW_RADIUS;
+
+    if (startScanline < 0)
+    {
+        i = -startScanline;
+        if (i > CUTSCENE_WINDOW_RADIUS * 2)
+            startScanline = SCREEN_SIZE_Y + 1;
+        else
+            startScanline = 0;
+    }
+    else
+    {
+        i = 0;
+    }
+
+    if (endScanline >= SCREEN_SIZE_Y)
+        endScanline = SCREEN_SIZE_Y;
+
+    src = sHaze_PowerBomb_WindowValuesPointers[CUTSCENE_WINDOW_RADIUS];
+    dst = (s16*)(EWRAM_BASE + 0x1000);
+
+    for (scanline = 0; scanline < startScanline; dst++, scanline++)
+        *dst = 0;
+
+    for (; scanline <= endScanline; dst++, i++, scanline++)
+    {
+        left = CUTSCENE_WINDOW_CENTER_X + src[i * 2 + 1];
+        right = CUTSCENE_WINDOW_CENTER_X + src[i * 2 + 0];
+
+        if (left < 0)
+            left = 0;
+
+        if (right > SCREEN_SIZE_X)
+            right = SCREEN_SIZE_X;
+
+        *dst = C_16_2_8_(left, right);
+    }
+
+    for (; scanline < SCREEN_SIZE_Y; dst++, scanline++)
+        *dst = 0;
+}
+
+/**
+ * @brief 98bcc | 20 | Fades in a special cutscene
+ */
+void SpecialCutsceneFadeIn(void)
+{
+    SpecialCutsceneProcessOam();
+    SpecialCutsceneDrawAllOam();
+
+    if (gWrittenToBldy != 0)
+        gWrittenToBldy--;
+}
+
+/**
+ * @brief 98bec | 20 | Fades out a special cutscene
+ */
+void SpecialCutsceneFadeOut(void)
+{
+    SpecialCutsceneProcessOam();
+    SpecialCutsceneDrawAllOam();
+
+    if (gWrittenToBldy < BLDY_MAX_VALUE)
+        gWrittenToBldy++;
+}
+
+/**
+ * @brief 98c0c | 2c | Processes the next page arrow in the new file intro cutscenes
+ */
+void NewFileIntroProcessNextPageArrow(struct SpecialCutsceneOam* pOam)
+{
+    if (*CUTSCENE_DATA.pText == CHAR_NEXT_PAGE_ARROW)
+    {
+        pOam->xPosition = 235;
+        pOam->yPosition = 152;
+    }
+    else
+    {
+        pOam->xPosition = 260; // Hide it off-screen
+    }
+}
+
+/**
+ * @brief 98c38 | 34 | Clears all the OAM in the cutscene data by setting the drawn flag to false
  */
 void SpecialCutsceneClearOam(void)
 {
@@ -22,7 +899,7 @@ void SpecialCutsceneClearOam(void)
 }
 
 /**
- * @brief 98C6C | 3c | Enables all the OAM in the cutscene data that has a non-zero type by setting the drawn flag to true
+ * @brief 98c6c | 3c | Enables all the OAM in the cutscene data that has a non-zero type by setting the drawn flag to true
  */
 void SpecialCutsceneEnableOam(void)
 {
@@ -36,7 +913,7 @@ void SpecialCutsceneEnableOam(void)
 }
 
 /**
- * @brief 98CA8 | 4c | Destroys all the OAM that has the specified type
+ * @brief 98ca8 | 4c | Destroys all the OAM that has the specified type
  *
  * @param type The OAM type to destroy
  */
@@ -56,7 +933,7 @@ void SpecialCutsceneDestroyOamOfType(u8 type)
 }
 
 /**
- * @brief 98CF4 | 58 | Processes all the OAM by calling their function
+ * @brief 98cf4 | 58 | Processes all the OAM by calling their function
  */
 void SpecialCutsceneProcessOam(void)
 {
@@ -75,7 +952,7 @@ void SpecialCutsceneProcessOam(void)
 }
 
 /**
- * @brief 98D4C | 54 | Draws all the cutscene OAM
+ * @brief 98d4c | 54 | Draws all the cutscene OAM
  */
 void SpecialCutsceneDrawAllOam(void)
 {
@@ -93,7 +970,7 @@ void SpecialCutsceneDrawAllOam(void)
 }
 
 /**
- * @brief 98DA0 | a04 | Draws a cutscene oam
+ * @brief 98da0 | a04 | Draws a cutscene oam
  *
  * @param pOam The OAM to draw
  */

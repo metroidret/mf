@@ -2516,7 +2516,7 @@ _080944D6:
 	adds r1, r1, r2
 	movs r2, #1
 	movs r3, #0x14
-	bl Dma3Transfer_Unused2
+	bl Dma3Transfer16_Unused
 	ldrb r0, [r5, #0x12]
 	adds r0, #1
 	strb r0, [r5, #0x12]
