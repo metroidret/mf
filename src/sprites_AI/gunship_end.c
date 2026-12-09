@@ -578,37 +578,37 @@ void GunshipEnd(void)
     {
         case SPRITE_POSE_UNINITIALIZED:
             GunshipEndInit();
-            return;
+            break;
         case SPRITE_POSE_IDLE_INIT:
             GunshipEndWaiting();
-            return;
+            break;
         case SPRITE_POSE_IDLE:
             GunshipEndMovingUp();
-            return;
+            break;
         case GUNSHIPEND_POSE_WAITINGTOENTER:
             GunshipEndWaitingToEnter();
-            return;
+            break;
         case GUNSHIPEND_POSE_ENTERING:
             GunshipEndEntering();
-            return;
+            break;
         case GUNSHIPEND_POSE_WAITINGFORSAMUS:
             GunshipEndWaitingForSamus();
-            return;
+            break;
         case GUNSHIPEND_POSE_LOCKINGSAMUS:
             GunshipEndLockingSamus();
-            return;
+            break;
         case GUNSHIPEND_POSE_MOVINGSAMUSUP:
             GunshipEndMovingSamusUp();
-            return;
+            break;
         case GUNSHIPEND_POSE_STARTINGENGINE1:
             GunshipEndStartingEngine1();
-            return;
+            break;
         case GUNSHIPEND_POSE_STARTINGENGINE2:
             GunshipEndStartingEngine2();
-            return;
+            break;
         case GUNSHIPEND_POSE_TAKINGOFF:
             GunshipEndTakingOff();
-            return;
+            break;
         case GUNSHIPEND_POSE_DONE:
             GunshipEndDone();
     }
