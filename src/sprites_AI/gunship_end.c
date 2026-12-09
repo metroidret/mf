@@ -3,6 +3,7 @@
 #include "gba.h"
 
 #include "constants/audio.h"
+#include "constants/event.h"
 #include "constants/samus.h"
 #include "constants/sprite.h"
 
@@ -70,7 +71,7 @@ void GunshipEndInit(void) {
     gCurrentSprite.work4 = 0;
     gCurrentSprite.work3 = 0;
     gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
-    gCurrentSprite.samusCollision = 0;
+    gCurrentSprite.samusCollision = SSC_NONE;
     gCurrentSprite.drawDistanceTop = BLOCK_TO_PIXEL(8) - 1;
     gCurrentSprite.drawDistanceBottom = BLOCK_TO_PIXEL(4);
     gCurrentSprite.drawDistanceHorizontal = BLOCK_TO_PIXEL(11);
@@ -97,8 +98,8 @@ void GunshipEndWaiting(void)
 
 void GunshipEndMovingUp(void)
 {
-    u8 tmp;
-    u16 gunshipPosition;
+    u8 targetsReached;
+    u16 gunshipXPosition;
 
     if (gCurrentSprite.work1 != 0)
     {
@@ -108,36 +109,36 @@ void GunshipEndMovingUp(void)
             SoundPlay_3b1c(SOUND_249);;
         }
     }
-    tmp = 0;
-    gunshipPosition = (gCurrentSprite.xPosition >> 2) - (gBg1XPosition >> 2);
-    if (gunshipPosition <= 0x6F)
+    targetsReached = 0;
+    gunshipXPosition = (gCurrentSprite.xPosition >> 2) - (gBg1XPosition >> 2);
+    if (gunshipXPosition <= 0x6F)
     {
         gCurrentSprite.xPosition++;
     }
-    else if (gunshipPosition > 0x80)
+    else if (gunshipXPosition > 0x80)
     {
         gCurrentSprite.xPosition--;
     }
     else
     {
-        tmp = 1;
+        targetsReached++;
     }
 
-    gunshipPosition = (gCurrentSprite.yPosition >> 2) - (gBg1YPosition >> 2);
-    if (gunshipPosition <= 0x2B)
+    gunshipXPosition = (gCurrentSprite.yPosition >> 2) - (gBg1YPosition >> 2);
+    if (gunshipXPosition <= 0x2B)
     {
         gCurrentSprite.yPosition++;
     }
-    else if (gunshipPosition > 0x3C)
+    else if (gunshipXPosition > 0x3C)
     {
         gCurrentSprite.yPosition--;
     }
     else
     {
-        tmp++;
+        targetsReached++;
     }
 
-    if (tmp > 1)
+    if (targetsReached > 1)
     {
         gCurrentSprite.bgPriority = 2;
         gCurrentSprite.pose = GUNSHIPEND_POSE_WAITINGTOENTER;
@@ -150,17 +151,18 @@ void GunshipEndMovingUp(void)
 void GunshipEndWaitingToEnter(void)
 {
     s16 yPositionOffset;
-    u8 tmp;
+    u8 currentYVelocity;
 
-    tmp = gCurrentSprite.work4;
+    currentYVelocity = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
     if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
-        tmp = 0;
+        currentYVelocity = 0;
     }
 
-    gCurrentSprite.work4 = ++tmp;
+    currentYVelocity++;
+    gCurrentSprite.work4 = currentYVelocity;
     gCurrentSprite.yPosition += yPositionOffset;
     gCurrentSprite.work1--;
 
@@ -175,19 +177,21 @@ void GunshipEndEntering(void)
 {
     s16 yPositionOffset;
     u8 newSecondarySpriteSlot;
-    u8 tmp;
+    u8 velocityIndex;
 
-    tmp = gCurrentSprite.work4;
+    velocityIndex = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
     if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
-        tmp = 0;
+        velocityIndex = 0;
     }
-    gCurrentSprite.work4 = ++tmp;
+
+    velocityIndex++;
+    gCurrentSprite.work4 = velocityIndex;
     gCurrentSprite.yPosition += yPositionOffset;
     gCurrentSprite.scaling = sGunshipEnd_ApproachScaling[gCurrentSprite.work1 >> 2];
-    if (gCurrentSprite.work1 < 0x70)
+    if (gCurrentSprite.work1 < CONVERT_SECONDS(1.867f))
     {
         gCurrentSprite.work1++;
         if ((gCurrentSprite.work1) & 1)
@@ -214,7 +218,7 @@ void GunshipEndEntering(void)
         gSpriteData[newSecondarySpriteSlot].currentAnimationFrame = 0;
         gSpriteData[newSecondarySpriteSlot].properties |= SP_ALWAYS_ACTIVE;
         gSpriteData[newSecondarySpriteSlot].drawOrder = 14;
-        gSpriteData[newSecondarySpriteSlot].samusCollision = 0;
+        gSpriteData[newSecondarySpriteSlot].samusCollision = SSC_NONE;
         gSpriteData[newSecondarySpriteSlot].drawDistanceTop = BLOCK_TO_PIXEL(.25f);
         gSpriteData[newSecondarySpriteSlot].drawDistanceBottom = BLOCK_TO_PIXEL(3.5f);
         gSpriteData[newSecondarySpriteSlot].drawDistanceHorizontal = BLOCK_TO_PIXEL(3);
@@ -231,7 +235,7 @@ void GunshipEndEntering(void)
 
 void GunshipEndWaitingForSamus(void)
 {
-    s32 tmp;
+    s32 gunshipXPosition;
 
     if (gCurrentSprite.work2 <= 0x23)
     {
@@ -239,9 +243,9 @@ void GunshipEndWaitingForSamus(void)
         GunshipEndSpawnBeams();
         return;
     }
-    tmp = gCurrentSprite.xPosition - HALF_BLOCK_SIZE;
-    if ((tmp < gSamusData.xPosition) &&
-        ((tmp + BLOCK_SIZE) > gSamusData.xPosition) &&
+    gunshipXPosition = gCurrentSprite.xPosition - HALF_BLOCK_SIZE;
+    if ((gunshipXPosition < gSamusData.xPosition) &&
+        ((gunshipXPosition + BLOCK_SIZE) > gSamusData.xPosition) &&
         (gSamusData.yPosition == (BLOCK_TO_SUB_PIXEL(11) - 1)))
     {
         if (!SpriteUtilCheckSamusMorphed())
@@ -250,13 +254,13 @@ void GunshipEndWaitingForSamus(void)
             {
                 gSamusData.invincibilityTimer = 0;
             }
-            sSamusSetPoseFunctionPointer[gSamusData.unk_0](SPOSE_ON_SAVE_PAD);
+            SAMUS_SET_POSE(SPOSE_ON_SAVE_PAD);
             gSamusData.yPosition = gCurrentSprite.yPosition + BLOCK_TO_SUB_PIXEL(4.5f);
             gSamusData.xPosition = gCurrentSprite.xPosition;
             gCurrentSprite.pose = GUNSHIPEND_POSE_LOCKINGSAMUS;
-            gCurrentSprite.work1 = CONVERT_SECONDS(.5f);
+            gCurrentSprite.work1 = CONVERT_SECONDS(0.5f);
             gCurrentSprite.drawOrder = 4;
-            EventCheckAdvance(0x6D);
+            EventCheckAdvance(EVENT_ESCAPED_ON_SHIP);
             return;
         }
     }
@@ -269,14 +273,15 @@ void GunshipEndLockingSamus(void)
     if (gCurrentSprite.work1 == 0)
     {
         gCurrentSprite.pose = GUNSHIPEND_POSE_MOVINGSAMUSUP;
-        gCurrentSprite.work1 = CONVERT_SECONDS(.99f);
+        gCurrentSprite.work1 = CONVERT_SECONDS(0.99f);
     }
 }
 
 void GunshipEndMovingSamusUp(void)
 {
     gCurrentSprite.work1--;
-    if (gCurrentSprite.work1 == 0)    {
+    if (gCurrentSprite.work1 == 0)
+    {
         gCurrentSprite.pose = GUNSHIPEND_POSE_STARTINGENGINE1;
         gDisableDrawingSamusAndScrollingFlag = 1;
         return;
@@ -317,21 +322,24 @@ void GunshipEndStartingEngine1(void)
 void GunshipEndStartingEngine2(void)
 {
     s16 yPositionOffset;
-    u8 tmp;
+    u8 velocityIndex;
 
-    tmp = gCurrentSprite.work4;
+    velocityIndex = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_VerticalHoverOffset[gCurrentSprite.work4];
     if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_VerticalHoverOffset[0];
-        tmp = 0;
+        velocityIndex = 0;
     }
 
-    gCurrentSprite.work4 = ++tmp;
+    velocityIndex++;
+    gCurrentSprite.work4 = velocityIndex;
     gCurrentSprite.yPosition += yPositionOffset;
-    if (gCurrentSprite.work2 == 0) {
+    if (gCurrentSprite.work2 == 0)
+    {
         gCurrentSprite.work1--;
-        if (gCurrentSprite.work1 == 0) {
+        if (gCurrentSprite.work1 == 0)
+        {
             gCurrentSprite.pOam = (struct FrameData* )0x0839EC08;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
@@ -339,9 +347,11 @@ void GunshipEndStartingEngine2(void)
             gCurrentSprite.work2 = 1;
         }
     }
-    else if (gCurrentSprite.work2 == 1) {
+    else if (gCurrentSprite.work2 == 1)
+    {
         gCurrentSprite.work1--;
-        if (gCurrentSprite.work1 == 0) {
+        if (gCurrentSprite.work1 == 0)
+        {
             gCurrentSprite.pOam = (struct FrameData* )0x0839EC78;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
@@ -349,9 +359,11 @@ void GunshipEndStartingEngine2(void)
             gCurrentSprite.work2 = 2;
         }
     }
-    else {
+    else
+    {
         gCurrentSprite.work1--;
-        if (gCurrentSprite.work1 == 0) {
+        if (gCurrentSprite.work1 == 0)
+        {
             gCurrentSprite.pose = GUNSHIPEND_POSE_TAKINGOFF;
             gCurrentSprite.work1 = 0;
             gCurrentSprite.work2 = 0;
@@ -363,9 +375,9 @@ void GunshipEndStartingEngine2(void)
 
 void GunshipEndTakingOff(void)
 {
-    u8 tmp;
+    u8 index;
 
-    if (gCurrentSprite.work1 >= 64)
+    if (gCurrentSprite.work1 >= CONVERT_SECONDS(1.067f))
     {
         gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/8);
         gCurrentSprite.pose = GUNSHIPEND_POSE_DONE;
@@ -373,17 +385,17 @@ void GunshipEndTakingOff(void)
     }
     else
     {
-        if (gCurrentSprite.work1 >= 56)
+        if (gCurrentSprite.work1 >= CONVERT_SECONDS(0.934f))
         {
             gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/8);
             gCurrentSprite.work1 += 4;
         }
-        else if (gCurrentSprite.work1 >= 48)
+        else if (gCurrentSprite.work1 >= CONVERT_SECONDS(0.8f))
         {
             gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/32);
             gCurrentSprite.work1 += 4;
         }
-        else if (gCurrentSprite.work1 >= 32)
+        else if (gCurrentSprite.work1 >= CONVERT_SECONDS(0.534f))
         {
             gCurrentSprite.yPosition -= 1;
             gCurrentSprite.work1 += 2;
@@ -396,10 +408,10 @@ void GunshipEndTakingOff(void)
     }
 
     gCurrentSprite.scaling = sGunshipEnd_TakeoffScaling[gCurrentSprite.work1];
-    if (gCurrentSprite.work1 >= 32)
+    if (gCurrentSprite.work1 >= CONVERT_SECONDS(0.534f))
     {
-        tmp = (gCurrentSprite.work1 - 32) >> 2;
-        gCurrentSprite.rotation = sGunshipEnd_Rotation[tmp];
+        index = (gCurrentSprite.work1 - CONVERT_SECONDS(0.534f)) >> 2;
+        gCurrentSprite.rotation = sGunshipEnd_Rotation[index];
     }
 }
 
@@ -453,7 +465,7 @@ void GunshipEndBeamInit(void)
 {
     gCurrentSprite.status = gCurrentSprite.status & ~SPRITE_STATUS_NOT_DRAWN;
     gCurrentSprite.properties = gCurrentSprite.properties | SP_ALWAYS_ACTIVE;
-    gCurrentSprite.samusCollision = 0;
+    gCurrentSprite.samusCollision = SSC_NONE;
     gCurrentSprite.drawDistanceTop = BLOCK_TO_PIXEL(0.25f);
     gCurrentSprite.drawDistanceBottom = BLOCK_TO_PIXEL(0.25f);
     gCurrentSprite.drawDistanceHorizontal = BLOCK_TO_PIXEL(1);
