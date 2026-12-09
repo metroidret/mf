@@ -14,16 +14,16 @@
 #include "structs/samus.h"
 #include "structs/sprite.h"
 
-#define GUNSHIPEND_POSE_WAITINGTOENTER 0x17
-#define GUNSHIPEND_POSE_ENTERING 0x18
-#define GUNSHIPEND_POSE_WAITINGFORSAMUS 0x1A
-#define GUNSHIPEND_POSE_LOCKINGSAMUS 0x37
-#define GUNSHIPEND_POSE_MOVINGSAMUSUP 0x38
-#define GUNSHIPEND_POSE_STARTINGENGINE1 0x39
-#define GUNSHIPEND_POSE_STARTINGENGINE2 0x3A
-#define GUNSHIPEND_POSE_TAKINGOFF 0x3B
-#define GUNSHIPEND_POSE_DONE 0x3C
-#define GUNSHIPEND_BEAM_POSE_MOVINGUP 0x18
+#define GUNSHIP_END_POSE_WAITING_TO_ENTER 0x17
+#define GUNSHIP_END_POSE_ENTERING 0x18
+#define GUNSHIP_END_POSE_WAITING_FOR_SAMUS 0x1A
+#define GUNSHIP_END_POSE_LOCKING_SAMUS 0x37
+#define GUNSHIP_END_POSE_MOVING_LIFTING_SAMUS 0x38
+#define GUNSHIP_END_POSE_STARTING_ENGINE1 0x39
+#define GUNSHIP_END_POSE_STARTING_ENGINE2 0x3A
+#define GUNSHIP_END_POSE_TAKING_OFF 0x3B
+#define GUNSHIP_END_POSE_DONE 0x3C
+#define GUNSHIP_END_BEAM_POSE_MOVING_UP 0x18
 
 void GunshipEndSpawnBeams(void)
 {
@@ -141,7 +141,7 @@ void GunshipEndMovingUp(void)
     if (targetsReached > 1)
     {
         gCurrentSprite.bgPriority = 2;
-        gCurrentSprite.pose = GUNSHIPEND_POSE_WAITINGTOENTER;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_WAITING_TO_ENTER;
         gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
         gCurrentSprite.work4 = 0;
         gCurrentSprite.work3 = 0;
@@ -168,7 +168,7 @@ void GunshipEndWaitingToEnter(void)
 
     if (gCurrentSprite.work1 == 0)
     {
-        gCurrentSprite.pose = GUNSHIPEND_POSE_ENTERING;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_ENTERING;
         gCurrentSprite.work1 = 0;
     }
 }
@@ -202,7 +202,7 @@ void GunshipEndEntering(void)
     else
     {
         gCurrentSprite.status &= ~(SPRITE_STATUS_ROTATION_SCALING_WHOLE);
-        gCurrentSprite.pose = GUNSHIPEND_POSE_WAITINGFORSAMUS;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_WAITING_FOR_SAMUS;
         gCurrentSprite.pOam = (struct FrameData* )0x0839EB48; //todo: extract oam data
         gCurrentSprite.animationDurationCounter = 0;
         gCurrentSprite.currentAnimationFrame = 0;
@@ -257,7 +257,7 @@ void GunshipEndWaitingForSamus(void)
             SAMUS_SET_POSE(SPOSE_ON_SAVE_PAD);
             gSamusData.yPosition = gCurrentSprite.yPosition + BLOCK_TO_SUB_PIXEL(4.5f);
             gSamusData.xPosition = gCurrentSprite.xPosition;
-            gCurrentSprite.pose = GUNSHIPEND_POSE_LOCKINGSAMUS;
+            gCurrentSprite.pose = GUNSHIP_END_POSE_LOCKING_SAMUS;
             gCurrentSprite.work1 = CONVERT_SECONDS(0.5f);
             gCurrentSprite.drawOrder = 4;
             EventCheckAdvance(EVENT_ESCAPED_ON_SHIP);
@@ -272,7 +272,7 @@ void GunshipEndLockingSamus(void)
     gCurrentSprite.work1--;
     if (gCurrentSprite.work1 == 0)
     {
-        gCurrentSprite.pose = GUNSHIPEND_POSE_MOVINGSAMUSUP;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_MOVING_LIFTING_SAMUS;
         gCurrentSprite.work1 = CONVERT_SECONDS(0.99f);
     }
 }
@@ -282,7 +282,7 @@ void GunshipEndMovingSamusUp(void)
     gCurrentSprite.work1--;
     if (gCurrentSprite.work1 == 0)
     {
-        gCurrentSprite.pose = GUNSHIPEND_POSE_STARTINGENGINE1;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_STARTING_ENGINE1;
         gDisableDrawingSamusAndScrollingFlag = 1;
         return;
     }
@@ -297,7 +297,7 @@ void GunshipEndStartingEngine1(void)
     tmp = gCurrentSprite.work4;
     if (SpriteUtilHasCurrentAnimationEnded())
     {
-        gCurrentSprite.pose = GUNSHIPEND_POSE_STARTINGENGINE2;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_STARTING_ENGINE2;
         gCurrentSprite.pOam = (struct FrameData* )0x0839EC68; //todo: extract oam data
         gCurrentSprite.animationDurationCounter = 0;
         gCurrentSprite.currentAnimationFrame = 0;
@@ -364,7 +364,7 @@ void GunshipEndStartingEngine2(void)
         gCurrentSprite.work1--;
         if (gCurrentSprite.work1 == 0)
         {
-            gCurrentSprite.pose = GUNSHIPEND_POSE_TAKINGOFF;
+            gCurrentSprite.pose = GUNSHIP_END_POSE_TAKING_OFF;
             gCurrentSprite.work1 = 0;
             gCurrentSprite.work2 = 0;
             gCurrentSprite.work3 = 0;
@@ -380,7 +380,7 @@ void GunshipEndTakingOff(void)
     if (gCurrentSprite.work1 >= CONVERT_SECONDS(1.067f))
     {
         gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/8);
-        gCurrentSprite.pose = GUNSHIPEND_POSE_DONE;
+        gCurrentSprite.pose = GUNSHIP_END_POSE_DONE;
         ColorFadingStartFinalEscape();
     }
     else
@@ -501,9 +501,9 @@ void GunshipEndBeamMovingDown(void)
         gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(0.5f);
         gCurrentSprite.work1 = 9;
     }
-    if (gSpriteData[primarySpriteSlot].pose == GUNSHIPEND_POSE_LOCKINGSAMUS)
+    if (gSpriteData[primarySpriteSlot].pose == GUNSHIP_END_POSE_LOCKING_SAMUS)
     {
-        gCurrentSprite.pose = GUNSHIPEND_BEAM_POSE_MOVINGUP;
+        gCurrentSprite.pose = GUNSHIP_END_BEAM_POSE_MOVING_UP;
         gCurrentSprite.drawOrder = 5;
     }
 }
@@ -522,7 +522,7 @@ void GunshipEndBeamMovingUp(void)
     {
         gCurrentSprite.yPosition -= BLOCK_TO_SUB_PIXEL(1.f/16);
     }
-    if (gSpriteData[primarySpriteSlot].pose == GUNSHIPEND_POSE_STARTINGENGINE1)
+    if (gSpriteData[primarySpriteSlot].pose == GUNSHIP_END_POSE_STARTING_ENGINE1)
     {
         gCurrentSprite.status = 0;
     }
@@ -542,31 +542,31 @@ void GunshipEnd(void)
         case SPRITE_POSE_IDLE:
             GunshipEndMovingUp();
             break;
-        case GUNSHIPEND_POSE_WAITINGTOENTER:
+        case GUNSHIP_END_POSE_WAITING_TO_ENTER:
             GunshipEndWaitingToEnter();
             break;
-        case GUNSHIPEND_POSE_ENTERING:
+        case GUNSHIP_END_POSE_ENTERING:
             GunshipEndEntering();
             break;
-        case GUNSHIPEND_POSE_WAITINGFORSAMUS:
+        case GUNSHIP_END_POSE_WAITING_FOR_SAMUS:
             GunshipEndWaitingForSamus();
             break;
-        case GUNSHIPEND_POSE_LOCKINGSAMUS:
+        case GUNSHIP_END_POSE_LOCKING_SAMUS:
             GunshipEndLockingSamus();
             break;
-        case GUNSHIPEND_POSE_MOVINGSAMUSUP:
+        case GUNSHIP_END_POSE_MOVING_LIFTING_SAMUS:
             GunshipEndMovingSamusUp();
             break;
-        case GUNSHIPEND_POSE_STARTINGENGINE1:
+        case GUNSHIP_END_POSE_STARTING_ENGINE1:
             GunshipEndStartingEngine1();
             break;
-        case GUNSHIPEND_POSE_STARTINGENGINE2:
+        case GUNSHIP_END_POSE_STARTING_ENGINE2:
             GunshipEndStartingEngine2();
             break;
-        case GUNSHIPEND_POSE_TAKINGOFF:
+        case GUNSHIP_END_POSE_TAKING_OFF:
             GunshipEndTakingOff();
             break;
-        case GUNSHIPEND_POSE_DONE:
+        case GUNSHIP_END_POSE_DONE:
             GunshipEndDone();
     }
 }
@@ -592,7 +592,7 @@ void GunshipEndBeam(void)
         case SPRITE_POSE_IDLE:
             GunshipEndBeamMovingDown();
             break;
-        case GUNSHIPEND_BEAM_POSE_MOVINGUP:
+        case GUNSHIP_END_BEAM_POSE_MOVING_UP:
             GunshipEndBeamMovingUp();
             break;
     }
