@@ -100,7 +100,7 @@ void GunshipEndInit(void) {
     gCurrentSprite.rotation = 0;
     gCurrentSprite.work4 = 0;
     gCurrentSprite.work3 = 0;
-    gCurrentSprite.work1 = 60;
+    gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
     gCurrentSprite.samusCollision = 0;
     gCurrentSprite.drawDistanceTop = BLOCK_TO_PIXEL(8) - 1;
     gCurrentSprite.drawDistanceBottom = BLOCK_TO_PIXEL(4);
@@ -124,7 +124,7 @@ void GunshipEndWaiting(void)
     {
         gCurrentSprite.pose = SPRITE_POSE_IDLE;
         PlayMusic(MUSIC_FINAL_ORDER, 0xE);
-        gCurrentSprite.work1 = 30;
+        gCurrentSprite.work1 = CONVERT_SECONDS(.5f);
     }
 }
 
@@ -175,7 +175,7 @@ void GunshipEndMovingUp(void)
     {
         gCurrentSprite.bgPriority = 2;
         gCurrentSprite.pose = GUNSHIPEND_POSE_WAITINGTOENTER;
-        gCurrentSprite.work1 = 60;
+        gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
         gCurrentSprite.work4 = 0;
         gCurrentSprite.work3 = 0;
     }
@@ -296,7 +296,7 @@ void GunshipEndWaitingForSamus(void)
             gSamusData.yPosition = gCurrentSprite.yPosition + BLOCK_TO_SUB_PIXEL(4.5f);
             gSamusData.xPosition = gCurrentSprite.xPosition;
             gCurrentSprite.pose = GUNSHIPEND_POSE_LOCKINGSAMUS;
-            gCurrentSprite.work1 = 30;
+            gCurrentSprite.work1 = CONVERT_SECONDS(.5f);
             gCurrentSprite.drawOrder = 4;
             EventCheckAdvance(0x6D);
             return;
@@ -312,7 +312,7 @@ void GunshipEndLockingSamus(void)
     if (gCurrentSprite.work1 == 0)
     {
         gCurrentSprite.pose = GUNSHIPEND_POSE_MOVINGSAMUSUP;
-        gCurrentSprite.work1 = 59;
+        gCurrentSprite.work1 = CONVERT_SECONDS(.99f);
     }
 }
 
@@ -341,7 +341,7 @@ void GunshipEndStartingEngine1(void)
         gCurrentSprite.pOam = (struct FrameData* )0x0839EC68; //todo: extract oam data
         gCurrentSprite.animationDurationCounter = 0;
         gCurrentSprite.currentAnimationFrame = 0;
-        gCurrentSprite.work1 = 60;
+        gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
         gCurrentSprite.work2 = 0;
         gCurrentSprite.work4 = 0;
         gCurrentSprite.status |= SPRITE_STATUS_ROTATION_SCALING_WHOLE;
@@ -381,7 +381,7 @@ void GunshipEndStartingEngine2(void)
             gCurrentSprite.pOam = (struct FrameData* )0x0839EC08;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
-            gCurrentSprite.work1 = 60;
+            gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
             gCurrentSprite.work2 = 1;
         }
     }
@@ -391,7 +391,7 @@ void GunshipEndStartingEngine2(void)
             gCurrentSprite.pOam = (struct FrameData* )0x0839EC78;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
-            gCurrentSprite.work1 = 90;
+            gCurrentSprite.work1 = CONVERT_SECONDS(1.5f);
             gCurrentSprite.work2 = 2;
         }
     }
