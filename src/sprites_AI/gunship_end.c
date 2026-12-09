@@ -66,7 +66,7 @@ void GunshipEndInit(void) {
     gCurrentSprite.drawOrder = 12;
     gCurrentSprite.bgPriority = 3;
     gCurrentSprite.status |= SPRITE_STATUS_ROTATION_SCALING_WHOLE;
-    gCurrentSprite.scaling = 144;
+    gCurrentSprite.scaling = Q_8_8(0.5625f);
     gCurrentSprite.rotation = 0;
     gCurrentSprite.work4 = 0;
     gCurrentSprite.work3 = 0;
@@ -305,7 +305,7 @@ void GunshipEndStartingEngine1(void)
         gCurrentSprite.work2 = 0;
         gCurrentSprite.work4 = 0;
         gCurrentSprite.status |= SPRITE_STATUS_ROTATION_SCALING_WHOLE;
-        gCurrentSprite.scaling = 256;
+        gCurrentSprite.scaling = Q_8_8(1.f);
         gCurrentSprite.rotation = 0;
         gSpriteData[tmp].status = 0;
 
