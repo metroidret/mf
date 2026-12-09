@@ -189,7 +189,7 @@ void GunshipEndWaitingToEnter(void)
 
     tmp = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
-    if (yPositionOffset == 0x7FFF)
+    if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
         tmp = 0;
@@ -215,7 +215,7 @@ void GunshipEndEntering(void)
 
     tmp = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[gCurrentSprite.work4];
-    if (yPositionOffset == 0x7fff)
+    if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_WaitingToEnter_YVelocity[0];
         tmp = 0;
@@ -367,7 +367,7 @@ void GunshipEndStartingEngine2(void)
 
     tmp = gCurrentSprite.work4;
     yPositionOffset = sGunshipEnd_VerticalHoverOffset[gCurrentSprite.work4];
-    if (yPositionOffset == 0x7fff)
+    if (yPositionOffset == SHORT_MAX)
     {
         yPositionOffset = sGunshipEnd_VerticalHoverOffset[0];
         tmp = 0;

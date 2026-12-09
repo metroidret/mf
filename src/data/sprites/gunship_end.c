@@ -18,7 +18,7 @@ const s16 sGunshipEnd_WaitingToEnter_YVelocity[114] = {
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
-    0x7FFF, 0, 1, 0,
+    SHORT_MAX, 0, 1, 0,
     0, 1, 0, 1,
     0, 0, 1, 0,
     1, 0, 0, 1,
@@ -30,7 +30,7 @@ const s16 sGunshipEnd_WaitingToEnter_YVelocity[114] = {
     -1, 0, 0, -1,
     0, 0, -1, 0,
     0, 0, 0, 0,
-    0, 0x7FFF
+    0, SHORT_MAX
 };
 const s16 sGunshipEnd_VerticalHoverOffset[96] = {
     0, -1, 0, 0,
@@ -56,7 +56,7 @@ const s16 sGunshipEnd_VerticalHoverOffset[96] = {
     0, 0, 1, 0,
     0, 1, 0, 0,
     1, 0, 0, 1,
-    0, 0, 0, 0x7FFF
+    0, 0, 0, SHORT_MAX
 };
 const u8 sGunshipEnd_Rotation[12] = {
     1, 1, 2, 2,
