@@ -33,63 +33,32 @@ void GunshipEndSpawnBeams(void)
     xPosition = gCurrentSprite.xPosition;
     switch (gCurrentSprite.work2 - 6)
     {
-    case 0:
-        SpriteSpawnSecondary(0x79,
-                             0,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(3.2f),
-                             xPosition,
-                             0);
-        SoundPlay(SOUND_GUNSHIP_BEAM);
-        break;
-    case 3:
-        SpriteSpawnSecondary(0x79,
-                             1,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(2.75f),
-                             xPosition,
-                             0);
-        break;
-    case 6:
-        SpriteSpawnSecondary(0x79,
-                             3,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(2.375f),
-                             xPosition,
-                             0);
-        break;
-    case 9:
-        SpriteSpawnSecondary(0x79,
-                             5,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(2),
-                             xPosition,
-                             0);
-        break;
-    case 12:
-        SpriteSpawnSecondary(0x79,
-                             7,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(1.633f),
-                             xPosition,
-                             0);
-        break;
-    case 15:
-        SpriteSpawnSecondary(0x79,
-                             9,
-                             gCurrentSprite.spritesetGfxSlot,
-                             gCurrentSprite.primarySpriteRamSlot,
-                             yPosition - BLOCK_TO_SUB_PIXEL(1.25f),
-                             xPosition,
-                             0);
+        case 0:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 0, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(3.2f), xPosition, 0);
+            SoundPlay(SOUND_GUNSHIP_BEAM);
+            break;
+        case 3:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 1, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(2.75f), xPosition, 0);
+            break;
+        case 6:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 3, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(2.375f), xPosition, 0);
+            break;
+        case 9:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 5, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(2), xPosition, 0);
+            break;
+        case 12:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 7, gCurrentSprite.spritesetGfxSlot, gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(1.633f), xPosition, 0);
+            break;
+        case 15:
+            SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BEAM, 9, gCurrentSprite.spritesetGfxSlot,gCurrentSprite.primarySpriteRamSlot,
+                yPosition - BLOCK_TO_SUB_PIXEL(1.25f), xPosition, 0);
     }
 }
-
 
 void GunshipEndInit(void) {
     gCurrentSprite.status &= ~SPRITE_STATUS_NOT_DRAWN;
@@ -115,8 +84,6 @@ void GunshipEndInit(void) {
     gCurrentSprite.currentAnimationFrame = 0;
 }
 
-
-
 void GunshipEndWaiting(void)
 {
     gCurrentSprite.work1--;
@@ -127,7 +94,6 @@ void GunshipEndWaiting(void)
         gCurrentSprite.work1 = CONVERT_SECONDS(.5f);
     }
 }
-
 
 void GunshipEndMovingUp(void)
 {
@@ -181,7 +147,6 @@ void GunshipEndMovingUp(void)
     }
 }
 
-
 void GunshipEndWaitingToEnter(void)
 {
     s16 yPositionOffset;
@@ -205,7 +170,6 @@ void GunshipEndWaitingToEnter(void)
         gCurrentSprite.work1 = 0;
     }
 }
-
 
 void GunshipEndEntering(void)
 {
@@ -240,14 +204,9 @@ void GunshipEndEntering(void)
         gCurrentSprite.currentAnimationFrame = 0;
         gCurrentSprite.work2 = 0;
         gCurrentSprite.properties = gCurrentSprite.properties | SP_ALWAYS_ACTIVE;
-        newSecondarySpriteSlot = SpriteSpawnSecondary(
-            SSPRITE_GUNSHIP_END_BOTTOM,
-            gCurrentSprite.roomSlot,
-            gCurrentSprite.spritesetGfxSlot,
-            gCurrentSprite.primarySpriteRamSlot,
-            gCurrentSprite.yPosition,
-            gCurrentSprite.xPosition,
-            0);
+        newSecondarySpriteSlot = SpriteSpawnSecondary(SSPRITE_GUNSHIP_END_BOTTOM, gCurrentSprite.roomSlot, gCurrentSprite.spritesetGfxSlot,
+            gCurrentSprite.primarySpriteRamSlot, gCurrentSprite.yPosition, gCurrentSprite.xPosition, 0);
+
         gCurrentSprite.work4 = newSecondarySpriteSlot;
         gSpriteData[newSecondarySpriteSlot].status &= ~(SPRITE_STATUS_NOT_DRAWN);
         gSpriteData[newSecondarySpriteSlot].pOam = (struct FrameData*) 0x0839ec30; //todo: extract oam data
@@ -269,7 +228,6 @@ void GunshipEndEntering(void)
         gSpriteData[newSecondarySpriteSlot].work3 = 0;
     }
 }
-
 
 void GunshipEndWaitingForSamus(void)
 {
@@ -305,7 +263,6 @@ void GunshipEndWaitingForSamus(void)
     gCurrentSprite.drawOrder = 12;
 }
 
-
 void GunshipEndLockingSamus(void)
 {
     gCurrentSprite.work1--;
@@ -315,7 +272,6 @@ void GunshipEndLockingSamus(void)
         gCurrentSprite.work1 = CONVERT_SECONDS(.99f);
     }
 }
-
 
 void GunshipEndMovingSamusUp(void)
 {
@@ -327,7 +283,6 @@ void GunshipEndMovingSamusUp(void)
     }
     gSamusData.yPosition -= 4;
 }
-
 
 void GunshipEndStartingEngine1(void)
 {
@@ -358,7 +313,6 @@ void GunshipEndStartingEngine1(void)
         SoundPlay_3b1c(SOUND_24A);
     }
 }
-
 
 void GunshipEndStartingEngine2(void)
 {
@@ -407,7 +361,6 @@ void GunshipEndStartingEngine2(void)
     }
 }
 
-
 void GunshipEndTakingOff(void)
 {
     u8 tmp;
@@ -450,13 +403,10 @@ void GunshipEndTakingOff(void)
     }
 }
 
-
-
 void GunshipEndDone(void)
 {
     return;
 }
-
 
 void GunshipEndBottomIdle(void)
 {
@@ -499,7 +449,6 @@ void GunshipEndBottomIdle(void)
     }
 }
 
-
 void GunshipEndBeamInit(void)
 {
     gCurrentSprite.status = gCurrentSprite.status & ~SPRITE_STATUS_NOT_DRAWN;
@@ -519,7 +468,6 @@ void GunshipEndBeamInit(void)
     gCurrentSprite.drawOrder = 13;
     gCurrentSprite.work1 = 9;
 }
-
 
 void GunshipEndBeamMovingDown(void)
 {
@@ -548,8 +496,6 @@ void GunshipEndBeamMovingDown(void)
     }
 }
 
-
-
 void GunshipEndBeamMovingUp(void)
 {
     u8 primarySpriteSlot = gCurrentSprite.primarySpriteRamSlot;
@@ -569,7 +515,6 @@ void GunshipEndBeamMovingUp(void)
         gCurrentSprite.status = 0;
     }
 }
-
 
 void GunshipEnd(void)
 {
@@ -614,7 +559,6 @@ void GunshipEnd(void)
     }
 }
 
-
 void GunshipEndBottom(void)
 {
     gCurrentSprite.ignoreSamusCollisionTimer = 1;
@@ -623,7 +567,6 @@ void GunshipEndBottom(void)
         GunshipEndBottomIdle();
     }
 }
-
 
 void GunshipEndBeam(void)
 {
