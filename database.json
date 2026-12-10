@@ -12689,10 +12689,18 @@
     "size": 2
   },
   {
-    "path": "Blob_39aa34_39f4b0.bin",
-    "count": "0x4A7C",
+    "path": "Blob_39aa34_39aae0.bin",
+    "count": "0xAC",
     "addr": {
       "us": "0x39AA34"
+    },
+    "size": 1
+  },
+  {
+    "path": "Blob_39ad58_39f4b0.bin",
+    "count": "0x4758",
+    "addr": {
+      "us": "0x39AD58"
     },
     "size": 1
   },
