@@ -4,6 +4,8 @@
 #include "types.h"
 #include "oam.h"
 
+extern const u32 sGunshipEndGfx[7 * 512];
+extern const u16 sGunshipEndPal[7 * 16];
 
 extern const s16 sGunshipEnd_WaitingToEnter_YVelocity[114];
 extern const s16 sGunshipEnd_VerticalHoverOffset[96];
