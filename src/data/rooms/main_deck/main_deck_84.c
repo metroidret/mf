@@ -20,7 +20,7 @@ const u8 sMainDeck_84_Bg1[153] = {
 };
 
 const u8 sMainDeck_84_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(2)] = {
-	7, 14, SPRITESET_IDX(2),
-	ROOM_SPRITE_DATA_TERMINATOR
+    7, 14, SPRITESET_IDX(2),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 

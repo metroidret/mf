@@ -14,9 +14,9 @@ const u8 sMainDeck_18_Bg2[267] = {
 };
 
 const u8 sMainDeck_18_Spriteset1[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	5, 9, SPRITESET_IDX(2),
-	6, 13, SSP_X_ABSORBABLE_BY_SAMUS | SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    5, 9, SPRITESET_IDX(2),
+    6, 13, SSP_X_ABSORBABLE_BY_SAMUS | SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sMainDeck_18_Bg1[620] = {
@@ -26,7 +26,7 @@ const u8 sMainDeck_18_Bg1[620] = {
 };
 
 const u8 sMainDeck_18_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sMainDeck_18_Bg0[14] = {

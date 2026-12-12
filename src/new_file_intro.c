@@ -34,56 +34,56 @@ const struct FrameData* sData_79C2CC[6] = {
 };
 
 static const u16* sArray_79c2e4[12] = {
-	sPal_5bf838,
-	sPal_5bf8b8,
-	sPal_5bf938,
-	sPal_5bf9b8,
-	sPal_5bfa38,
-	sPal_5bfab8,
-	sPal_5bfb38,
-	sPal_5bfbb8,
-	sPal_5bfc38,
-	sPal_5bfcb8,
-	sPal_5bfd38,
-	sPal_5bfdb8
+    sPal_5bf838,
+    sPal_5bf8b8,
+    sPal_5bf938,
+    sPal_5bf9b8,
+    sPal_5bfa38,
+    sPal_5bfab8,
+    sPal_5bfb38,
+    sPal_5bfbb8,
+    sPal_5bfc38,
+    sPal_5bfcb8,
+    sPal_5bfd38,
+    sPal_5bfdb8
 };
 
 static const u16* sPalPointers_79c314[16] = {
-	(const u16*)0x85dfd6c,
-	(const u16*)0x85dfeac,
-	(const u16*)0x85e102c,
-	(const u16*)0x85dffec,
-	(const u16*)0x85e012c,
-	(const u16*)0x85e026c,
-	(const u16*)0x85e03ac,
-	(const u16*)0x85e04ec,
-	(const u16*)0x85e062c,
-	(const u16*)0x85e076c,
-	(const u16*)0x85e08ac,
-	(const u16*)0x85e09ec,
-	(const u16*)0x85e0b2c,
-	(const u16*)0x85e0c6c,
-	(const u16*)0x85e0dac,
-	(const u16*)0x85e0eec
+    (const u16*)0x85dfd6c,
+    (const u16*)0x85dfeac,
+    (const u16*)0x85e102c,
+    (const u16*)0x85dffec,
+    (const u16*)0x85e012c,
+    (const u16*)0x85e026c,
+    (const u16*)0x85e03ac,
+    (const u16*)0x85e04ec,
+    (const u16*)0x85e062c,
+    (const u16*)0x85e076c,
+    (const u16*)0x85e08ac,
+    (const u16*)0x85e09ec,
+    (const u16*)0x85e0b2c,
+    (const u16*)0x85e0c6c,
+    (const u16*)0x85e0dac,
+    (const u16*)0x85e0eec
 };
 
 static const u16* sPalPointers_79c354[16] = {
-	(const u16*)0x85f6990,
-	(const u16*)0x85f6a10,
-	(const u16*)0x85f6a90,
-	(const u16*)0x85f6b10,
-	(const u16*)0x85f6b90,
-	(const u16*)0x85f6c10,
-	(const u16*)0x85f6c90,
-	(const u16*)0x85f6d10,
-	(const u16*)0x85f6d90,
-	(const u16*)0x85f6e10,
-	(const u16*)0x85f6e90,
-	(const u16*)0x85f6f10,
-	(const u16*)0x85f6f90,
-	(const u16*)0x85f7010,
-	(const u16*)0x85f7090,
-	(const u16*)0x85f7110
+    (const u16*)0x85f6990,
+    (const u16*)0x85f6a10,
+    (const u16*)0x85f6a90,
+    (const u16*)0x85f6b10,
+    (const u16*)0x85f6b90,
+    (const u16*)0x85f6c10,
+    (const u16*)0x85f6c90,
+    (const u16*)0x85f6d10,
+    (const u16*)0x85f6d90,
+    (const u16*)0x85f6e10,
+    (const u16*)0x85f6e90,
+    (const u16*)0x85f6f10,
+    (const u16*)0x85f6f90,
+    (const u16*)0x85f7010,
+    (const u16*)0x85f7090,
+    (const u16*)0x85f7110
 };
 
 static u8 sBlob_79c394_79c3ac[] = INCBIN_U8("data/Blob_79c394_79c3ac.bin");
@@ -165,70 +165,70 @@ const u32* sTitleIntroCollisionWarningObjGfxPointers[6] = {
 static u8 sBlob_79c474_79c4a8[] = INCBIN_U8("data/Blob_79c474_79c4a8.bin");
 
 const u16* sMonologueBgPalPointers[CUTSCENE_MONOLOGUE_COUNT] = {
-	sMonologueElevatorBgPal_Sectors,
-	sMonologueElevatorBgPal_MainDeck,
-	sMonologueElevatorBgPal_Sectors,
-	sMonologueElevatorBgPal_Sectors,
-	sMonologueElevatorBgPal_MainDeck,
-	sMonologueElevatorBgPal_RestrictedLab,
-	sMonologueElevatorBgPal_Sectors,
-	sMonologueElevatorBgPal_Sectors,
-	sMonologueElevatorBgPal_Sectors
+    sMonologueElevatorBgPal_Sectors,
+    sMonologueElevatorBgPal_MainDeck,
+    sMonologueElevatorBgPal_Sectors,
+    sMonologueElevatorBgPal_Sectors,
+    sMonologueElevatorBgPal_MainDeck,
+    sMonologueElevatorBgPal_RestrictedLab,
+    sMonologueElevatorBgPal_Sectors,
+    sMonologueElevatorBgPal_Sectors,
+    sMonologueElevatorBgPal_Sectors
 };
 
 const u16* sMonologueObjPalPointers[CUTSCENE_MONOLOGUE_COUNT] = {
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_VariaSuit,
-	sMonologueElevatorObjPal_GravitySuit,
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_PowerSuit,
-	sMonologueElevatorObjPal_PowerSuit
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_VariaSuit,
+    sMonologueElevatorObjPal_GravitySuit,
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_PowerSuit,
+    sMonologueElevatorObjPal_PowerSuit
 };
 
 const u32* sMonologueBgGfxPointers[CUTSCENE_MONOLOGUE_COUNT] = {
-	sMonologueElevatorBgGfx_Sectors,
-	sMonologueElevatorBgGfx_MainDeck,
-	sMonologueElevatorBgGfx_Sectors,
-	sMonologueElevatorBgGfx_Sectors,
-	sMonologueElevatorBgGfx_MainDeck,
-	sMonologueElevatorBgGfx_RestrictedLab,
-	sMonologueElevatorBgGfx_Sectors,
-	sMonologueElevatorBgGfx_Sectors,
-	sMonologueElevatorBgGfx_Sectors
+    sMonologueElevatorBgGfx_Sectors,
+    sMonologueElevatorBgGfx_MainDeck,
+    sMonologueElevatorBgGfx_Sectors,
+    sMonologueElevatorBgGfx_Sectors,
+    sMonologueElevatorBgGfx_MainDeck,
+    sMonologueElevatorBgGfx_RestrictedLab,
+    sMonologueElevatorBgGfx_Sectors,
+    sMonologueElevatorBgGfx_Sectors,
+    sMonologueElevatorBgGfx_Sectors
 };
 
 const u32* sMonologueObjGfxPointers[CUTSCENE_MONOLOGUE_COUNT] = {
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_VariaSuit,
-	sMonologueElevatorObjGfx_GravitySuit,
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_PowerSuit,
-	sMonologueElevatorObjGfx_PowerSuit
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_VariaSuit,
+    sMonologueElevatorObjGfx_GravitySuit,
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_PowerSuit,
+    sMonologueElevatorObjGfx_PowerSuit
 };
 
 const u32* sMonologueTilemapPointers[CUTSCENE_MONOLOGUE_COUNT] = {
-	sMonologueElevatorTilemap_Sectors,
-	sMonologueElevatorTilemap_MainDeck,
-	sMonologueElevatorTilemap_Sectors,
-	sMonologueElevatorTilemap_Sectors,
-	sMonologueElevatorTilemap_MainDeck,
-	sMonologueElevatorTilemap_RestrictedLab,
-	sMonologueElevatorTilemap_Sectors,
-	sMonologueElevatorTilemap_Sectors,
-	sMonologueElevatorTilemap_Sectors
+    sMonologueElevatorTilemap_Sectors,
+    sMonologueElevatorTilemap_MainDeck,
+    sMonologueElevatorTilemap_Sectors,
+    sMonologueElevatorTilemap_Sectors,
+    sMonologueElevatorTilemap_MainDeck,
+    sMonologueElevatorTilemap_RestrictedLab,
+    sMonologueElevatorTilemap_Sectors,
+    sMonologueElevatorTilemap_Sectors,
+    sMonologueElevatorTilemap_Sectors
 };
 
 const struct FrameData* sMonologueOamPointers[CUTSCENE_MONOLOGUE_COUNT][2] = {
     [0] = {
         sMonologueElevatorSamusOam_PowerSuit, sMonologueElevatorCrossmemberOam_1
     },
-	[1] = {
+    [1] = {
         sMonologueElevatorSamusOam_PowerSuit, sMonologueElevatorCrossmemberOam_1
     },
     [2] = {
@@ -237,13 +237,13 @@ const struct FrameData* sMonologueOamPointers[CUTSCENE_MONOLOGUE_COUNT][2] = {
     [3] = {
         sMonologueElevatorSamusOam_PowerSuit, sMonologueElevatorCrossmemberOam_1
     },
-	[4] = {
+    [4] = {
         sMonologueElevatorSamusOam_VariaSuit, sMonologueElevatorCrossmemberOam_2
     },
     [5] = {
         sMonologueElevatorSamusOam_GravitySuit, sMonologueElevatorCrossmemberOam_3
     },
-	[6] = {
+    [6] = {
         sMonologueElevatorSamusOam_PowerSuit, sMonologueElevatorCrossmemberOam_1
     },
     [7] = {
@@ -6083,78 +6083,78 @@ boolu32 NewFileIntroSamusFoundProcess(void)
             SpecialCutsceneDrawAllOam();
             break;
 
-	    case 11:
-	        if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.5f))
+        case 11:
+            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.5f))
             {
-	            gWrittenToBldalpha_Eva = 0;
-	            gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
-	            CUTSCENE_DATA.timer = 0;
-	            SpecialCutsceneDestroyOamOfType(INTRO_SAMUS_FOUND_OAM_TYPE_FADE_IN_VACCINE);
-	            SpecialCutsceneDestroyOamOfType(INTRO_SAMUS_FOUND_OAM_TYPE_SCREEN_SCROLLING);
-	            CUTSCENE_DATA.subStage = 12;
-	        }
+                gWrittenToBldalpha_Eva = 0;
+                gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
+                CUTSCENE_DATA.timer = 0;
+                SpecialCutsceneDestroyOamOfType(INTRO_SAMUS_FOUND_OAM_TYPE_FADE_IN_VACCINE);
+                SpecialCutsceneDestroyOamOfType(INTRO_SAMUS_FOUND_OAM_TYPE_SCREEN_SCROLLING);
+                CUTSCENE_DATA.subStage = 12;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 12:
-	        if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 6))
+        case 12:
+            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
-	            CUTSCENE_DATA.timer = 0;
-	            DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
-	            CUTSCENE_DATA.indent = 0;
-	            CUTSCENE_DATA.textTileY = 0;
-	            CUTSCENE_DATA.textTileX = 0;
-	            CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_8];
-	            CUTSCENE_DATA.subStage = 13;
-	        }
+                CUTSCENE_DATA.timer = 0;
+                DMA3_FILL_32(0, VRAM_BASE + 0xD000, 0x1000);
+                CUTSCENE_DATA.indent = 0;
+                CUTSCENE_DATA.textTileY = 0;
+                CUTSCENE_DATA.textTileX = 0;
+                CUTSCENE_DATA.pText = sMonologueTextPointers[gLanguage][MONOLOGUE_INTRO_8];
+                CUTSCENE_DATA.subStage = 13;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 13:
-	        CUTSCENE_DATA.timer = 0;
+        case 13:
+            CUTSCENE_DATA.timer = 0;
 
-	        if (CUTSCENE_DATA.unk_218 == 2)
+            if (CUTSCENE_DATA.unk_218 == 2)
             {
                 CUTSCENE_DATA.unk_218 = 0;
-	            CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
+                CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
             }
             else if (CUTSCENE_DATA.unk_218 == 3)
             {
                 CUTSCENE_DATA.unk_218 = 0;
-	            CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
-	            CUTSCENE_DATA.pText = sCutsceneTextNone;
-	            CUTSCENE_DATA.subStage = 14;
+                CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
+                CUTSCENE_DATA.pText = sCutsceneTextNone;
+                CUTSCENE_DATA.subStage = 14;
             }
             else if (CUTSCENE_DATA.unk_218 == 4)
             {
                 CUTSCENE_DATA.unk_218 = 0;
-	            CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
-	            CUTSCENE_DATA.pText = sCutsceneTextNone;
-	            CUTSCENE_DATA.subStage = 14;
+                CUTSCENE_DATA.pText2 = CUTSCENE_DATA.pText;
+                CUTSCENE_DATA.pText = sCutsceneTextNone;
+                CUTSCENE_DATA.subStage = 14;
             }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 14:
-	        if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.5f))
+        case 14:
+            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.5f))
             {
-	            WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) & ~DCNT_BG2);
-	            WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
-	            gWrittenToBldy = 0;
-	            CUTSCENE_DATA.timer = 0;
-	            CUTSCENE_DATA.subStage = 0;
-	            finished = TRUE;
-	        }
+                WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) & ~DCNT_BG2);
+                WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_DECREASE_EFFECT);
+                gWrittenToBldy = 0;
+                CUTSCENE_DATA.timer = 0;
+                CUTSCENE_DATA.subStage = 0;
+                finished = TRUE;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
     }
 
     IntroProcessText();
@@ -6580,18 +6580,18 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             SpecialCutsceneDrawAllOam();
             break;
 
-	    case 3:
-	        CUTSCENE_DATA.timer = 0;
+        case 3:
+            CUTSCENE_DATA.timer = 0;
 
-	        if (CUTSCENE_DATA.unk_218 == 2 || CUTSCENE_DATA.unk_218 == 4)
-	        {
-	            CUTSCENE_DATA.unk_218 = 0;
-	        }
-	        else if (CUTSCENE_DATA.unk_218 == 3)
-	        {
-	            CUTSCENE_DATA.unk_218 = 0;
-	            CUTSCENE_DATA.subStage = 4;
-	        }
+            if (CUTSCENE_DATA.unk_218 == 2 || CUTSCENE_DATA.unk_218 == 4)
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+            else if (CUTSCENE_DATA.unk_218 == 3)
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+                CUTSCENE_DATA.subStage = 4;
+            }
 
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
@@ -6609,76 +6609,76 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             SpecialCutsceneDrawAllOam();
             break;
 
-	    case 5:
-	        CUTSCENE_DATA.unk_213++;
-	        if (CUTSCENE_DATA.unk_213 < 6)
-	        {
-	            DMA3_COPY_32(EWRAM_BASE + CUTSCENE_DATA.unk_213 * 0x1000, VRAM_BASE + 0x7000 + CUTSCENE_DATA.unk_213 * 0x1000, 0x1000 / sizeof(u32));
-	        }
-	        else if (CUTSCENE_DATA.unk_213 == 6)
-	        {
-	            DMA3_COPY_32(sPalPointers_79c354[0], PALRAM_BASE, 2 * PAL_ROW);
-	            DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0xF000, 0x800 / sizeof(u32));
-	            gWrittenToBldalpha_Eva = 0;
-	            gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
-	            gBg2YPosition = 0;
-	        }
-	        else
-	        {
-	            CUTSCENE_DATA.unk_213 = 10;
-	        }
+        case 5:
+            CUTSCENE_DATA.unk_213++;
+            if (CUTSCENE_DATA.unk_213 < 6)
+            {
+                DMA3_COPY_32(EWRAM_BASE + CUTSCENE_DATA.unk_213 * 0x1000, VRAM_BASE + 0x7000 + CUTSCENE_DATA.unk_213 * 0x1000, 0x1000 / sizeof(u32));
+            }
+            else if (CUTSCENE_DATA.unk_213 == 6)
+            {
+                DMA3_COPY_32(sPalPointers_79c354[0], PALRAM_BASE, 2 * PAL_ROW);
+                DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0xF000, 0x800 / sizeof(u32));
+                gWrittenToBldalpha_Eva = 0;
+                gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
+                gBg2YPosition = 0;
+            }
+            else
+            {
+                CUTSCENE_DATA.unk_213 = 10;
+            }
 
-	        if (CUTSCENE_DATA.timer == DELTA_TIME)
-	        {
-	            CUTSCENE_DATA.timer = 0;
+            if (CUTSCENE_DATA.timer == DELTA_TIME)
+            {
+                CUTSCENE_DATA.timer = 0;
 
-	            if (CUTSCENE_PALETTE_TRANSFER_1_ROW < 15)
-	            {
-	                CUTSCENE_PALETTE_TRANSFER_1_ROW++;
-	                CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
-	            }
-	            else
-	            {
-	                WRITE_16(REG_BLDCNT, BLDCNT_BG2_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT
-	                         | BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
-	                CUTSCENE_DATA.unk_213 = 0;
-	                CUTSCENE_DATA.subStage = 6;
-	            }
-	        }
+                if (CUTSCENE_PALETTE_TRANSFER_1_ROW < 15)
+                {
+                    CUTSCENE_PALETTE_TRANSFER_1_ROW++;
+                    CUTSCENE_PALETTE_TRANSFER_1_FLAG = TRUE;
+                }
+                else
+                {
+                    WRITE_16(REG_BLDCNT, BLDCNT_BG2_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT
+                             | BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
+                    CUTSCENE_DATA.unk_213 = 0;
+                    CUTSCENE_DATA.subStage = 6;
+                }
+            }
 
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
             break;
 
-	    case 6:
-	        if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1 + 1.f / 6))
+        case 6:
+            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1 + 1.f / 6))
             {
-	            WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) | DCNT_BG2);
-	            CUTSCENE_DATA.timer = 0;
-	            CUTSCENE_DATA.subStage = 7;
-	        }
+                WRITE_16(REG_DISPCNT, READ_16(REG_DISPCNT) | DCNT_BG2);
+                CUTSCENE_DATA.timer = 0;
+                CUTSCENE_DATA.subStage = 7;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 7:
-	        CUTSCENE_DATA.unk_213++;
-	        if (CUTSCENE_DATA.unk_213 == 8)
-	        {
-	            CUTSCENE_DATA.unk_213 = 0;
+        case 7:
+            CUTSCENE_DATA.unk_213++;
+            if (CUTSCENE_DATA.unk_213 == 8)
+            {
+                CUTSCENE_DATA.unk_213 = 0;
 
-	            if (gWrittenToBldalpha_Eva < BLDALPHA_MAX_VALUE)
-	            {
-	                gWrittenToBldalpha_Eva++;
-	                gWrittenToBldalpha_Evb--;
-	            }
-	            else
-	            {
-	                CUTSCENE_DATA.timer = 0;
-	                CUTSCENE_DATA.subStage = 8;
-	            }
-	        }
+                if (gWrittenToBldalpha_Eva < BLDALPHA_MAX_VALUE)
+                {
+                    gWrittenToBldalpha_Eva++;
+                    gWrittenToBldalpha_Evb--;
+                }
+                else
+                {
+                    CUTSCENE_DATA.timer = 0;
+                    CUTSCENE_DATA.subStage = 8;
+                }
+            }
 
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();
@@ -6725,14 +6725,14 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             CUTSCENE_DATA.timer = 0;
 
             if (CUTSCENE_DATA.unk_218 == 2 || CUTSCENE_DATA.unk_218 == 4)
-	        {
-	            CUTSCENE_DATA.unk_218 = 0;
-	        }
-	        else if (CUTSCENE_DATA.unk_218 == 3)
-	        {
-	            CUTSCENE_DATA.unk_218 = 0;
-	            CUTSCENE_DATA.subStage = 11;
-	        }
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+            }
+            else if (CUTSCENE_DATA.unk_218 == 3)
+            {
+                CUTSCENE_DATA.unk_218 = 0;
+                CUTSCENE_DATA.subStage = 11;
+            }
 
             SpecialCutsceneProcessOam();
             SpecialCutsceneDrawAllOam();

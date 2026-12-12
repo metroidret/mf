@@ -174,7 +174,7 @@ boolu32 TitleIntroSamusInShipProcess(void)
 
         case 3:
             if (CUTSCENE_DATA.timer == TWO_THIRD_SECOND)
-			{
+            {
                 CUTSCENE_DATA.timer = 0;
                 CUTSCENE_DATA.subStage = 4;
                 gWrittenToBldy = 0;
@@ -465,99 +465,99 @@ boolu32 TitleIntroSamusDriftingOutProcess(void)
 
     switch (CUTSCENE_DATA.subStage)
     {
-	    case 0:
-	        TitleIntroSamusDriftingOutInit();
-	        CUTSCENE_DATA.subStage = 1;
-	        CUTSCENE_DATA.timer = 0;
+        case 0:
+            TitleIntroSamusDriftingOutInit();
+            CUTSCENE_DATA.subStage = 1;
+            CUTSCENE_DATA.timer = 0;
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 1:
-	        if (gWrittenToBldy != 0)
-	        {
-	            if (gWrittenToBldy == BLDY_MAX_VALUE)
-	            {
-	                PlayFadingSound(SOUND_1EC, 0);
-	                PlayFadingSound(SOUND_1ED, 0);
-	            }
+        case 1:
+            if (gWrittenToBldy != 0)
+            {
+                if (gWrittenToBldy == BLDY_MAX_VALUE)
+                {
+                    PlayFadingSound(SOUND_1EC, 0);
+                    PlayFadingSound(SOUND_1ED, 0);
+                }
 
-	            gWrittenToBldy -= 2;
-	        }
-	        else
-	        {
-	            CUTSCENE_DATA.subStage = 2;
-	            CUTSCENE_DATA.timer = 0;
-	        }
+                gWrittenToBldy -= 2;
+            }
+            else
+            {
+                CUTSCENE_DATA.subStage = 2;
+                CUTSCENE_DATA.timer = 0;
+            }
 
-	        if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
-	        {
-	            x = SpecialCutsceneGetRandomNumber();
-	            y = SpecialCutsceneGetRandomNumber();
-	            TitleIntroSetupOam(16, x, y, TRUE);
-	        }
+            if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
+            {
+                x = SpecialCutsceneGetRandomNumber();
+                y = SpecialCutsceneGetRandomNumber();
+                TitleIntroSetupOam(16, x, y, TRUE);
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 2:
-	        if (CUTSCENE_DATA.timer == CONVERT_SECONDS(2 + 1.f / 3))
-	            PlayMusic(MUSIC_PRE_TITLE_END, 15);
+        case 2:
+            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(2 + 1.f / 3))
+                PlayMusic(MUSIC_PRE_TITLE_END, 15);
 
-	        if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
-	        {
-	            x = SpecialCutsceneGetRandomNumber();
-	            y = SpecialCutsceneGetRandomNumber();
-	            TitleIntroSetupOam(16, x, y, TRUE);
-	        }
+            if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
+            {
+                x = SpecialCutsceneGetRandomNumber();
+                y = SpecialCutsceneGetRandomNumber();
+                TitleIntroSetupOam(16, x, y, TRUE);
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 3:
-	        if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
-	        {
-	            x = SpecialCutsceneGetRandomNumber();
-	            y = SpecialCutsceneGetRandomNumber();
-	            TitleIntroSetupOam(16, x, y, TRUE);
-	        }
+        case 3:
+            if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
+            {
+                x = SpecialCutsceneGetRandomNumber();
+                y = SpecialCutsceneGetRandomNumber();
+                TitleIntroSetupOam(16, x, y, TRUE);
+            }
 
-	        if (CUTSCENE_DATA.timer == DELTA_TIME)
-	        {
-	            WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_INCREASE_EFFECT);
-	            CUTSCENE_DATA.timer = 0;
-	            CUTSCENE_DATA.subStage = 4;
-	        }
+            if (CUTSCENE_DATA.timer == DELTA_TIME)
+            {
+                WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_INCREASE_EFFECT);
+                CUTSCENE_DATA.timer = 0;
+                CUTSCENE_DATA.subStage = 4;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
 
-	    case 4:
-	        if (gWrittenToBldy < BLDY_MAX_VALUE)
-	        {
-	            if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 20))
-	            {
-	                CUTSCENE_DATA.timer = 0;
+        case 4:
+            if (gWrittenToBldy < BLDY_MAX_VALUE)
+            {
+                if (CUTSCENE_DATA.timer == CONVERT_SECONDS(1.f / 20))
+                {
+                    CUTSCENE_DATA.timer = 0;
 
-	                if (gWrittenToBldy == 0)
-	                    ApplyMusicSoundFading(sMusicTrackDataRom[sSoundDataEntries[SOUND_1EC].trackGroupNumber].pTrack, 30);
+                    if (gWrittenToBldy == 0)
+                        ApplyMusicSoundFading(sMusicTrackDataRom[sSoundDataEntries[SOUND_1EC].trackGroupNumber].pTrack, 30);
 
-	                gWrittenToBldy++;
-	            }
-	        }
-	        else if (CUTSCENE_DATA.timer == CONVERT_SECONDS(2.f / 15))
-	        {
-	            CUTSCENE_DATA.timer = 0;
-	            finished = TRUE;
-	        }
+                    gWrittenToBldy++;
+                }
+            }
+            else if (CUTSCENE_DATA.timer == CONVERT_SECONDS(2.f / 15))
+            {
+                CUTSCENE_DATA.timer = 0;
+                finished = TRUE;
+            }
 
-	        SpecialCutsceneProcessOam();
-	        SpecialCutsceneDrawAllOam();
-	        break;
+            SpecialCutsceneProcessOam();
+            SpecialCutsceneDrawAllOam();
+            break;
     }
 
     IntroProcessText();
