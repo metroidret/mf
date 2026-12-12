@@ -2,15 +2,15 @@
 #include "macros.h"
 
 const u8 sSector5_20_Scrolls[SCROLL_DATA_SIZE(1)] = {
-	20, // Room
-	1, // Number of scrolls
-	
-	// Scroll 0
-	2, 17, // X bounds
-	2, 21, // Y bounds
-	UCHAR_MAX, UCHAR_MAX, // Breakable block position
-	UCHAR_MAX, // Breakable block direction
-	UCHAR_MAX, // Breakable block Y bound extension
+    20, // Room
+    1, // Number of scrolls
+
+    // Scroll 0
+    2, 17, // X bounds
+    2, 21, // Y bounds
+    UCHAR_MAX, UCHAR_MAX, // Breakable block position
+    UCHAR_MAX, // Breakable block direction
+    UCHAR_MAX, // Breakable block Y bound extension
 };
 
 const u8 sSector5_20_Clipdata[118] = {
@@ -32,9 +32,9 @@ const u8 sSector5_20_Bg1[391] = {
 };
 
 const u8 sSector5_20_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(4)] = {
-	15, 8, SPRITESET_IDX(1),
-	15, 10, SPRITESET_IDX(14),
-	15, 12, SSP_UNINFECTED_OR_BOSS | SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    15, 8, SPRITESET_IDX(1),
+    15, 10, SPRITESET_IDX(14),
+    15, 12, SSP_UNINFECTED_OR_BOSS | SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 

@@ -2,22 +2,22 @@
 #include "macros.h"
 
 const u8 sSector1_21_Scrolls[SCROLL_DATA_SIZE(2)] = {
-	21, // Room
-	2, // Number of scrolls
-	
-	// Scroll 0
-	2, 16, // X bounds
-	2, 12, // Y bounds
-	UCHAR_MAX, UCHAR_MAX, // Breakable block position
-	UCHAR_MAX, // Breakable block direction
-	UCHAR_MAX, // Breakable block Y bound extension
+    21, // Room
+    2, // Number of scrolls
 
-	// Scroll 1
-	2, 16, // X bounds
-	12, 41, // Y bounds
-	UCHAR_MAX, UCHAR_MAX, // Breakable block position
-	UCHAR_MAX, // Breakable block direction
-	UCHAR_MAX, // Breakable block Y bound extension
+    // Scroll 0
+    2, 16, // X bounds
+    2, 12, // Y bounds
+    UCHAR_MAX, UCHAR_MAX, // Breakable block position
+    UCHAR_MAX, // Breakable block direction
+    UCHAR_MAX, // Breakable block Y bound extension
+
+    // Scroll 1
+    2, 16, // X bounds
+    12, 41, // Y bounds
+    UCHAR_MAX, UCHAR_MAX, // Breakable block position
+    UCHAR_MAX, // Breakable block direction
+    UCHAR_MAX, // Breakable block Y bound extension
 };
 
 const u8 sSector1_21_Clipdata[289] = {
@@ -39,8 +39,8 @@ const u8 sSector1_21_Bg1[734] = {
 };
 
 const u8 sSector1_21_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	4, 9, SPRITESET_IDX(2),
-	8, 13, SSP_X_ABSORBABLE_BY_SAMUS | SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    4, 9, SPRITESET_IDX(2),
+    8, 13, SSP_X_ABSORBABLE_BY_SAMUS | SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 

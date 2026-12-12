@@ -20,7 +20,7 @@ const u8 sSector3_35_Bg1[2238] = {
 };
 
 const u8 sSector3_35_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sSector3_35_Bg0[23] = {
