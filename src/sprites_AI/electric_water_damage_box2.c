@@ -89,7 +89,8 @@ void ElectricWaterDamageBox2Stopping(void)
 }
 
 
-void ElectricWaterDamageBox2(void) {
+void ElectricWaterDamageBox2(void)
+{
     switch (gCurrentSprite.pose)
     {
         case SPRITE_POSE_UNINITIALIZED:

@@ -11009,12 +11009,20 @@
     "size": 1
   },
   {
-    "path": "Blob_2e6382_2e6ba4.bin",
-    "count": "0x822",
+    "path": "sprites/unused.gfx",
+    "count": "0x200",
     "addr": {
-      "us": "0x2E6382"
+      "us": "0x2E6384"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "sprites/unused.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x2E6B84"
+    },
+    "size": 2
   },
   {
     "path": "sa_x/weapons.gfx",

@@ -558,6 +558,7 @@ SECTIONS {
         src/data/sprite_data.o(.rodata);
         src/data/sprite_debris_data.o(.rodata);
         src/data/sprites/target.o(.rodata);
+        src/data/sprites/unused_sprites.o(.rodata);
         src/data/sprites/sa_x.o(.rodata);
         src/data/sprites/hornoad.o(.rodata);
         src/data/sprites/halzyn.o(.rodata);
