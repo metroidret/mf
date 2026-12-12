@@ -100,7 +100,7 @@ const u16 sGunshipEnd_TakeoffScaling[68] = {
 const u32 sGunshipEndGfx[7 * 512] = INCBIN_U32("data/sprites/gunship_end.gfx");
 const u16 sGunshipEndPal[7 * 16] = INCBIN_U16("data/sprites/gunship_end.pal");
 
-static const u16 sGunshipEnd_39e638[OAM_DATA_SIZE(13)] = {
+static const u16 sGunshipEnd_Unused_39e638[OAM_DATA_SIZE(13)] = {
     13,
     OAM_ENTRY(-32, -36, OAM_DIMS_64x64, OAM_NO_FLIP, 0x248, 8, 0),
     OAM_ENTRY(-96, -36, OAM_DIMS_64x64, OAM_NO_FLIP, 0x240, 8, 0),
@@ -181,7 +181,7 @@ static const u16 sGunshipEndOam_WaitingForSamus_Frame3[OAM_DATA_SIZE(12)] = {
     OAM_ENTRY(24, 12, OAM_DIMS_32x32, OAM_X_FLIP, 0x398, 8, 0),
 };
 
-static const u16 sGunshipEndOam_39e7b0[OAM_DATA_SIZE(18)] = {
+static const u16 sGunshipEndOam_Unused_39e7b0[OAM_DATA_SIZE(18)] = {
     18,
     OAM_ENTRY(-32, -52, OAM_DIMS_64x64, OAM_NO_FLIP, 0x208, 8, 0),
     OAM_ENTRY(-16, 12, OAM_DIMS_32x32, OAM_NO_FLIP, 0x39c, 8, 0),
@@ -203,7 +203,7 @@ static const u16 sGunshipEndOam_39e7b0[OAM_DATA_SIZE(18)] = {
     OAM_ENTRY(0, 39, OAM_DIMS_16x16, OAM_X_FLIP, 0x386, 9, 0),
 };
 
-static const u16 sGunshipEndOam_39e81e[OAM_DATA_SIZE(18)] = {
+static const u16 sGunshipEndOam_Unused_39e81e[OAM_DATA_SIZE(18)] = {
     18,
     OAM_ENTRY(-32, -51, OAM_DIMS_64x64, OAM_NO_FLIP, 0x208, 8, 0),
     OAM_ENTRY(-16, 13, OAM_DIMS_32x32, OAM_NO_FLIP, 0x39c, 8, 0),
@@ -225,7 +225,7 @@ static const u16 sGunshipEndOam_39e81e[OAM_DATA_SIZE(18)] = {
     OAM_ENTRY(0, 38, OAM_DIMS_16x16, OAM_X_FLIP, 0x386, 9, 0),
 };
 
-static const u16 sGunshipEndOam_39e88c[OAM_DATA_SIZE(18)] = {
+static const u16 sGunshipEndOam_Unused_39e88c[OAM_DATA_SIZE(18)] = {
     18,
     OAM_ENTRY(-32, -50, OAM_DIMS_64x64, OAM_NO_FLIP, 0x208, 8, 0),
     OAM_ENTRY(-16, 14, OAM_DIMS_32x32, OAM_NO_FLIP, 0x39c, 8, 0),
@@ -247,7 +247,7 @@ static const u16 sGunshipEndOam_39e88c[OAM_DATA_SIZE(18)] = {
     OAM_ENTRY(0, 37, OAM_DIMS_16x16, OAM_X_FLIP, 0x386, 9, 0),
 };
 
-static const u16 sGunshipEndOam_39e8fa[OAM_DATA_SIZE(18)] = {
+static const u16 sGunshipEndOam_Unused_39e8fa[OAM_DATA_SIZE(18)] = {
     18,
     OAM_ENTRY(-32, -49, OAM_DIMS_64x64, OAM_NO_FLIP, 0x208, 8, 0),
     OAM_ENTRY(-16, 15, OAM_DIMS_32x32, OAM_NO_FLIP, 0x39c, 8, 0),
@@ -269,25 +269,24 @@ static const u16 sGunshipEndOam_39e8fa[OAM_DATA_SIZE(18)] = {
     OAM_ENTRY(0, 36, OAM_DIMS_16x16, OAM_X_FLIP, 0x386, 9, 0),
 };
 
-// Ship beam?
-static const u16 sOamFrame_39e968[OAM_DATA_SIZE(1)] = {
+static const u16 sGunshipEndBeamOam_Idle_Frame0[OAM_DATA_SIZE(1)] = {
     1,
     OAM_ENTRY(-16, -4, OAM_DIMS_32x8, OAM_NO_FLIP, 0x3cb, 10, 0),
 };
 
-static const u16 sOamFrame_39e970[OAM_DATA_SIZE(2)] = {
+static const u16 sGunshipEndBeamOam_Idle_Frame1[OAM_DATA_SIZE(2)] = {
     2,
     OAM_ENTRY(-15, -4, OAM_DIMS_16x8, OAM_NO_FLIP, 0x3cb, 10, 0),
     OAM_ENTRY(-1, -4, OAM_DIMS_16x8, OAM_NO_FLIP, 0x3cd, 10, 0),
 };
 
-static const u16 sOamFrame_39e97e[OAM_DATA_SIZE(2)] = {
+static const u16 sGunshipEndBeamOam_Idle_Frame2[OAM_DATA_SIZE(2)] = {
     2,
     OAM_ENTRY(-14, -4, OAM_DIMS_16x8, OAM_NO_FLIP, 0x3cb, 10, 0),
     OAM_ENTRY(-2, -4, OAM_DIMS_16x8, OAM_NO_FLIP, 0x3cd, 10, 0),
 };
 
-static const u16 sOamFrame_39e98c[OAM_DATA_SIZE(8)] = {
+static const u16 sGunshipEndOam_Unused_39e98c[OAM_DATA_SIZE(8)] = {
     8,
     OAM_ENTRY(-32, -25, OAM_DIMS_32x16, OAM_Y_FLIP, 0x391, 8, 0),
     OAM_ENTRY(-32, -41, OAM_DIMS_32x16, OAM_Y_FLIP, 0x39c, 8, 0),
@@ -299,7 +298,7 @@ static const u16 sOamFrame_39e98c[OAM_DATA_SIZE(8)] = {
     OAM_ENTRY(0, 29, OAM_DIMS_32x16, OAM_X_FLIP, 0x39c, 8, 0),
 };
 
-static const u16 sOamFrame_39e9be[OAM_DATA_SIZE(8)] = {
+static const u16 sGunshipEndOam_Unused_39e9be[OAM_DATA_SIZE(8)] = {
     8,
     OAM_ENTRY(-24, -37, OAM_DIMS_32x16, OAM_NO_FLIP, 0x395, 8, 0),
     OAM_ENTRY(8, -37, OAM_DIMS_16x16, OAM_X_FLIP, 0x395, 8, 0),
@@ -311,12 +310,12 @@ static const u16 sOamFrame_39e9be[OAM_DATA_SIZE(8)] = {
     OAM_ENTRY(8, 3, OAM_DIMS_16x16, OAM_XY_FLIP, 0x3cb, 8, 0),
 };
 
-static const u16 sOamFrame_39e9f0[OAM_DATA_SIZE(1)] = {
+static const u16 sGunshipEndOam_Unused_39e9f0[OAM_DATA_SIZE(1)] = {
     1,
     OAM_ENTRY(-4, -4, OAM_DIMS_8x8, OAM_NO_FLIP, 0x2a0, 8, 0),
 };
 
-static const u16 sOamFrame_39e9f8[OAM_DATA_SIZE(9)] = {
+static const u16 sGunshipEndOam_StartingEngine1_Frame0[OAM_DATA_SIZE(9)] = {
     9,
     OAM_ENTRY(-32, -36, OAM_DIMS_32x32, OAM_NO_FLIP, 0x210, 8, 0),
     OAM_ENTRY(0, -36, OAM_DIMS_32x32, OAM_NO_FLIP, 0x214, 8, 0),
@@ -329,7 +328,7 @@ static const u16 sOamFrame_39e9f8[OAM_DATA_SIZE(9)] = {
     OAM_ENTRY(32, 23, OAM_DIMS_16x16, OAM_X_FLIP, 0x3d2, 9, 0),
 };
 
-static const u16 sGunshipEndOam_StartingEngine1_Frame0[OAM_DATA_SIZE(9)] = {
+static const u16 sGunshipEndOam_StartingEngine1_Frame1[OAM_DATA_SIZE(9)] = {
     9,
     OAM_ENTRY(-32, -44, OAM_DIMS_32x32, OAM_NO_FLIP, 0x218, 8, 0),
     OAM_ENTRY(0, -44, OAM_DIMS_32x32, OAM_NO_FLIP, 0x21c, 8, 0),
@@ -395,13 +394,177 @@ static const u16 sGunshipEndOam_Waiting_Frame0[OAM_DATA_SIZE(9)] = {
     OAM_ENTRY(56, 28, OAM_DIMS_32x32, OAM_X_FLIP, 0x341, 8, 0),
 };
 
-const struct FrameData sGunshipEndOam_39eb38[2] = {
+const struct FrameData sGunshipEndOam_Unused_39eb38[2] = {
     [0] = {
-        .pFrame = sGunshipEnd_39e638,
-        .timer = -1
+        .pFrame = sGunshipEnd_Unused_39e638,
+        .timer = UCHAR_MAX
     },
     [1] = FRAME_DATA_TERMINATOR
 };
 
+const struct FrameData sGunshipEndOam_WaitingForSamus[7] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame3,
+        .timer = 16
+    },
+    [1] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame2,
+        .timer = 16
+    },
+    [2] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame1,
+        .timer = 16
+    },
+    [3] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame0,
+        .timer = 16
+    },
+    [4] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame1,
+        .timer = 16
+    },
+    [5] = {
+        .pFrame = sGunshipEndOam_WaitingForSamus_Frame2,
+        .timer = 16
+    },
+    [6] = FRAME_DATA_TERMINATOR
+};
 
-static const u8 sBlob_39e97e_39f4b0[] = INCBIN_U8("data/Blob_39eb48_39f4b0.bin");
+const struct FrameData sGunshipEndOam_Unused_39eb80[7] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_Unused_39e7b0,
+        .timer = 12
+    },
+    [1] = {
+        .pFrame = sGunshipEndOam_Unused_39e81e,
+        .timer = 12
+    },
+    [2] = {
+        .pFrame = sGunshipEndOam_Unused_39e88c,
+        .timer = 12
+    },
+    [3] = {
+        .pFrame = sGunshipEndOam_Unused_39e8fa,
+        .timer = 12
+    },
+    [4] = {
+        .pFrame = sGunshipEndOam_Unused_39e88c,
+        .timer = 12
+    },
+    [5] = {
+        .pFrame = sGunshipEndOam_Unused_39e81e,
+        .timer = 12
+    },
+    [6] = FRAME_DATA_TERMINATOR
+};
+
+const struct FrameData sGunshipEndBeamOam_Idle[5] = {
+    [0] = {
+        .pFrame = sGunshipEndBeamOam_Idle_Frame0,
+        .timer = 3
+    },
+    [1] = {
+        .pFrame = sGunshipEndBeamOam_Idle_Frame1,
+        .timer = 3
+    },
+    [2] = {
+        .pFrame = sGunshipEndBeamOam_Idle_Frame2,
+        .timer = 3
+    },
+    [3] = {
+        .pFrame = sGunshipEndBeamOam_Idle_Frame1,
+        .timer = 3
+    },
+    [4] = FRAME_DATA_TERMINATOR
+};
+
+const struct FrameData sGunshipEndOam_Unused_39ebe0[5] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_Unused_39e98c,
+        .timer = 2
+    },
+    [1] = {
+        .pFrame = sGunshipEndOam_Unused_39e9f0,
+        .timer = 1
+    },
+    [2] = {
+        .pFrame = sGunshipEndOam_Unused_39e9be,
+        .timer = 2
+    },
+    [3] = {
+        .pFrame = sGunshipEndOam_Unused_39e9f0,
+        .timer = 3
+    },
+    [4] = FRAME_DATA_TERMINATOR
+};
+
+const struct FrameData sGunshipEndOam_StartingEngine2_A[5] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_StartingEngine1_Frame0,
+        .timer = 2
+    },
+    [1] = {
+        .pFrame = sGunshipEndOam_Waiting_Frame0,
+        .timer = 2
+    },
+    [2] = {
+        .pFrame = sGunshipEndOam_StartingEngine1_Frame1,
+        .timer = 2
+    },
+    [3] = {
+        .pFrame = sGunshipEndOam_Waiting_Frame0,
+        .timer = 6
+    },
+    [4] = FRAME_DATA_TERMINATOR
+
+};
+
+const struct FrameData sGunshipEndBottomOam_Idle[7] = {
+    [0] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame3,
+        .timer = 16
+    },
+    [1] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame2,
+        .timer = 16
+    },
+    [2] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame1,
+        .timer = 16
+    },
+    [3] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame0,
+        .timer = 16
+    },
+    [4] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame1,
+        .timer = 16
+    },
+    [5] = {
+        .pFrame = sGunshipEndBottomOam_Idle_Frame2,
+        .timer = 16
+    },
+    [6] = FRAME_DATA_TERMINATOR
+};
+
+const struct FrameData sGunshipEndOam_Waiting[2] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_Waiting_Frame0,
+        .timer = UCHAR_MAX
+    },
+    [1] = FRAME_DATA_TERMINATOR
+};
+
+const struct FrameData sGunshipEndOam_StartingEngine2_B[3] = {
+    [0] = {
+        .pFrame = sGunshipEndOam_StartingEngine1_Frame0,
+        .timer = 2
+    },
+    [1] = {
+        .pFrame = sGunshipEndOam_StartingEngine1_Frame1,
+        .timer = 2
+    },
+    [2] = FRAME_DATA_TERMINATOR
+};
+
+static const u8 sBlob_39ec90_39f4b0[] = INCBIN_U8("data/Blob_39ec90_39f4b0.bin");
