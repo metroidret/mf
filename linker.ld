@@ -556,6 +556,7 @@ SECTIONS {
         src/data/samus/arm_cannon_graphics.o(.rodata);
 
         src/data/sprite_data.o(.rodata);
+        src/data/spritesets.o(.rodata);
         src/data/sprite_debris_data.o(.rodata);
         src/data/sprites/target.o(.rodata);
         src/data/sprites/unused_sprites.o(.rodata);

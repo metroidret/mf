@@ -11001,14 +11001,6 @@
     "size": 1
   },
   {
-    "path": "Blob_2e5cae_2e6160.bin",
-    "count": "0x4B2",
-    "addr": {
-      "us": "0x2E5CAE"
-    },
-    "size": 1
-  },
-  {
     "path": "sprites/unused.gfx",
     "count": "0x200",
     "addr": {
