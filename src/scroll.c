@@ -34,159 +34,159 @@ static const u8* sScrollPointer_Empty[] = {
 };
 
 static const u8* sMainDeckScrolls[] = {
-	sMainDeck_7_Scrolls,
-	sMainDeck_10_Scrolls,
-	sMainDeck_12_Scrolls,
-	sMainDeck_13_Scrolls,
-	sMainDeck_17_Scrolls,
-	sMainDeck_19_Scrolls,
-	sMainDeck_20_Scrolls,
-	sMainDeck_21_Scrolls,
-	sMainDeck_23_Scrolls,
-	sMainDeck_24_Scrolls,
-	sMainDeck_25_Scrolls,
-	sMainDeck_26_Scrolls,
-	sMainDeck_27_Scrolls,
-	sMainDeck_28_Scrolls,
-	sMainDeck_29_Scrolls,
-	sMainDeck_30_Scrolls,
-	sMainDeck_38_Scrolls,
-	sMainDeck_40_Scrolls,
-	sMainDeck_46_Scrolls,
-	sMainDeck_47_Scrolls,
-	sMainDeck_60_Scrolls,
-	sMainDeck_61_Scrolls,
-	sMainDeck_67_Scrolls,
-	sMainDeck_69_Scrolls,
-	sMainDeck_74_Scrolls,
-	sMainDeck_75_Scrolls,
-	sMainDeck_76_Scrolls,
-	sMainDeck_77_Scrolls,
-	sMainDeck_78_Scrolls,
-	sMainDeck_79_Scrolls,
-	sMainDeck_82_Scrolls,
-	sMainDeck_85_Scrolls,
+    sMainDeck_7_Scrolls,
+    sMainDeck_10_Scrolls,
+    sMainDeck_12_Scrolls,
+    sMainDeck_13_Scrolls,
+    sMainDeck_17_Scrolls,
+    sMainDeck_19_Scrolls,
+    sMainDeck_20_Scrolls,
+    sMainDeck_21_Scrolls,
+    sMainDeck_23_Scrolls,
+    sMainDeck_24_Scrolls,
+    sMainDeck_25_Scrolls,
+    sMainDeck_26_Scrolls,
+    sMainDeck_27_Scrolls,
+    sMainDeck_28_Scrolls,
+    sMainDeck_29_Scrolls,
+    sMainDeck_30_Scrolls,
+    sMainDeck_38_Scrolls,
+    sMainDeck_40_Scrolls,
+    sMainDeck_46_Scrolls,
+    sMainDeck_47_Scrolls,
+    sMainDeck_60_Scrolls,
+    sMainDeck_61_Scrolls,
+    sMainDeck_67_Scrolls,
+    sMainDeck_69_Scrolls,
+    sMainDeck_74_Scrolls,
+    sMainDeck_75_Scrolls,
+    sMainDeck_76_Scrolls,
+    sMainDeck_77_Scrolls,
+    sMainDeck_78_Scrolls,
+    sMainDeck_79_Scrolls,
+    sMainDeck_82_Scrolls,
+    sMainDeck_85_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector1Scrolls[] = {
-	sSector1_0_Scrolls,
-	sSector1_10_Scrolls,
-	sSector1_20_Scrolls,
-	sSector1_21_Scrolls,
-	sSector1_22_Scrolls,
-	sSector1_31_Scrolls,
-	sSector1_36_Scrolls,
-	sSector1_38_Scrolls,
-	sSector1_39_Scrolls,
-	sSector1_40_Scrolls,
-	sSector1_41_Scrolls,
+    sSector1_0_Scrolls,
+    sSector1_10_Scrolls,
+    sSector1_20_Scrolls,
+    sSector1_21_Scrolls,
+    sSector1_22_Scrolls,
+    sSector1_31_Scrolls,
+    sSector1_36_Scrolls,
+    sSector1_38_Scrolls,
+    sSector1_39_Scrolls,
+    sSector1_40_Scrolls,
+    sSector1_41_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector2Scrolls[] = {
-	sSector2_5_Scrolls,
-	sSector2_6_Scrolls,
-	sSector2_9_Scrolls,
-	sSector2_10_Scrolls,
-	sSector2_17_Scrolls,
-	sSector2_18_Scrolls,
-	sSector2_19_Scrolls,
-	sSector2_20_Scrolls,
-	sSector2_21_Scrolls,
-	sSector2_22_Scrolls,
-	sSector2_24_Scrolls,
-	sSector2_26_Scrolls,
-	sSector2_27_Scrolls,
-	sSector2_29_Scrolls,
-	sSector2_31_Scrolls,
-	sSector2_33_Scrolls,
-	sSector2_34_Scrolls,
-	sSector2_36_Scrolls,
-	sSector2_44_Scrolls,
-	sSector2_47_Scrolls,
-	sSector2_51_Scrolls,
-	sSector2_57_Scrolls,
-	sSector2_58_Scrolls,
+    sSector2_5_Scrolls,
+    sSector2_6_Scrolls,
+    sSector2_9_Scrolls,
+    sSector2_10_Scrolls,
+    sSector2_17_Scrolls,
+    sSector2_18_Scrolls,
+    sSector2_19_Scrolls,
+    sSector2_20_Scrolls,
+    sSector2_21_Scrolls,
+    sSector2_22_Scrolls,
+    sSector2_24_Scrolls,
+    sSector2_26_Scrolls,
+    sSector2_27_Scrolls,
+    sSector2_29_Scrolls,
+    sSector2_31_Scrolls,
+    sSector2_33_Scrolls,
+    sSector2_34_Scrolls,
+    sSector2_36_Scrolls,
+    sSector2_44_Scrolls,
+    sSector2_47_Scrolls,
+    sSector2_51_Scrolls,
+    sSector2_57_Scrolls,
+    sSector2_58_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector3Scrolls[] = {
-	sSector3_3_Scrolls,
-	sSector3_6_Scrolls,
-	sSector3_8_Scrolls,
-	sSector3_11_Scrolls,
-	sSector3_12_Scrolls,
-	sSector3_18_Scrolls,
-	sSector3_19_Scrolls,
-	sSector3_20_Scrolls,
-	sSector3_22_Scrolls,
-	sSector3_23_Scrolls,
-	sSector3_24_Scrolls,
-	sSector3_28_Scrolls,
-	sSector3_30_Scrolls,
-	sSector3_34_Scrolls,
+    sSector3_3_Scrolls,
+    sSector3_6_Scrolls,
+    sSector3_8_Scrolls,
+    sSector3_11_Scrolls,
+    sSector3_12_Scrolls,
+    sSector3_18_Scrolls,
+    sSector3_19_Scrolls,
+    sSector3_20_Scrolls,
+    sSector3_22_Scrolls,
+    sSector3_23_Scrolls,
+    sSector3_24_Scrolls,
+    sSector3_28_Scrolls,
+    sSector3_30_Scrolls,
+    sSector3_34_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector5Scrolls[] = {
-	sSector5_0_Scrolls,
-	sSector5_4_Scrolls,
-	sSector5_7_Scrolls,
-	sSector5_9_Scrolls,
-	sSector5_10_Scrolls,
-	sSector5_15_Scrolls,
-	sSector5_19_Scrolls,
-	sSector5_20_Scrolls,
-	sSector5_21_Scrolls,
-	sSector5_22_Scrolls,
-	sSector5_24_Scrolls,
-	sSector5_25_Scrolls,
-	sSector5_30_Scrolls,
-	sSector5_36_Scrolls,
-	sSector5_42_Scrolls,
-	sSector5_43_Scrolls,
-	sSector5_46_Scrolls,
-	sSector5_50_Scrolls,
+    sSector5_0_Scrolls,
+    sSector5_4_Scrolls,
+    sSector5_7_Scrolls,
+    sSector5_9_Scrolls,
+    sSector5_10_Scrolls,
+    sSector5_15_Scrolls,
+    sSector5_19_Scrolls,
+    sSector5_20_Scrolls,
+    sSector5_21_Scrolls,
+    sSector5_22_Scrolls,
+    sSector5_24_Scrolls,
+    sSector5_25_Scrolls,
+    sSector5_30_Scrolls,
+    sSector5_36_Scrolls,
+    sSector5_42_Scrolls,
+    sSector5_43_Scrolls,
+    sSector5_46_Scrolls,
+    sSector5_50_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector4Scrolls[] = {
-	sSector4_8_Scrolls,
-	sSector4_13_Scrolls,
-	sSector4_17_Scrolls,
-	sSector4_21_Scrolls,
-	sSector4_23_Scrolls,
-	sSector4_24_Scrolls,
-	sSector4_27_Scrolls,
-	sSector4_33_Scrolls,
-	sSector4_34_Scrolls,
-	sSector4_35_Scrolls,
-	sSector4_36_Scrolls,
-	sSector4_42_Scrolls,
+    sSector4_8_Scrolls,
+    sSector4_13_Scrolls,
+    sSector4_17_Scrolls,
+    sSector4_21_Scrolls,
+    sSector4_23_Scrolls,
+    sSector4_24_Scrolls,
+    sSector4_27_Scrolls,
+    sSector4_33_Scrolls,
+    sSector4_34_Scrolls,
+    sSector4_35_Scrolls,
+    sSector4_36_Scrolls,
+    sSector4_42_Scrolls,
     sScroll_Empty
 };
 
 static const u8* sSector6Scrolls[] = {
-	sSector6_0_Scrolls,
-	sSector6_5_Scrolls,
-	sSector6_7_Scrolls,
-	sSector6_8_Scrolls,
-	sSector6_9_Scrolls,
-	sSector6_12_Scrolls,
-	sSector6_13_Scrolls,
-	sSector6_14_Scrolls,
-	sSector6_16_Scrolls,
-	sSector6_17_Scrolls,
-	sSector6_18_Scrolls,
-	sSector6_19_Scrolls,
-	sSector6_24_Scrolls,
-	sSector6_26_Scrolls,
-	sSector6_27_Scrolls,
-	sSector6_28_Scrolls,
-	sSector6_30_Scrolls,
-	sSector6_31_Scrolls,
-	sSector6_33_Scrolls,
+    sSector6_0_Scrolls,
+    sSector6_5_Scrolls,
+    sSector6_7_Scrolls,
+    sSector6_8_Scrolls,
+    sSector6_9_Scrolls,
+    sSector6_12_Scrolls,
+    sSector6_13_Scrolls,
+    sSector6_14_Scrolls,
+    sSector6_16_Scrolls,
+    sSector6_17_Scrolls,
+    sSector6_18_Scrolls,
+    sSector6_19_Scrolls,
+    sSector6_24_Scrolls,
+    sSector6_26_Scrolls,
+    sSector6_27_Scrolls,
+    sSector6_28_Scrolls,
+    sSector6_30_Scrolls,
+    sSector6_31_Scrolls,
+    sSector6_33_Scrolls,
     sScroll_Empty
 };
 
@@ -231,8 +231,8 @@ static s8 sWaterLoopCounterArray[8][2] = {
 };
 
 static s8 sNightmareShadowYVelocityOffsets[16] = {
-	0, 2, 4, 0, 0, 2, 4, -4,
-	-4, 0, 0, 0, -2, 0, 0, -2
+    0, 2, 4, 0, 0, 2, 4, -4,
+    -4, 0, 0, 0, -2, 0, 0, -2
 };
 
 
@@ -264,7 +264,7 @@ void ScrollProcess(struct RawCoordsX* pCoords)
     pScroll++;
     if (pScroll->within != SCROLL_NOT_WITHIN_FLAG)
     {
-		// Get positions, compute middle between previous and new positions
+        // Get positions, compute middle between previous and new positions
         // This merges the results of this scroll with the previous one
         screenX = DIV_SHIFT(screenX + ScrollProcessX(pScroll, pCoords), 2);
         screenY = DIV_SHIFT(screenY + ScrollProcessY(pScroll, pCoords), 2);
@@ -361,7 +361,7 @@ void ScrollScreen(u16 screenX, u16 screenY)
         {
             if (screenDiff < -SCROLL_VELOCITY_CAP)
                 screenDiff = -SCROLL_VELOCITY_CAP;
-            
+
             if (velocity <= 0)
             {
                 velocity -= PIXEL_TO_SUB_PIXEL(1);
@@ -379,7 +379,7 @@ void ScrollScreen(u16 screenX, u16 screenY)
     }
     else
     {
-        gCamera.xVelocity = 0;            
+        gCamera.xVelocity = 0;
     }
 }
 
@@ -392,7 +392,7 @@ void ScrollScreen(u16 screenX, u16 screenY)
  */
 s32 ScrollProcessX(struct Scroll* pScroll, struct RawCoordsX* pCoords)
 {
-	// Check is on the far left of the scroll, i.e. if the distance between the start and the coords X is smaller than the anchor
+    // Check is on the far left of the scroll, i.e. if the distance between the start and the coords X is smaller than the anchor
     if (pCoords->x < pScroll->xStart + SCROLL_X_ANCHOR)
     {
         // Screen should be at the left limit of the scroll then
@@ -465,7 +465,7 @@ void ScrollLoad(void)
             gCurrentRoomEntry.scrollsFlag = ROOM_SCROLLS_FLAG_HAS_SCROLLS;
             break;
         }
-        
+
         if (**ppSrc == UCHAR_MAX)
         {
             // Reached terminator
@@ -561,7 +561,7 @@ void ScrollUpdateCurrent(void)
             // Set X start (left bound), check isn't below the X screen padding
             {
                 s32 upper = BLOCK_TO_SUB_PIXEL(data[bounds[SCROLL_SUB_DATA_X_START]]);
-                
+
                 gCurrentScrolls[i].xStart = gScreenBlockPadding.left < upper ? upper : gScreenBlockPadding.left;
             }
 
@@ -569,29 +569,29 @@ void ScrollUpdateCurrent(void)
             {
                 s32 upper = position = BLOCK_TO_SUB_PIXEL(gBackgroundsData.clipdataWidth) - gScreenBlockPadding.right;
                 s32 lower = BLOCK_TO_SUB_PIXEL(data[bounds[SCROLL_SUB_DATA_X_END]] + 1);
-                
+
                 gCurrentScrolls[i].xEnd = lower >= position ? upper : lower;
             }
-            
+
             EMPTY_DO_WHILE
 
             // Set Y start (top bound), check isn't below the Y screen padding
             {
                 s32 upper = BLOCK_TO_SUB_PIXEL(data[bounds[SCROLL_SUB_DATA_Y_START]]);
-                
+
                 gCurrentScrolls[i].yStart = gScreenBlockPadding.top < upper ? upper : gScreenBlockPadding.top;
-            } 
+            }
 
             // Set Y end (bottom bound), check isn't after the size of the room
             {
                 s32 upper = position = BLOCK_TO_SUB_PIXEL(gBackgroundsData.clipdataHeight) - gScreenBlockPadding.bottom;
                 s32 lower = BLOCK_TO_SUB_PIXEL(data[bounds[SCROLL_SUB_DATA_Y_END]] + 1);
-                
+
                 gCurrentScrolls[i].yEnd = lower >= position ? upper : lower;
             }
-            
+
             EMPTY_DO_WHILE
-            
+
             gCurrentScrolls[i].within = SCROLL_WITHIN_FLAG;
             i++;
         }
@@ -719,7 +719,7 @@ void ScrollWithNoScrollsX(struct RawCoordsX* coords)
     s32 cameraX;
     s32 maxX;
     s32 xVelocity;
-    
+
     if (coords->x < gScreenBlockPadding.left + SCROLL_X_ANCHOR)
     {
         cameraX = gScreenBlockPadding.left;
@@ -766,7 +766,7 @@ void ScrollFrontWideComputeBase(struct RawCoordsX* coords)
 {
     s32 xOffset;
     s32 maxX;
-    
+
     if (coords->x < gScreenBlockPadding.left + SCROLL_X_ANCHOR)
     {
         xOffset = gScreenBlockPadding.left;
@@ -841,7 +841,7 @@ void ScrollFrontWideComputeTarget(struct RawCoordsX* coords)
             }
             else
             {
-				// Written this way to produce matching ASM
+                // Written this way to produce matching ASM
                 maxTargetX = (BLOCK_TO_SUB_PIXEL(gBackgroundsData.backgrounds[1].width) << 1 >> 1) -
                     (SCREEN_SIZE_X_SUB_PIXEL + gScreenBlockPadding.right);
                 if (targetX > maxTargetX)
@@ -865,8 +865,8 @@ void ScrollFrontWideComputeTarget(struct RawCoordsX* coords)
             }
             else
             {
-				// Written this way to produce matching ASM
-				maxTargetX = (BLOCK_TO_SUB_PIXEL(gBackgroundsData.backgrounds[1].width) << 1 >> 1) -
+                // Written this way to produce matching ASM
+                maxTargetX = (BLOCK_TO_SUB_PIXEL(gBackgroundsData.backgrounds[1].width) << 1 >> 1) -
                     (SCREEN_SIZE_X_SUB_PIXEL + gScreenBlockPadding.right);
                 if (targetX > maxTargetX)
                     targetX = maxTargetX;
@@ -1013,7 +1013,7 @@ void ScrollUpdateEffectAndHazePosition(struct RawCoordsX* coords)
 
             if (position > 0x100)
                 position = 0x100;
-            
+
             gBg0YPosition = -position * 4;
             bg0Set = TRUE;
         }
@@ -1050,12 +1050,12 @@ void ScrollUpdateEffectAndHazePosition(struct RawCoordsX* coords)
                     if (position)
                         gBg0XPosition = BLOCK_TO_SUB_PIXEL(8);
                     break;
-                
+
                 case BG_PROP_FOG:
                     gBg0YPosition = gBg1YPosition;
                     gBg0XPosition = gBg1XPosition;
                     break;
-                
+
                 case BG_PROP_SR388:
                     ScrollSr388Planet();
                     break;
@@ -1086,7 +1086,7 @@ void ScrollUpdateEffectAndHazePosition(struct RawCoordsX* coords)
         position = gWaterMovement.yOffset + gCurrentRoomEntry.effectY + gWaterMovement.unk_8;
         if (position < 0)
             position = 0;
-    
+
         gEffectYPosition = position;
     }
 }
@@ -1169,7 +1169,7 @@ u32 ScrollGetBg3Scroll(void)
             xScroll = BG3_SCROLLING_TYPE_NORMAL;
             yScroll = BG3_SCROLLING_TYPE_NORMAL;
             break;
-        
+
         case 9:
             xScroll = BG3_SCROLLING_TYPE_QUARTERED;
             yScroll = BG3_SCROLLING_TYPE_NONE;
@@ -1212,7 +1212,7 @@ void ScrollBg3(void)
     {
         if (gCurrentArea > AREA_NORMAL_LAST)
             gBg3YPosition = yScrolling;
-        else 
+        else
             gBg3YPosition = -SCREEN_Y_BLOCK_PADDING;
     }
     else if (yScrolling == BG3_SCROLLING_TYPE_NORMAL)
@@ -1234,7 +1234,7 @@ void ScrollSetInitialBg3Position(void)
     u32 xScroll;
 
     xScroll = LOW_BYTE(ScrollGetBg3Scroll());
-    
+
     if (xScroll == BG3_SCROLLING_TYPE_NONE)
     {
         if (gCurrentArea > AREA_NORMAL_LAST)
@@ -1386,7 +1386,7 @@ void ScrollNightmareShadow(void)
                 gUnk_3004e30.unk_0 = 4;
             }
             break;
-        
+
         case 1:
             if (gUnk_3004e30.unk_3 > 1)
             {
@@ -1402,7 +1402,7 @@ void ScrollNightmareShadow(void)
                 gUnk_3004e30.unk_3++;
             }
             break;
-        
+
         case 2:
             if (gUnk_3004e30.unk_6 > CONVERT_SECONDS(6))
             {
@@ -1412,7 +1412,7 @@ void ScrollNightmareShadow(void)
                 gUnk_3004e30.unk_3++;
             }
             break;
-        
+
         case 3:
             if (gUnk_3004e30.unk_1 == 5)
             {
@@ -1445,7 +1445,7 @@ void ScrollNightmareShadow(void)
             SoundPlay(SOUND_NIGHTMARE_SHADOW_MOVING);
             gUnk_3004e30.unk_6 = 0;
             break;
-        
+
         case 5:
             xOffset = gUnk_3004e30.unk_6;
             if (xOffset > BLOCK_TO_SUB_PIXEL(.625f))

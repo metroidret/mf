@@ -9,7 +9,7 @@ const u8 sTest3_0_Clipdata[250] = {
 };
 
 const u8 sTest3_0_Spriteset2[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest3_0_Bg2[39] = {
@@ -19,9 +19,9 @@ const u8 sTest3_0_Bg2[39] = {
 };
 
 const u8 sTest3_0_Spriteset1[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	5, 105, SPRITESET_IDX(5),
-	9, 32, SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    5, 105, SPRITESET_IDX(5),
+    9, 32, SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest3_0_Bg1[243] = {
@@ -31,8 +31,8 @@ const u8 sTest3_0_Bg1[243] = {
 };
 
 const u8 sTest3_0_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	5, 105, SPRITESET_IDX(5),
-	9, 32, SPRITESET_IDX(0),
+    5, 105, SPRITESET_IDX(5),
+    9, 32, SPRITESET_IDX(0),
     ROOM_SPRITE_DATA_TERMINATOR
 };
 
@@ -55,9 +55,9 @@ const u8 sTest12_0_Bg2[39] = {
 };
 
 const u8 sTest12_0_Spriteset1[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	5, 105, SPRITESET_IDX(5),
-	9, 32, SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    5, 105, SPRITESET_IDX(5),
+    9, 32, SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest12_0_Bg1[275] = {
@@ -67,9 +67,9 @@ const u8 sTest12_0_Bg1[275] = {
 };
 
 const u8 sTest12_0_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(3)] = {
-	5, 105, SPRITESET_IDX(5),
-	9, 32, SPRITESET_IDX(0),
-	ROOM_SPRITE_DATA_TERMINATOR
+    5, 105, SPRITESET_IDX(5),
+    9, 32, SPRITESET_IDX(0),
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest12_0_Bg0[22] = {
@@ -97,7 +97,7 @@ const u8 sTest123_1_Bg1[468] = {
 };
 
 const u8 sTest123_1_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest123_2_Clipdata[202] = {
@@ -107,7 +107,7 @@ const u8 sTest123_2_Clipdata[202] = {
 };
 
 const u8 sTest123_2_Spriteset2[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest123_2_Bg2[86] = {
@@ -117,7 +117,7 @@ const u8 sTest123_2_Bg2[86] = {
 };
 
 const u8 sTest123_2_Spriteset1[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 const u8 sTest123_2_Bg1[172] = {
@@ -127,7 +127,7 @@ const u8 sTest123_2_Bg1[172] = {
 };
 
 const u8 sTest123_2_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 static const u8 padding[3] = {0,0,0};
@@ -151,7 +151,7 @@ const u8 sTest123_3_Bg1[168] = {
 };
 
 const u8 sTest123_3_Spriteset0[ENEMY_ROOM_DATA_ARRAY_SIZE(1)] = {
-	ROOM_SPRITE_DATA_TERMINATOR
+    ROOM_SPRITE_DATA_TERMINATOR
 };
 
 static const u8 sPadding_3f21a1[3] = { 0, 0, 0 };
