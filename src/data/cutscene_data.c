@@ -15920,7 +15920,22 @@ const u16 sIntroSamusRebornBgPal[16 * PAL_ROW] = INCBIN_U16("data/new_file_intro
 const u32 sIntroSamusRebornBgTopTilemap[551] = INCBIN_U32("data/new_file_intro/samus_reborn_bg_top.tm.lz");
 const u32 sIntroSamusRebornBgBottomTilemap[368] = INCBIN_U32("data/new_file_intro/samus_reborn_bg_bottom.tm.lz");
 
-static const u8 sBlob_5dfd6c_5e116c[] = INCBIN_U8("data/Blob_5dfd6c_5e116c.bin");
+const u16 sIntroSamusRebornBgPal_Sepia0[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_0.pal");
+const u16 sIntroSamusRebornBgPal_Sepia1[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_1.pal");
+const u16 sIntroSamusRebornBgPal_Sepia3[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_3.pal");
+const u16 sIntroSamusRebornBgPal_Sepia4[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_4.pal");
+const u16 sIntroSamusRebornBgPal_Sepia5[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_5.pal");
+const u16 sIntroSamusRebornBgPal_Sepia6[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_6.pal");
+const u16 sIntroSamusRebornBgPal_Sepia7[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_7.pal");
+const u16 sIntroSamusRebornBgPal_Sepia8[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_8.pal");
+const u16 sIntroSamusRebornBgPal_Sepia9[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_9.pal");
+const u16 sIntroSamusRebornBgPal_Sepia10[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_10.pal");
+const u16 sIntroSamusRebornBgPal_Sepia11[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_11.pal");
+const u16 sIntroSamusRebornBgPal_Sepia12[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_12.pal");
+const u16 sIntroSamusRebornBgPal_Sepia13[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_13.pal");
+const u16 sIntroSamusRebornBgPal_Sepia14[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_14.pal");
+const u16 sIntroSamusRebornBgPal_Sepia15[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_15.pal");
+const u16 sIntroSamusRebornBgPal_Sepia2[10 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_reborn_bg_sepia_2.pal");
 
 const u32 sIntroApproachingBslObjGfx[3614] = INCBIN_U32("data/new_file_intro/approaching_bsl_obj.gfx.lz");
 
@@ -21112,7 +21127,22 @@ const u32 sIntroArrivingAtBslSpaceMapTilemap[368] = INCBIN_U32("data/new_file_in
 const u32 sIntroSamusMonologueBgTilemap[368] = INCBIN_U32("data/new_file_intro/samus_monologue_bg.tm.lz");
 const u32 sIntroTilemap_5f65d8[238] = INCBIN_U32("data/new_file_intro/5f65d8.tm.lz");
 
-static const u8 sBlob_5f6990_5f7190[] = INCBIN_U8("data/Blob_5f6990_5f7190.bin");
+const u16 sIntroSamusMonologueBgPal_Monochrome0[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_0.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome1[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_1.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome2[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_2.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome3[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_3.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome4[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_4.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome5[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_5.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome6[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_6.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome7[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_7.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome8[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_8.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome9[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_9.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome10[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_10.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome11[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_11.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome12[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_12.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome13[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_13.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome14[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_14.pal");
+const u16 sIntroSamusMonologueBgPal_Monochrome15[4 * PAL_ROW] = INCBIN_U16("data/new_file_intro/samus_monologue_bg_monochrome_15.pal");
 
 const u32 sIntroLandingOnBslBgGfx[3697] = INCBIN_U32("data/new_file_intro/landing_on_bsl_bg.gfx.lz");
 const u32 sIntroLandingOnBslObjGfx[3297] = INCBIN_U32("data/new_file_intro/landing_on_bsl_obj.gfx.lz");

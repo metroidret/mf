@@ -191,6 +191,23 @@ extern const u16 sIntroSamusRebornBgPal[16 * PAL_ROW];
 extern const u32 sIntroSamusRebornBgTopTilemap[551];
 extern const u32 sIntroSamusRebornBgBottomTilemap[368];
 
+extern const u16 sIntroSamusRebornBgPal_Sepia0[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia1[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia3[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia4[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia5[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia6[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia7[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia8[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia9[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia10[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia11[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia12[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia13[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia14[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia15[10 * PAL_ROW];
+extern const u16 sIntroSamusRebornBgPal_Sepia2[10 * PAL_ROW];
+
 extern const u32 sIntroApproachingBslObjGfx[3614];
 
 extern const u32 sIntroFlyingToBslBgGfx[4107];
@@ -299,6 +316,23 @@ extern const u32 sIntroTilemap_5f5454[385];
 extern const u32 sIntroArrivingAtBslSpaceMapTilemap[368];
 extern const u32 sIntroSamusMonologueBgTilemap[368];
 extern const u32 sIntroTilemap_5f65d8[238];
+
+extern const u16 sIntroSamusMonologueBgPal_Monochrome0[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome1[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome2[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome3[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome4[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome5[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome6[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome7[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome8[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome9[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome10[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome11[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome12[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome13[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome14[4 * PAL_ROW];
+extern const u16 sIntroSamusMonologueBgPal_Monochrome15[4 * PAL_ROW];
 
 extern const u32 sIntroLandingOnBslBgGfx[3697];
 extern const u32 sIntroLandingOnBslObjGfx[3297];

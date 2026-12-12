@@ -48,42 +48,42 @@ static const u16* sArray_79c2e4[12] = {
     sPal_5bfdb8
 };
 
-static const u16* sPalPointers_79c314[16] = {
-    (const u16*)0x85dfd6c,
-    (const u16*)0x85dfeac,
-    (const u16*)0x85e102c,
-    (const u16*)0x85dffec,
-    (const u16*)0x85e012c,
-    (const u16*)0x85e026c,
-    (const u16*)0x85e03ac,
-    (const u16*)0x85e04ec,
-    (const u16*)0x85e062c,
-    (const u16*)0x85e076c,
-    (const u16*)0x85e08ac,
-    (const u16*)0x85e09ec,
-    (const u16*)0x85e0b2c,
-    (const u16*)0x85e0c6c,
-    (const u16*)0x85e0dac,
-    (const u16*)0x85e0eec
+static const u16* sIntroSamusCuredBgPalSepiaPointers[16] = {
+    sIntroSamusRebornBgPal_Sepia0,
+    sIntroSamusRebornBgPal_Sepia1,
+    sIntroSamusRebornBgPal_Sepia2,
+    sIntroSamusRebornBgPal_Sepia3,
+    sIntroSamusRebornBgPal_Sepia4,
+    sIntroSamusRebornBgPal_Sepia5,
+    sIntroSamusRebornBgPal_Sepia6,
+    sIntroSamusRebornBgPal_Sepia7,
+    sIntroSamusRebornBgPal_Sepia8,
+    sIntroSamusRebornBgPal_Sepia9,
+    sIntroSamusRebornBgPal_Sepia10,
+    sIntroSamusRebornBgPal_Sepia11,
+    sIntroSamusRebornBgPal_Sepia12,
+    sIntroSamusRebornBgPal_Sepia13,
+    sIntroSamusRebornBgPal_Sepia14,
+    sIntroSamusRebornBgPal_Sepia15
 };
 
-static const u16* sPalPointers_79c354[16] = {
-    (const u16*)0x85f6990,
-    (const u16*)0x85f6a10,
-    (const u16*)0x85f6a90,
-    (const u16*)0x85f6b10,
-    (const u16*)0x85f6b90,
-    (const u16*)0x85f6c10,
-    (const u16*)0x85f6c90,
-    (const u16*)0x85f6d10,
-    (const u16*)0x85f6d90,
-    (const u16*)0x85f6e10,
-    (const u16*)0x85f6e90,
-    (const u16*)0x85f6f10,
-    (const u16*)0x85f6f90,
-    (const u16*)0x85f7010,
-    (const u16*)0x85f7090,
-    (const u16*)0x85f7110
+static const u16* sIntroSamusMonologueBgPalMonochromePointers[16] = {
+    sIntroSamusMonologueBgPal_Monochrome0,
+    sIntroSamusMonologueBgPal_Monochrome1,
+    sIntroSamusMonologueBgPal_Monochrome2,
+    sIntroSamusMonologueBgPal_Monochrome3,
+    sIntroSamusMonologueBgPal_Monochrome4,
+    sIntroSamusMonologueBgPal_Monochrome5,
+    sIntroSamusMonologueBgPal_Monochrome6,
+    sIntroSamusMonologueBgPal_Monochrome7,
+    sIntroSamusMonologueBgPal_Monochrome8,
+    sIntroSamusMonologueBgPal_Monochrome9,
+    sIntroSamusMonologueBgPal_Monochrome10,
+    sIntroSamusMonologueBgPal_Monochrome11,
+    sIntroSamusMonologueBgPal_Monochrome12,
+    sIntroSamusMonologueBgPal_Monochrome13,
+    sIntroSamusMonologueBgPal_Monochrome14,
+    sIntroSamusMonologueBgPal_Monochrome15,
 };
 
 static u8 sBlob_79c394_79c3ac[] = INCBIN_U8("data/Blob_79c394_79c3ac.bin");
@@ -6617,7 +6617,7 @@ boolu32 NewFileIntroSamusCuredProcess(void)
             }
             else if (CUTSCENE_DATA.unk_213 == 6)
             {
-                DMA3_COPY_32(sPalPointers_79c354[0], PALRAM_BASE, 2 * PAL_ROW);
+                DMA3_COPY_32(sIntroSamusMonologueBgPalMonochromePointers[0], PALRAM_BASE, 2 * PAL_ROW);
                 DMA3_COPY_32(EWRAM_BASE, VRAM_BASE + 0xF000, 0x800 / sizeof(u32));
                 gWrittenToBldalpha_Eva = 0;
                 gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
@@ -6947,13 +6947,13 @@ void NewFileIntroSamusCuredVBlank(void)
     if (CUTSCENE_PALETTE_TRANSFER_1_FLAG == TRUE)
     {
         CUTSCENE_PALETTE_TRANSFER_1_FLAG = FALSE;
-        DMA3_COPY_32(sPalPointers_79c314[CUTSCENE_PALETTE_TRANSFER_1_ROW], PALRAM_BASE + 5 * PAL_ROW_SIZE, 10 * PAL_ROW_SIZE / sizeof(u32));
+        DMA3_COPY_32(sIntroSamusCuredBgPalSepiaPointers[CUTSCENE_PALETTE_TRANSFER_1_ROW], PALRAM_BASE + 5 * PAL_ROW_SIZE, 10 * PAL_ROW_SIZE / sizeof(u32));
     }
 
     if (CUTSCENE_PALETTE_TRANSFER_2_FLAG == TRUE)
     {
         CUTSCENE_PALETTE_TRANSFER_2_FLAG = FALSE;
-        DMA3_COPY_32(sPalPointers_79c354[CUTSCENE_PALETTE_TRANSFER_2_ROW], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
+        DMA3_COPY_32(sIntroSamusMonologueBgPalMonochromePointers[CUTSCENE_PALETTE_TRANSFER_2_ROW], PALRAM_BASE, 4 * PAL_ROW_SIZE / sizeof(u32));
     }
 }
 

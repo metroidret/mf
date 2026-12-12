@@ -27298,12 +27298,140 @@
     "size": 4
   },
   {
-    "path": "Blob_5dfd6c_5e116c.bin",
-    "count": "0x1400",
+    "path": "new_file_intro/samus_reborn_bg_sepia_0.pal",
+    "count": "0xA0",
     "addr": {
       "us": "0x5DFD6C"
     },
-    "size": 1
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_0.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5DFD6C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_1.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5DFEAC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_3.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5DFFEC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_4.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E012C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_5.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E026C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_6.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E03AC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_7.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E04EC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_8.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E062C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_9.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E076C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_10.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E08AC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_11.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E09EC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_12.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E0B2C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_13.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E0C6C"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_14.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E0DAC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_15.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E0EEC"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_reborn_bg_sepia_2.pal",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x5E102C"
+    },
+    "size": 2
   },
   {
     "path": "new_file_intro/approaching_bsl_obj.gfx.lz",
@@ -27410,12 +27538,132 @@
     "size": 4
   },
   {
-    "path": "Blob_5f6990_5f7190.bin",
-    "count": "0x800",
+    "path": "new_file_intro/samus_monologue_bg_monochrome_0.pal",
+    "count": "0x40",
     "addr": {
       "us": "0x5F6990"
     },
-    "size": 1
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_1.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6A10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_2.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6A90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_3.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6B10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_4.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6B90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_5.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6C10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_6.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6C90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_7.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6D10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_8.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6D90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_9.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6E10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_10.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6E90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_11.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6F10"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_12.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F6F90"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_13.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F7010"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_14.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F7090"
+    },
+    "size": 2
+  },
+  {
+    "path": "new_file_intro/samus_monologue_bg_monochrome_15.pal",
+    "count": "0x40",
+    "addr": {
+      "us": "0x5F7110"
+    },
+    "size": 2
   },
   {
     "path": "new_file_intro/landing_on_bsl_bg.gfx.lz",
