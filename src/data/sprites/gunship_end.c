@@ -566,5 +566,3 @@ const struct FrameData sGunshipEndOam_StartingEngine2_B[3] = {
     },
     [2] = FRAME_DATA_TERMINATOR
 };
-
-static const u8 sBlob_39ec90_39f4b0[] = INCBIN_U8("data/Blob_39ec90_39f4b0.bin");

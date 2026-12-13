@@ -1,6 +1,9 @@
 #include "data/sprites/electric_water_damage_box2.h"
 #include "macros.h"
 
+const u32 sElectricWaterBox2Gfx[1 * 512] = INCBIN_U32("data/sprites/electric_water_box2.gfx");
+const u16 sElectricWaterBox2Pal[1 * 16] = INCBIN_U16("data/sprites/electric_water_box2.pal");
+
 static const u16 sElectricWaterDamageBox2Oam_Idle_Frame0[OAM_DATA_SIZE(2)] = {
     2,
     OAM_ENTRY(-8, -34, OAM_DIMS_16x16, OAM_NO_FLIP, 0x200, 8, 0),
