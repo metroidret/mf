@@ -373,7 +373,7 @@ extern const u32 sTitleScreenSpaceBackgroundGfx[3270];
 extern const u16 sIntroSamusDriftingIntoAsteroidsBgPal[8 * PAL_ROW];
 extern const u16 sTitleScreenSpaceBackgroundPal[8 * PAL_ROW];
 
-extern const u32 sTitleScreenSpaceBackgroundTilemap[172];
+extern const u32 sTitleScreenSpaceBackgroundTilemap[418];
 
 extern const struct FrameData sOam_60ac08[2];
 extern const struct FrameData sOam_60ac18[2];
@@ -550,6 +550,20 @@ extern const u32 sTitleIntroCollisionWarningObjGfx2[199];
 extern const u32 sTitleIntroCollisionWarningObjGfx3[227];
 extern const u32 sTitleIntroCollisionWarningObjGfx4[256];
 extern const u32 sTitleIntroCollisionWarningObjGfx5[144];
+
+extern const u32 sUnk_652bd4[875];
+extern const u32 sUnk_653980[861];
+extern const u32 sUnk_6546f4[747];
+extern const u32 sUnk_6552a0[807];
+extern const u32 sUnk_655f3c[869];
+extern const u32 sUnk_656cd0[462];
+extern const u32 sUnk_657408[367];
+extern const u32 sUnk_6579c4[218];
+extern const u32 sUnk_657d2c[141];
+extern const u32 sUnk_657f60[124];
+extern const u32 sUnk_658150[198];
+extern const u32 sUnk_658468[248];
+extern const u32 sUnk_658848[230];
 
 extern const u32 sTitleIntroSpaceBgTilemap_Unused[385];
 extern const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW];

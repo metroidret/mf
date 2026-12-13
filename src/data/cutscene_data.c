@@ -22620,9 +22620,7 @@ const u32 sTitleScreenSpaceBackgroundGfx[3270] = INCBIN_U32("data/menus/title_sc
 const u16 sIntroSamusDriftingIntoAsteroidsBgPal[8 * PAL_ROW] = INCBIN_U16("data/new_file_intro/drifting_into_asteroids_bg.pal");
 const u16 sTitleScreenSpaceBackgroundPal[8 * PAL_ROW] = INCBIN_U16("data/menus/title_screen/space_background.pal");
 
-const u32 sTitleScreenSpaceBackgroundTilemap[172] = INCBIN_U32("data/menus/title_screen/space_background.tm.lz");
-
-static const u8 sBlob_6094d0_6098a8[] = INCBIN_U8("data/Blob_6094d0_6098a8.bin");
+const u32 sTitleScreenSpaceBackgroundTilemap[418] = INCBIN_U32("data/menus/title_screen/space_background.tm.lz");
 
 static const u16 sOamFrame_6098a8[OAM_DATA_SIZE(1)] = {
     1,
@@ -31672,7 +31670,19 @@ const u32 sTitleIntroCollisionWarningObjGfx3[227] = INCBIN_U32("data/title_intro
 const u32 sTitleIntroCollisionWarningObjGfx4[256] = INCBIN_U32("data/title_intro/collision_warning_obj_4.gfx.lz");
 const u32 sTitleIntroCollisionWarningObjGfx5[144] = INCBIN_U32("data/title_intro/collision_warning_obj_5.gfx.lz");
 
-static const u8 sBlob_652bd4_658be0[] = INCBIN_U8("data/Blob_652bd4_658be0.bin");
+const u32 sUnk_652bd4[875] = INCBIN_U32("data/title_intro/652bd4.gfx.lz");
+const u32 sUnk_653980[861] = INCBIN_U32("data/title_intro/653980.gfx.lz");
+const u32 sUnk_6546f4[747] = INCBIN_U32("data/title_intro/6546f4.gfx.lz");
+const u32 sUnk_6552a0[807] = INCBIN_U32("data/title_intro/6552a0.gfx.lz");
+const u32 sUnk_655f3c[869] = INCBIN_U32("data/title_intro/655f3c.gfx.lz");
+const u32 sUnk_656cd0[462] = INCBIN_U32("data/title_intro/656cd0.gfx.lz");
+const u32 sUnk_657408[367] = INCBIN_U32("data/title_intro/657408.gfx.lz");
+const u32 sUnk_6579c4[218] = INCBIN_U32("data/title_intro/6579c4.gfx.lz");
+const u32 sUnk_657d2c[141] = INCBIN_U32("data/title_intro/657d2c.gfx.lz");
+const u32 sUnk_657f60[124] = INCBIN_U32("data/title_intro/657f60.gfx.lz");
+const u32 sUnk_658150[198] = INCBIN_U32("data/title_intro/658150.gfx.lz");
+const u32 sUnk_658468[248] = INCBIN_U32("data/title_intro/658468.gfx.lz");
+const u32 sUnk_658848[230] = INCBIN_U32("data/title_intro/658848.gfx.lz");
 
 const u32 sTitleIntroSpaceBgTilemap_Unused[385] = INCBIN_U32("data/title_intro/space_bg_unused.tm.lz");
 const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW] = INCBIN_U16("data/title_intro/samus_sitting_bg.pal");

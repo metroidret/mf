@@ -27675,19 +27675,11 @@
   },
   {
     "path": "menus/title_screen/space_background.tm.lz",
-    "count": "0xAC",
+    "count": "0x1A2",
     "addr": {
       "us": "0x609220"
     },
     "size": 4
-  },
-  {
-    "path": "Blob_6094d0_6098a8.bin",
-    "count": "0x3D8",
-    "addr": {
-      "us": "0x6094D0"
-    },
-    "size": 1
   },
   {
     "path": "new_file_intro/space_bg.tm.lz",
@@ -28282,12 +28274,108 @@
     "size": 4
   },
   {
-    "path": "Blob_652bd4_658be0.bin",
-    "count": "0x600C",
+    "path": "title_intro/652bd4.gfx.lz",
+    "count": "0x36B",
     "addr": {
       "us": "0x652BD4"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "title_intro/653980.gfx.lz",
+    "count": "0x35D",
+    "addr": {
+      "us": "0x653980"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/6546f4.gfx.lz",
+    "count": "0x2EB",
+    "addr": {
+      "us": "0x6546F4"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/6552a0.gfx.lz",
+    "count": "0x327",
+    "addr": {
+      "us": "0x6552A0"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/655f3c.gfx.lz",
+    "count": "0x365",
+    "addr": {
+      "us": "0x655F3C"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/656cd0.gfx.lz",
+    "count": "0x1CE",
+    "addr": {
+      "us": "0x656CD0"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/657408.gfx.lz",
+    "count": "0x16F",
+    "addr": {
+      "us": "0x657408"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/6579c4.gfx.lz",
+    "count": "0xDA",
+    "addr": {
+      "us": "0x6579C4"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/657d2c.gfx.lz",
+    "count": "0x8D",
+    "addr": {
+      "us": "0x657D2C"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/657f60.gfx.lz",
+    "count": "0x7C",
+    "addr": {
+      "us": "0x657F60"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/658150.gfx.lz",
+    "count": "0xC6",
+    "addr": {
+      "us": "0x658150"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/658468.gfx.lz",
+    "count": "0xF8",
+    "addr": {
+      "us": "0x658468"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/658848.gfx.lz",
+    "count": "0xE6",
+    "addr": {
+      "us": "0x658848"
+    },
+    "size": 4
   },
   {
     "path": "title_intro/space_bg_unused.tm.lz",
@@ -29414,14 +29502,6 @@
     "count": "0x18",
     "addr": {
       "us": "0x79C394"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_79c474_79c4a8.bin",
-    "count": "0x34",
-    "addr": {
-      "us": "0x79C474"
     },
     "size": 1
   },

@@ -162,7 +162,21 @@ const u32* sTitleIntroCollisionWarningObjGfxPointers[6] = {
     sTitleIntroCollisionWarningObjGfx5,
 };
 
-static u8 sBlob_79c474_79c4a8[] = INCBIN_U8("data/Blob_79c474_79c4a8.bin");
+const u32* sUnk_79c474[13] = {
+    sUnk_652bd4,
+    sUnk_653980,
+    sUnk_6546f4,
+    sUnk_6552a0,
+    sUnk_655f3c,
+    sUnk_656cd0,
+    sUnk_657408,
+    sUnk_6579c4,
+    sUnk_657d2c,
+    sUnk_657f60,
+    sUnk_658150,
+    sUnk_658468,
+    sUnk_658848
+};
 
 const u16* sMonologueBgPalPointers[CUTSCENE_MONOLOGUE_COUNT] = {
     sMonologueElevatorBgPal_Sectors,
