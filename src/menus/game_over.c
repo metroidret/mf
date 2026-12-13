@@ -28,28 +28,26 @@ static const u32* sGameOverTextGfxPointers[LANGUAGE_COUNT] = {
     sGameOverTextGfx_Spanish
 };
 
-static u8 sBlob_79e890_79ea08[] = INCBIN_U8("data/Blob_79e890_79ea08.bin");
-
  /**
  * @brief 9deb4 | a4 | Main handler for the game over menu
- * 
+ *
  */
 u32 GameOverHandler(void)
 {
     u32 exitCode;
 
     exitCode = 0;
-    
+
     switch (gSubGameMode1)
     {
         case 0:
             GameOverInit();
             gSubGameMode1 = 1;
             break;
-            
+
         case 1:
             GameOverDrawAllOam();
-    
+
             if (gWrittenToBldy != 0)
             {
                 gWrittenToBldy--;
@@ -60,7 +58,7 @@ u32 GameOverHandler(void)
                 gSubGameMode1++;
             }
             break;
-            
+
         case 2:
             if (GameOverAfterOptionDelay())
             {
@@ -68,10 +66,10 @@ u32 GameOverHandler(void)
                 gSubGameMode1++;
             }
             break;
-            
+
         case 3:
             GameOverDrawAllOam();
-            
+
             if (gWrittenToBldy < BLDY_MAX_VALUE)
             {
                 gWrittenToBldy++;
@@ -82,18 +80,18 @@ u32 GameOverHandler(void)
                     exitCode = 1;
                 else if (GAME_OVER_DATA.chosenOption == GAME_OVER_OPTION_GO_TO_TILE)
                     exitCode = 2;
-    
+
                 gSubGameMode1 = 0;
             }
             break;
     }
-    
+
     return exitCode;
 }
 
  /**
  * @brief 9df58 | 1cc | Setup for the game over menu
- * 
+ *
  */
 void GameOverInit(void)
 {
@@ -101,19 +99,19 @@ void GameOverInit(void)
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
-    
+
     CallbackSetVBlank(GameOverInitVBlank);
-    
+
     WRITE_16(REG_DISPCNT, 0);
 
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
-     
+
     WRITE_16(REG_BLDCNT, BLDCNT_SCREEN_FIRST_TARGET | BLDCNT_BRIGHTNESS_INCREASE_EFFECT);
     gWrittenToBldy = BLDY_MAX_VALUE;
     WRITE_16(REG_BLDY, BLDY_MAX_VALUE);
 
     DMA3_COPY_32(VRAM_OBJ, EWRAM_BASE + 0x1C000, 0x8000 / sizeof(u32));
-     
+
     ClearGfxRam();
     gNextOamSlot = 0;
     ResetFreeOam();
@@ -159,17 +157,17 @@ void GameOverInit(void)
 
  /**
  * @brief 9e124 | 34 | Processes the delay after choosing a game over menu option
- * 
+ *
  */
 boolu32 GameOverAfterOptionDelay(void)
 {
     boolu32 finished;
 
     finished = FALSE;
-    
+
     GameOverProcessOam();
     GameOverDrawAllOam();
-    
+
     if (GAME_OVER_DATA.stage == GAME_OVER_STAGE_DELAY_AFTER_SELECTION)
     {
         APPLY_DELTA_TIME_INC(GAME_OVER_DATA.timer);
@@ -180,13 +178,13 @@ boolu32 GameOverAfterOptionDelay(void)
             finished = TRUE;
         }
     }
-    
+
     return finished;
 }
 
  /**
  * @brief 9e158 | ac | Spawns a new OAM for the game over menu
- * 
+ *
  */
 u8 GameOverSetupOam(GameOverOamType type, s16 xPosition, s16 yPosition)
 {
@@ -220,13 +218,13 @@ u8 GameOverSetupOam(GameOverOamType type, s16 xPosition, s16 yPosition)
         GAME_OVER_DATA.oam[slot].pOam = sGameOverSamusHelmetOam_Idle;
         GAME_OVER_DATA.oam[slot].pFunction = unk_9e2cc;
     }
-    
+
     return slot;
 }
 
  /**
  * @brief 9e204 | c8 | Processes the game over menu cursor
- * 
+ *
  */
 void GameOverProcessCursor(struct GameOverOam* pOam)
 {
@@ -265,7 +263,7 @@ void GameOverProcessCursor(struct GameOverOam* pOam)
                 pOam->pOam = sGameOverOamPointers[2];
                 GAME_OVER_DATA.chosenOption = GAME_OVER_OPTION_GO_TO_TILE;
             }
-            
+
             GAME_OVER_DATA.stage = GAME_OVER_STAGE_DELAY_AFTER_SELECTION;
             pOam->currentAnimationFrame = 0;
             pOam->timer = 0;
@@ -276,7 +274,7 @@ void GameOverProcessCursor(struct GameOverOam* pOam)
 
  /**
  * @brief 9e2cc | 28 | Unused game over OAM handler
- * 
+ *
  */
 void unk_9e2cc(struct GameOverOam* pOam)
 {
@@ -290,7 +288,7 @@ void unk_9e2cc(struct GameOverOam* pOam)
 
  /**
  * @brief 9e2f4 | 28 | Partially resets a game over OAM slot
- * 
+ *
  */
 void GameOverResetOam(u8 slot)
 {
@@ -307,7 +305,7 @@ void GameOverResetOam(u8 slot)
 
  /**
  * @brief 9e31c | 38 | Calls the handler functions of active game over menu OAMs
- * 
+ *
  */
 void GameOverProcessOam(void)
 {
@@ -322,7 +320,7 @@ void GameOverProcessOam(void)
 
  /**
  * @brief 9e354 | 40 | Calls the draw function on all game over menu OAMs with a set draw flag
- * 
+ *
  */
 void GameOverDrawAllOam(void)
 {
@@ -340,7 +338,7 @@ void GameOverDrawAllOam(void)
 
  /**
  * @brief 9e394 | 188 | Draws a game over menu OAM
- * 
+ *
  */
 void GameOverDrawOam(struct GameOverOam* pOam)
 {
@@ -382,7 +380,7 @@ void GameOverDrawOam(struct GameOverOam* pOam)
         *dst++ = part1;
         *dst++ = part2;
         *dst++ = *src++;
-        
+
         slot = gNextOamSlot + i;
 
         if (pOam->xFlip == TRUE)
@@ -414,7 +412,7 @@ void GameOverDrawOam(struct GameOverOam* pOam)
 
  /**
  * @brief 9e51c | 44 | Returns X and Y position of a game over menu OAM
- * 
+ *
  */
 void GameOverGetPositionOfOamByType(GameOverOamType type, s16* pXPosition, s16* pYPosition)
 {
@@ -438,18 +436,18 @@ void GameOverGetPositionOfOamByType(GameOverOamType type, s16* pXPosition, s16* 
 
  /**
  * @brief 9e560 | 2c | V-blank for the game over menu
- * 
+ *
  */
 void GameOverVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
-    
+
     WRITE_16(REG_BLDY, gWrittenToBldy);
 }
 
  /**
  * @brief 9e58c | c | V-blank for the game over setup
- * 
+ *
  */
 void GameOverInitVBlank(void)
 {

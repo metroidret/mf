@@ -3,6 +3,100 @@
 
 #include "types.h"
 
+#include "constants/game_state.h"
+
+#include "gba/memory.h"
+
+extern const u32 sFileSelectGfx_73cfac[245];
+
+extern const u32 sFileSelectTilemap_73d380[155];
+extern const u32 sFileSelectTilemap_73d5ec[154];
+
+extern const u16 sFileSelectPal_73dac4[1 * PAL_ROW];
+
+extern const u16 sFileSelectPal_73db84[1 * PAL_ROW];
+
+extern const u8 sArray_73dba4[3][4];
+extern const u8 sArray_73dbb0[LANGUAGE_COUNT][2];
+extern const u8 sArray_73dbbe[LANGUAGE_COUNT][2];
+extern const u8 sArray_73dbcc[84];
+
+extern const u32 sFileSelectGfx_73dc20[1413];
+
+extern const struct FrameData sOam_7406f8[2];
+extern const struct FrameData sOam_740708[2];
+extern const struct FrameData sOam_740718[2];
+extern const struct FrameData sOam_740728[2];
+extern const struct FrameData sOam_740738[2];
+extern const struct FrameData sOam_740748[3];
+extern const struct FrameData sOam_740760[3];
+extern const struct FrameData sOam_740778[3];
+extern const struct FrameData sOam_740790[3];
+extern const struct FrameData sOam_7407a8[3];
+extern const struct FrameData sOam_7407c0[2];
+extern const struct FrameData sOam_7407d0[2];
+extern const struct FrameData sOam_7407e0[2];
+extern const struct FrameData sOam_7407f0[2];
+extern const struct FrameData sOam_740800[4];
+extern const struct FrameData sOam_740820[4];
+extern const struct FrameData sOam_740840[4];
+extern const struct FrameData sOam_740860[2];
+extern const struct FrameData sOam_740870[2];
+extern const struct FrameData sOam_740880[5];
+extern const struct FrameData sOam_7408a8[3];
+extern const struct FrameData sFileSelectFileOverlayOam_None[2];
+extern const struct FrameData sOam_7408d0[2];
+extern const struct FrameData sOam_7408e0[2];
+extern const struct FrameData sOam_7408f0[5];
+extern const struct FrameData sOam_740918[5];
+extern const struct FrameData sOam_740940[2];
+extern const struct FrameData sOam_740950[5];
+extern const struct FrameData sOam_740978[5];
+extern const struct FrameData sOam_7409a0[2];
+extern const struct FrameData sOam_7409b0[5];
+extern const struct FrameData sOam_7409d8[2];
+extern const struct FrameData sOam_7409e8[2];
+extern const struct FrameData sOam_7409f8[2];
+extern const struct FrameData sOam_740a08[2];
+extern const struct FrameData sOam_740a18[2];
+extern const struct FrameData sOam_740a28[2];
+extern const struct FrameData sOam_740a38[2];
+extern const struct FrameData sOam_740a48[5];
+extern const struct FrameData sOam_740a70[9];
+extern const struct FrameData sFileSelectFileOverlayOam_A[2];
+extern const struct FrameData sFileSelectFileOverlayOam_B[2];
+extern const struct FrameData sFileSelectFileOverlayOam_C[2];
+extern const struct FrameData sOam_740ae8[4];
+extern const struct FrameData sOam_740b08[4];
+extern const struct FrameData sOam_740b28[4];
+extern const struct FrameData sOam_740b48[5];
+extern const struct FrameData sOam_740b70[5];
+extern const struct FrameData sOam_740b98[2];
+extern const struct FrameData sOam_740ba8[2];
+extern const struct FrameData sOam_740bb8[2];
+extern const struct FrameData sOam_740bc8[2];
+extern const struct FrameData sOam_740bd8[2];
+extern const struct FrameData sOam_740be8[2];
+extern const struct FrameData sOam_740bf8[2];
+extern const struct FrameData sOam_740c08[2];
+extern const struct FrameData sOam_740c18[2];
+extern const struct FrameData sOam_740c28[2];
+extern const struct FrameData sOam_740c38[2];
+extern const struct FrameData sOam_740c48[2];
+extern const struct FrameData sOam_740c58[2];
+extern const struct FrameData sOam_740c68[2];
+extern const struct FrameData sOam_740c78[2];
+extern const struct FrameData sOam_740c88[2];
+extern const struct FrameData sOam_740c98[2];
+extern const struct FrameData sOam_740ca8[2];
+extern const struct FrameData sOam_740cb8[2];
+extern const struct FrameData sOam_740cc8[2];
+extern const struct FrameData sOam_740cd8[2];
+extern const struct FrameData sOam_740ce8[2];
+extern const struct FrameData sOam_740cf8[2];
+
+extern const u16 sFileSelectPal_740d08[16 * PAL_ROW];
+
 extern const u16 sFileSelectText_Japanese_MenuOptions[];
 extern const u16 sFileSelectText_Japanese_FileOptions[];
 extern const u16 sFileSelectText_Japanese_CopyPrompt[];
@@ -164,5 +258,11 @@ extern const u16 sMiscText_Spanish_EraseDataLine2[];
 extern const u16 sMiscText_Spanish_EraseDataConfirmLine1[];
 extern const u16 sMiscText_Spanish_EraseDataConfirmLine2[];
 extern const u16 sMiscText_Spanish_ContinueStartOver[];
+
+extern const u32 sFileSelectGfx_742fb4[4171];
+
+extern const u32 sFileSelectTilemap_7470e0[368];
+
+extern const u16 sFileSelectPal_7476a0[16 * PAL_ROW];
 
 #endif /* FILE_SELECT_DATA_H */

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "gba.h"
 #include "structs/menus/erase_sram.h"
+#include "structs/menus/file_select.h"
 #include "structs/menus/pause_screen.h"
 #include "structs/menus/title_screen.h"
 #include "structs/sa_x_close_up.h"
@@ -26,6 +27,7 @@ union NonGameplayRam {
     struct SaXCloseUpData saXCloseUp;
     struct CutsceneData cutscene;
     struct EndingData ending;
+    struct FileSelectData fileSelect;
     struct GameOverData gameOver;
     struct MonologueData monologue;
     struct MiscCutsceneData miscCutscene;
@@ -42,6 +44,7 @@ extern union NonGameplayRam gNonGameplayRam;
 #define SA_X_CLOSE_UP_DATA gNonGameplayRam.saXCloseUp
 #define CUTSCENE_DATA gNonGameplayRam.cutscene
 #define ENDING_DATA gNonGameplayRam.ending
+#define FILE_SELECT_DATA gNonGameplayRam.fileSelect
 #define GAME_OVER_DATA gNonGameplayRam.gameOver
 #define MONOLOGUE_DATA gNonGameplayRam.monologue
 #define MISC_CUTSCENE_DATA gNonGameplayRam.miscCutscene
@@ -303,5 +306,25 @@ struct EventBasedEffectInfo {
 };
 
 extern struct EventBasedEffectInfo gEventBasedEffectInfo;
+
+struct SaveFileInfo {
+    boolu8 exists;
+    boolu8 corruptionFlag;
+    u8 currentArea;
+    u8 currentEvent;
+    u16 currentEnergy;
+    u16 maxEnergy;
+    u16 currentMissiles;
+    u16 maxMissiles;
+    u8 unk_C;
+    u8 igtHours;
+    u8 igtMinutes;
+    u8 unk_F;
+    bools8 completedGame;
+    bools8 introPlayed;
+    u8 unk_12[2];
+};
+
+extern struct SaveFileInfo gSaveFilesInfo[3];
 
 #endif /* GLOBALS_H */
