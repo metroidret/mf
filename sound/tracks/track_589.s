@@ -966,7 +966,7 @@ track_589:
 	.byte 0
 	.byte 254
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_589_0
 	.word track_589_1
 	.word track_589_2

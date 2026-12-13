@@ -1057,7 +1057,7 @@ track_92:
 	.byte 92
 	.byte 130
 	.byte 128
-	.word 0x80a64c0
+	.word voicegroup013
 	.word track_92_0
 	.word track_92_1
 	.word track_92_2

@@ -277,7 +277,7 @@ track_677:
 	.byte 0
 	.byte 255
 	.byte 0
-	.word 0x80a838c
+	.word voicegroup034
 	.word track_677_0
 	.word track_677_1
 

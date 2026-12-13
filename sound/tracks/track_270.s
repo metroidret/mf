@@ -537,7 +537,7 @@ track_270:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a71ec
+	.word voicegroup020
 	.word track_270_0
 	.word track_270_1
 	.word track_270_2

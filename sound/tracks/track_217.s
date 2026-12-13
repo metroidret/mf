@@ -47,7 +47,7 @@ track_217:
 	.byte 0
 	.byte 197
 	.byte 0
-	.word 0x80a6af0
+	.word voicegroup018
 	.word track_217_0
 	.word track_217_1
 

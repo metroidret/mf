@@ -19,7 +19,7 @@ track_310:
 	.byte 0
 	.byte 198
 	.byte 0
-	.word 0x80a82f0
+	.word voicegroup033
 	.word track_310_0
 
 .align 2

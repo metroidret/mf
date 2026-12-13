@@ -44,7 +44,7 @@ track_606:
 	.byte 0
 	.byte 185
 	.byte 0
-	.word 0x80a7654
+	.word voicegroup022
 	.word track_606_0
 	.word track_606_1
 

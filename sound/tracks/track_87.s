@@ -867,7 +867,7 @@ track_87:
 	.byte 87
 	.byte 130
 	.byte 128
-	.word 0x80a64c0
+	.word voicegroup013
 	.word track_87_0
 	.word track_87_1
 	.word track_87_2

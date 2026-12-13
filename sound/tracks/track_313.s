@@ -180,7 +180,7 @@ track_313:
 	.byte 0
 	.byte 221
 	.byte 0
-	.word 0x80a82f0
+	.word voicegroup033
 	.word track_313_0
 	.word track_313_1
 	.word track_313_2

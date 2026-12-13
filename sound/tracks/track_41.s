@@ -23,7 +23,7 @@ track_41:
 	.byte 41
 	.byte 130
 	.byte 128
-	.word 0x80a59e0
+	.word voicegroup001
 	.word track_41_0
 
 .align 2

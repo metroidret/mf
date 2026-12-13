@@ -51,7 +51,7 @@ track_488:
 	.byte 0
 	.byte 225
 	.byte 0
-	.word 0x80a808c
+	.word voicegroup030
 	.word track_488_0
 	.word track_488_1
 	.word track_488_2

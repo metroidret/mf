@@ -154,7 +154,7 @@ track_622:
 	.byte 0
 	.byte 222
 	.byte 0
-	.word 0x80a7aa4
+	.word voicegroup025
 	.word track_622_0
 	.word track_622_1
 	.word track_622_2

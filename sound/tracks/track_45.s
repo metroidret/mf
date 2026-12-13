@@ -969,7 +969,7 @@ track_45:
 	.byte 45
 	.byte 130
 	.byte 128
-	.word 0x80a62f8
+	.word voicegroup012
 	.word track_45_0
 	.word track_45_1
 	.word track_45_2

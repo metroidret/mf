@@ -3383,7 +3383,7 @@ track_56:
 	.byte 56
 	.byte 130
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_56_0
 	.word track_56_1
 	.word track_56_2

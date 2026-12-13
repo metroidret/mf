@@ -27,7 +27,7 @@ track_98:
 	.byte 98
 	.byte 130
 	.byte 128
-	.word 0x80a5d94
+	.word voicegroup006
 	.word track_98_0
 
 .align 2

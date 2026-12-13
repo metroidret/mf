@@ -536,7 +536,12 @@ SECTIONS {
         src/data/generic_data.o(.rodata);
         src/data/audio.o(.rodata);
 
+        sound/voice_groups.o(.rodata);
+        sound/keysplit_tables.o(.rodata);
+        sound/programmable_wave_data.o(.rodata);
+
         src/data/music_track_data.o(.rodata);
+
         sound/sound_entries.o(.rodata);
         sound/tracks/null_track.o(.rodata);
         sound/direct_sound_data.o(.rodata);

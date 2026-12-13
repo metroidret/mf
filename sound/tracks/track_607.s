@@ -34,7 +34,7 @@ track_607:
 	.byte 0
 	.byte 185
 	.byte 0
-	.word 0x80a7654
+	.word voicegroup022
 	.word track_607_0
 
 .align 2

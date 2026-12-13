@@ -41,7 +41,7 @@ track_168:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a8008
+	.word voicegroup029
 	.word track_168_0
 
 .align 2

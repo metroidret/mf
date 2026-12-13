@@ -4117,7 +4117,7 @@ track_10:
 	.byte 10
 	.byte 130
 	.byte 128
-	.word 0x80a5d94
+	.word voicegroup006
 	.word track_10_0
 	.word track_10_1
 	.word track_10_2

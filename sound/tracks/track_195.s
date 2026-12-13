@@ -21,7 +21,7 @@ track_195:
 	.byte 0
 	.byte 170
 	.byte 0
-	.word 0x80a74c8
+	.word voicegroup021
 	.word track_195_0
 
 .align 2

@@ -39,7 +39,7 @@ track_208:
 	.byte 0
 	.byte 197
 	.byte 0
-	.word 0x80a6af0
+	.word voicegroup018
 	.word track_208_0
 	.word track_208_1
 

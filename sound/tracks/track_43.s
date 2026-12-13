@@ -1695,7 +1695,7 @@ track_43:
 	.byte 43
 	.byte 130
 	.byte 128
-	.word 0x80a5e3c
+	.word voicegroup007
 	.word track_43_0
 	.word track_43_1
 	.word track_43_2

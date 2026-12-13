@@ -276,7 +276,7 @@ track_302:
 	.byte 0
 	.byte 254
 	.byte 0
-	.word 0x80a71ec
+	.word voicegroup020
 	.word track_302_0
 	.word track_302_1
 	.word track_302_2

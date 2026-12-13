@@ -33,7 +33,7 @@ track_661:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a7e10
+	.word voicegroup027
 	.word track_661_0
 
 .align 2

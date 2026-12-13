@@ -156,7 +156,7 @@ track_631:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a7aa4
+	.word voicegroup025
 	.word track_631_0
 	.word track_631_1
 	.word track_631_2

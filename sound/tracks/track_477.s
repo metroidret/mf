@@ -58,7 +58,7 @@ track_477:
 	.byte 0
 	.byte 254
 	.byte 0
-	.word 0x80a81e8
+	.word voicegroup031
 	.word track_477_0
 	.word track_477_1
 

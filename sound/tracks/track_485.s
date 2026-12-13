@@ -127,7 +127,7 @@ track_485:
 	.byte 0
 	.byte 224
 	.byte 0
-	.word 0x80a81e8
+	.word voicegroup031
 	.word track_485_0
 	.word track_485_1
 

@@ -63,7 +63,7 @@ track_108:
 	.byte 0
 	.byte 228
 	.byte 0
-	.word 0x80a682c
+	.word voicegroup017
 	.word track_108_0
 	.word track_108_1
 

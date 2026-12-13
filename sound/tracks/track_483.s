@@ -177,7 +177,7 @@ track_483:
 	.byte 0
 	.byte 220
 	.byte 0
-	.word 0x80a81e8
+	.word voicegroup031
 	.word track_483_0
 	.word track_483_1
 	.word track_483_2

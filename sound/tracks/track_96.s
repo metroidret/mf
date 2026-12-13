@@ -610,7 +610,7 @@ track_96:
 	.byte 96
 	.byte 130
 	.byte 128
-	.word 0x80a6628
+	.word voicegroup015
 	.word track_96_0
 	.word track_96_1
 	.word track_96_2

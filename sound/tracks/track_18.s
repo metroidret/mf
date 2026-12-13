@@ -22,7 +22,7 @@ track_18:
 	.byte 18
 	.byte 130
 	.byte 128
-	.word 0x80a5f68
+	.word voicegroup008
 	.word track_18_0
 
 .align 2

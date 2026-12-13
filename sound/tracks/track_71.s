@@ -23,7 +23,7 @@ track_71:
 	.byte 71
 	.byte 130
 	.byte 128
-	.word 0x80a5d94
+	.word voicegroup006
 	.word track_71_0
 
 .align 2

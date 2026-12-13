@@ -54,7 +54,7 @@ track_519:
 	.byte 0
 	.byte 251
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_519_0
 	.word track_519_1
 	.word track_519_2

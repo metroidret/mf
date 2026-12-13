@@ -112,7 +112,7 @@ track_269:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a71ec
+	.word voicegroup020
 	.word track_269_0
 	.word track_269_1
 	.word track_269_2

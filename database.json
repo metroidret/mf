@@ -1,13 +1,5 @@
 [
   {
-    "path": "Blob_a5710_a8cdc.bin",
-    "count": "0x35CC",
-    "addr": {
-      "us": "0xA5710"
-    },
-    "size": 1
-  },
-  {
     "path": "direct_sound_samples/080aa488.bin",
     "dir": "sound",
     "count": "0x3C1",
@@ -28955,7 +28947,7 @@
   },
   {
     "path": "Blob_73cfac_740f08.bin",
-    "count": "3F5C",
+    "count": "0x3F5C",
     "addr": {
       "us": "0x73CFAC"
     },

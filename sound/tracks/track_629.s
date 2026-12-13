@@ -44,7 +44,7 @@ track_629:
 	.byte 0
 	.byte 182
 	.byte 0
-	.word 0x80a7aa4
+	.word voicegroup025
 	.word track_629_0
 	.word track_629_1
 

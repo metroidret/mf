@@ -47,7 +47,7 @@ track_210:
 	.byte 0
 	.byte 170
 	.byte 0
-	.word 0x80a6af0
+	.word voicegroup018
 	.word track_210_0
 
 .align 2

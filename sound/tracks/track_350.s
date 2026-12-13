@@ -29,7 +29,7 @@ track_350:
 	.byte 0
 	.byte 166
 	.byte 0
-	.word 0x80a6d54
+	.word voicegroup019
 	.word track_350_0
 
 .align 2

@@ -155,7 +155,7 @@ track_318:
 	.byte 0
 	.byte 197
 	.byte 0
-	.word 0x80a82f0
+	.word voicegroup033
 	.word track_318_0
 	.word track_318_1
 	.word track_318_2

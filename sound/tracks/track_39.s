@@ -1418,7 +1418,7 @@ track_39:
 	.byte 39
 	.byte 130
 	.byte 128
-	.word 0x80a64c0
+	.word voicegroup013
 	.word track_39_0
 	.word track_39_1
 	.word track_39_2

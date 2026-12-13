@@ -20,7 +20,7 @@ track_456:
 	.byte 0
 	.byte 163
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_456_0
 
 .align 2

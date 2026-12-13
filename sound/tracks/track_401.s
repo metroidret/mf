@@ -89,7 +89,7 @@ track_401:
 	.byte 0
 	.byte 141
 	.byte 0
-	.word 0x80a6d54
+	.word voicegroup019
 	.word track_401_0
 
 .align 2

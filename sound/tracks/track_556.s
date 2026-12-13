@@ -181,7 +181,7 @@ track_556:
 	.byte 0
 	.byte 129
 	.byte 0
-	.word 0x80a7798
+	.word voicegroup024
 	.word track_556_0
 	.word track_556_1
 	.word track_556_2

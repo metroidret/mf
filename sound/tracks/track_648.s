@@ -264,7 +264,7 @@ track_648:
 	.byte 0
 	.byte 129
 	.byte 0
-	.word 0x80a7e10
+	.word voicegroup027
 	.word track_648_0
 	.word track_648_1
 	.word track_648_2

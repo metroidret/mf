@@ -54,7 +54,7 @@ track_141:
 	.byte 0
 	.byte 129
 	.byte 128
-	.word 0x80a682c
+	.word voicegroup017
 	.word track_141_0
 
 .align 2

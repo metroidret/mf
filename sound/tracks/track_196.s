@@ -33,7 +33,7 @@ track_196:
 	.byte 0
 	.byte 200
 	.byte 0
-	.word 0x80a74c8
+	.word voicegroup021
 	.word track_196_0
 	.word track_196_1
 

@@ -32,7 +32,7 @@ track_257:
 	.byte 0
 	.byte 251
 	.byte 0
-	.word 0x80a71ec
+	.word voicegroup020
 	.word track_257_0
 	.word track_257_1
 

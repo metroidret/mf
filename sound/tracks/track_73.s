@@ -420,7 +420,7 @@ track_73:
 	.byte 73
 	.byte 130
 	.byte 128
-	.word 0x80a6628
+	.word voicegroup015
 	.word track_73_0
 	.word track_73_1
 	.word track_73_2

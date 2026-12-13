@@ -2253,7 +2253,7 @@ track_67:
 	.byte 67
 	.byte 130
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_67_0
 	.word track_67_1
 	.word track_67_2

@@ -23,7 +23,7 @@ track_19:
 	.byte 19
 	.byte 130
 	.byte 128
-	.word 0x80a5f68
+	.word voicegroup008
 	.word track_19_0
 
 .align 2

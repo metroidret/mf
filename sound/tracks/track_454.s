@@ -18,7 +18,7 @@ track_454:
 	.byte 0
 	.byte 168
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_454_0
 
 .align 2

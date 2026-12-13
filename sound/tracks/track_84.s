@@ -24,7 +24,7 @@ track_84:
 	.byte 84
 	.byte 130
 	.byte 128
-	.word 0x80a62f8
+	.word voicegroup012
 	.word track_84_0
 
 .align 2

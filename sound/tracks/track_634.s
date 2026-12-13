@@ -20,7 +20,7 @@ track_634:
 	.byte 0
 	.byte 180
 	.byte 0
-	.word 0x80a7aa4
+	.word voicegroup025
 	.word track_634_0
 
 .align 2

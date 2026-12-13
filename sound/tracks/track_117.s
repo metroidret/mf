@@ -29,7 +29,7 @@ track_117:
 	.byte 0
 	.byte 162
 	.byte 0
-	.word 0x80a682c
+	.word voicegroup017
 	.word track_117_0
 	.word track_117_1
 

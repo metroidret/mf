@@ -81,7 +81,7 @@ track_486:
 	.byte 0
 	.byte 225
 	.byte 0
-	.word 0x80a81e8
+	.word voicegroup031
 	.word track_486_0
 	.word track_486_1
 

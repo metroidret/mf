@@ -2236,7 +2236,7 @@ track_6:
 	.byte 6
 	.byte 130
 	.byte 128
-	.word 0x80a5b3c
+	.word voicegroup002
 	.word track_6_0
 	.word track_6_1
 	.word track_6_2

@@ -2897,7 +2897,7 @@ track_7:
 	.byte 7
 	.byte 130
 	.byte 128
-	.word 0x80a5bd8
+	.word voicegroup003
 	.word track_7_0
 	.word track_7_1
 	.word track_7_2

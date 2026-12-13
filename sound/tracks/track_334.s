@@ -47,7 +47,7 @@ track_334:
 	.byte 0
 	.byte 172
 	.byte 0
-	.word 0x80a6d54
+	.word voicegroup019
 	.word track_334_0
 
 .align 2

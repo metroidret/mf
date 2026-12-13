@@ -271,7 +271,7 @@ track_569:
 	.byte 0
 	.byte 195
 	.byte 0
-	.word 0x80a7798
+	.word voicegroup024
 	.word track_569_0
 	.word track_569_1
 	.word track_569_2

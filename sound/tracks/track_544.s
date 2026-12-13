@@ -19,7 +19,7 @@ track_544:
 	.byte 0
 	.byte 227
 	.byte 0
-	.word 0x80a826c
+	.word voicegroup032
 	.word track_544_0
 
 .align 2

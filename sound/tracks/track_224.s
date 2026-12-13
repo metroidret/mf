@@ -172,7 +172,7 @@ track_224:
 	.byte 0
 	.byte 253
 	.byte 0
-	.word 0x80a6af0
+	.word voicegroup018
 	.word track_224_0
 
 .align 2

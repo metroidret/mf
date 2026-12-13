@@ -182,7 +182,7 @@ track_684:
 	.byte 0
 	.byte 183
 	.byte 0
-	.word 0x80a838c
+	.word voicegroup034
 	.word track_684_0
 
 .align 2

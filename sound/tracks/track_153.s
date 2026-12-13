@@ -382,7 +382,7 @@ track_153:
 	.byte 0
 	.byte 228
 	.byte 0
-	.word 0x80a682c
+	.word voicegroup017
 	.word track_153_0
 	.word track_153_1
 

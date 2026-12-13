@@ -97,7 +97,7 @@ track_603:
 	.byte 0
 	.byte 180
 	.byte 0
-	.word 0x80a7654
+	.word voicegroup022
 	.word track_603_0
 	.word track_603_1
 

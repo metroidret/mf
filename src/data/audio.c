@@ -142,5 +142,3 @@ const MusicFunc_T sMusicCommandFunctionPointers[30] = {
     [XCMD - FINE] = AudioCommand_ExtendCommand,
     [EOT - FINE] = AudioCommand_EndOfTie
 };
-
-static const u8 sBlob_a5710_a8cdc[] = INCBIN_U8("data/Blob_a5710_a8cdc.bin");

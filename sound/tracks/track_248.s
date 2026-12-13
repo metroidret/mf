@@ -19,7 +19,7 @@ track_248:
 	.byte 0
 	.byte 188
 	.byte 0
-	.word 0x80a6af0
+	.word voicegroup018
 	.word track_248_0
 
 .align 2

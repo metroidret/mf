@@ -63,7 +63,7 @@ track_517:
 	.byte 0
 	.byte 251
 	.byte 128
-	.word 0x80a8554
+	.word voicegroup035
 	.word track_517_0
 	.word track_517_1
 	.word track_517_2

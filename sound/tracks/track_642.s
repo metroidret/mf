@@ -86,7 +86,7 @@ track_642:
 	.byte 0
 	.byte 180
 	.byte 0
-	.word 0x80a7d14
+	.word voicegroup026
 	.word track_642_0
 	.word track_642_1
 
