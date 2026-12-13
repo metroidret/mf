@@ -16,7 +16,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AA488.bin",
+    "path": "direct_sound_samples/080aa488.bin",
     "dir": "sound",
     "count": "0x3C1",
     "addr": {
@@ -25,7 +25,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AA84C.bin",
+    "path": "direct_sound_samples/080aa84c.bin",
     "dir": "sound",
     "count": "0x163",
     "addr": {
@@ -34,7 +34,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AA9B0.bin",
+    "path": "direct_sound_samples/080aa9b0.bin",
     "dir": "sound",
     "count": "0x879",
     "addr": {
@@ -43,7 +43,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AB22C.bin",
+    "path": "direct_sound_samples/080ab22c.bin",
     "dir": "sound",
     "count": "0x81E",
     "addr": {
@@ -52,7 +52,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080ABA4C.bin",
+    "path": "direct_sound_samples/080aba4c.bin",
     "dir": "sound",
     "count": "0x8F4",
     "addr": {
@@ -61,7 +61,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AC340.bin",
+    "path": "direct_sound_samples/080ac340.bin",
     "dir": "sound",
     "count": "0x6D7",
     "addr": {
@@ -70,7 +70,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080ACA18.bin",
+    "path": "direct_sound_samples/080aca18.bin",
     "dir": "sound",
     "count": "0xD6A",
     "addr": {
@@ -79,7 +79,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AD784.bin",
+    "path": "direct_sound_samples/080ad784.bin",
     "dir": "sound",
     "count": "0xBCD",
     "addr": {
@@ -88,7 +88,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AE354.bin",
+    "path": "direct_sound_samples/080ae354.bin",
     "dir": "sound",
     "count": "0x879",
     "addr": {
@@ -97,7 +97,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AEBD0.bin",
+    "path": "direct_sound_samples/080aebd0.bin",
     "dir": "sound",
     "count": "0x23F",
     "addr": {
@@ -106,7 +106,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AEE10.bin",
+    "path": "direct_sound_samples/080aee10.bin",
     "dir": "sound",
     "count": "0x8A8",
     "addr": {
@@ -115,7 +115,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AF6B8.bin",
+    "path": "direct_sound_samples/080af6b8.bin",
     "dir": "sound",
     "count": "0x815",
     "addr": {
@@ -124,7 +124,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080AFED0.bin",
+    "path": "direct_sound_samples/080afed0.bin",
     "dir": "sound",
     "count": "0x43D",
     "addr": {
@@ -133,7 +133,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B0310.bin",
+    "path": "direct_sound_samples/080b0310.bin",
     "dir": "sound",
     "count": "0xB3F",
     "addr": {
@@ -142,7 +142,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B0E50.bin",
+    "path": "direct_sound_samples/080b0e50.bin",
     "dir": "sound",
     "count": "0x22F8",
     "addr": {
@@ -151,7 +151,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B3148.bin",
+    "path": "direct_sound_samples/080b3148.bin",
     "dir": "sound",
     "count": "0x7C8",
     "addr": {
@@ -160,7 +160,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B3910.bin",
+    "path": "direct_sound_samples/080b3910.bin",
     "dir": "sound",
     "count": "0xC10",
     "addr": {
@@ -169,7 +169,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B4520.bin",
+    "path": "direct_sound_samples/080b4520.bin",
     "dir": "sound",
     "count": "0xCAD",
     "addr": {
@@ -178,7 +178,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B51D0.bin",
+    "path": "direct_sound_samples/080b51d0.bin",
     "dir": "sound",
     "count": "0x580",
     "addr": {
@@ -187,7 +187,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B5750.bin",
+    "path": "direct_sound_samples/080b5750.bin",
     "dir": "sound",
     "count": "0x477",
     "addr": {
@@ -196,7 +196,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B5BC8.bin",
+    "path": "direct_sound_samples/080b5bc8.bin",
     "dir": "sound",
     "count": "0x4DB",
     "addr": {
@@ -205,7 +205,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B60A4.bin",
+    "path": "direct_sound_samples/080b60a4.bin",
     "dir": "sound",
     "count": "0x9DF",
     "addr": {
@@ -214,7 +214,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B6A84.bin",
+    "path": "direct_sound_samples/080b6a84.bin",
     "dir": "sound",
     "count": "0x5D0",
     "addr": {
@@ -223,7 +223,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B7054.bin",
+    "path": "direct_sound_samples/080b7054.bin",
     "dir": "sound",
     "count": "0x568",
     "addr": {
@@ -232,7 +232,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B75BC.bin",
+    "path": "direct_sound_samples/080b75bc.bin",
     "dir": "sound",
     "count": "0x455",
     "addr": {
@@ -241,7 +241,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B7A14.bin",
+    "path": "direct_sound_samples/080b7a14.bin",
     "dir": "sound",
     "count": "0x9AC",
     "addr": {
@@ -250,7 +250,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B83C0.bin",
+    "path": "direct_sound_samples/080b83c0.bin",
     "dir": "sound",
     "count": "0x7C8",
     "addr": {
@@ -259,7 +259,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080B8B88.bin",
+    "path": "direct_sound_samples/080b8b88.bin",
     "dir": "sound",
     "count": "0x1738",
     "addr": {
@@ -268,7 +268,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BA2C0.bin",
+    "path": "direct_sound_samples/080ba2c0.bin",
     "dir": "sound",
     "count": "0x6A1",
     "addr": {
@@ -277,7 +277,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BA964.bin",
+    "path": "direct_sound_samples/080ba964.bin",
     "dir": "sound",
     "count": "0x1214",
     "addr": {
@@ -286,7 +286,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BBB78.bin",
+    "path": "direct_sound_samples/080bbb78.bin",
     "dir": "sound",
     "count": "0x1637",
     "addr": {
@@ -295,7 +295,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BD1B0.bin",
+    "path": "direct_sound_samples/080bd1b0.bin",
     "dir": "sound",
     "count": "0x997",
     "addr": {
@@ -304,7 +304,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BDB48.bin",
+    "path": "direct_sound_samples/080bdb48.bin",
     "dir": "sound",
     "count": "0xA6D",
     "addr": {
@@ -313,7 +313,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BE5B8.bin",
+    "path": "direct_sound_samples/080be5b8.bin",
     "dir": "sound",
     "count": "0x11D1",
     "addr": {
@@ -322,7 +322,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080BF78C.bin",
+    "path": "direct_sound_samples/080bf78c.bin",
     "dir": "sound",
     "count": "0x8DEF",
     "addr": {
@@ -331,7 +331,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080C857C.bin",
+    "path": "direct_sound_samples/080c857c.bin",
     "dir": "sound",
     "count": "0xD09",
     "addr": {
@@ -340,7 +340,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080C9288.bin",
+    "path": "direct_sound_samples/080c9288.bin",
     "dir": "sound",
     "count": "0x959",
     "addr": {
@@ -349,7 +349,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080C9BE4.bin",
+    "path": "direct_sound_samples/080c9be4.bin",
     "dir": "sound",
     "count": "0x4D5",
     "addr": {
@@ -358,7 +358,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080CA0BC.bin",
+    "path": "direct_sound_samples/080ca0bc.bin",
     "dir": "sound",
     "count": "0xBEE",
     "addr": {
@@ -367,7 +367,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080CACAC.bin",
+    "path": "direct_sound_samples/080cacac.bin",
     "dir": "sound",
     "count": "0x20F0",
     "addr": {
@@ -376,7 +376,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080CCD9C.bin",
+    "path": "direct_sound_samples/080ccd9c.bin",
     "dir": "sound",
     "count": "0x209D",
     "addr": {
@@ -385,7 +385,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080CEE3C.bin",
+    "path": "direct_sound_samples/080cee3c.bin",
     "dir": "sound",
     "count": "0x301",
     "addr": {
@@ -394,7 +394,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080CF140.bin",
+    "path": "direct_sound_samples/080cf140.bin",
     "dir": "sound",
     "count": "0x1475",
     "addr": {
@@ -403,7 +403,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D05B8.bin",
+    "path": "direct_sound_samples/080d05b8.bin",
     "dir": "sound",
     "count": "0x63A",
     "addr": {
@@ -412,7 +412,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D0BF4.bin",
+    "path": "direct_sound_samples/080d0bf4.bin",
     "dir": "sound",
     "count": "0x81F",
     "addr": {
@@ -421,7 +421,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D1414.bin",
+    "path": "direct_sound_samples/080d1414.bin",
     "dir": "sound",
     "count": "0x89D",
     "addr": {
@@ -430,7 +430,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D1CB4.bin",
+    "path": "direct_sound_samples/080d1cb4.bin",
     "dir": "sound",
     "count": "0x266",
     "addr": {
@@ -439,7 +439,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D1F1C.bin",
+    "path": "direct_sound_samples/080d1f1c.bin",
     "dir": "sound",
     "count": "0xA07",
     "addr": {
@@ -448,7 +448,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D2924.bin",
+    "path": "direct_sound_samples/080d2924.bin",
     "dir": "sound",
     "count": "0xC74",
     "addr": {
@@ -457,7 +457,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D3598.bin",
+    "path": "direct_sound_samples/080d3598.bin",
     "dir": "sound",
     "count": "0xF9",
     "addr": {
@@ -466,7 +466,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D3694.bin",
+    "path": "direct_sound_samples/080d3694.bin",
     "dir": "sound",
     "count": "0xB6F",
     "addr": {
@@ -475,7 +475,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D4204.bin",
+    "path": "direct_sound_samples/080d4204.bin",
     "dir": "sound",
     "count": "0x485",
     "addr": {
@@ -484,7 +484,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D468C.bin",
+    "path": "direct_sound_samples/080d468c.bin",
     "dir": "sound",
     "count": "0x625",
     "addr": {
@@ -493,7 +493,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D4CB4.bin",
+    "path": "direct_sound_samples/080d4cb4.bin",
     "dir": "sound",
     "count": "0x64E",
     "addr": {
@@ -502,7 +502,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D5304.bin",
+    "path": "direct_sound_samples/080d5304.bin",
     "dir": "sound",
     "count": "0x2C9",
     "addr": {
@@ -511,7 +511,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D55D0.bin",
+    "path": "direct_sound_samples/080d55d0.bin",
     "dir": "sound",
     "count": "0x46F",
     "addr": {
@@ -520,7 +520,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D5A40.bin",
+    "path": "direct_sound_samples/080d5a40.bin",
     "dir": "sound",
     "count": "0x177",
     "addr": {
@@ -529,7 +529,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D5BB8.bin",
+    "path": "direct_sound_samples/080d5bb8.bin",
     "dir": "sound",
     "count": "0x2A3",
     "addr": {
@@ -538,7 +538,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D5E5C.bin",
+    "path": "direct_sound_samples/080d5e5c.bin",
     "dir": "sound",
     "count": "0x6F",
     "addr": {
@@ -547,7 +547,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D5ECC.bin",
+    "path": "direct_sound_samples/080d5ecc.bin",
     "dir": "sound",
     "count": "0x14FA",
     "addr": {
@@ -556,7 +556,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D73C8.bin",
+    "path": "direct_sound_samples/080d73c8.bin",
     "dir": "sound",
     "count": "0x2B3",
     "addr": {
@@ -565,7 +565,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D767C.bin",
+    "path": "direct_sound_samples/080d767c.bin",
     "dir": "sound",
     "count": "0xEAC",
     "addr": {
@@ -574,7 +574,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080D8528.bin",
+    "path": "direct_sound_samples/080d8528.bin",
     "dir": "sound",
     "count": "0x26C2",
     "addr": {
@@ -583,7 +583,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080DABEC.bin",
+    "path": "direct_sound_samples/080dabec.bin",
     "dir": "sound",
     "count": "0x1F8E",
     "addr": {
@@ -592,7 +592,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080DCB7C.bin",
+    "path": "direct_sound_samples/080dcb7c.bin",
     "dir": "sound",
     "count": "0x5230",
     "addr": {
@@ -601,7 +601,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080E1DAC.bin",
+    "path": "direct_sound_samples/080e1dac.bin",
     "dir": "sound",
     "count": "0x2800",
     "addr": {
@@ -610,7 +610,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080E45AC.bin",
+    "path": "direct_sound_samples/080e45ac.bin",
     "dir": "sound",
     "count": "0x2A0D",
     "addr": {
@@ -619,7 +619,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080E6FBC.bin",
+    "path": "direct_sound_samples/080e6fbc.bin",
     "dir": "sound",
     "count": "0x8C2",
     "addr": {
@@ -628,7 +628,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080E7880.bin",
+    "path": "direct_sound_samples/080e7880.bin",
     "dir": "sound",
     "count": "0xC68",
     "addr": {
@@ -637,7 +637,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080E84E8.bin",
+    "path": "direct_sound_samples/080e84e8.bin",
     "dir": "sound",
     "count": "0x1F4C",
     "addr": {
@@ -646,7 +646,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EA434.bin",
+    "path": "direct_sound_samples/080ea434.bin",
     "dir": "sound",
     "count": "0x318",
     "addr": {
@@ -655,7 +655,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EA74C.bin",
+    "path": "direct_sound_samples/080ea74c.bin",
     "dir": "sound",
     "count": "0x6A8",
     "addr": {
@@ -664,7 +664,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EADF4.bin",
+    "path": "direct_sound_samples/080eadf4.bin",
     "dir": "sound",
     "count": "0x1107",
     "addr": {
@@ -673,7 +673,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EBEFC.bin",
+    "path": "direct_sound_samples/080ebefc.bin",
     "dir": "sound",
     "count": "0x177D",
     "addr": {
@@ -682,7 +682,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080ED67C.bin",
+    "path": "direct_sound_samples/080ed67c.bin",
     "dir": "sound",
     "count": "0x4D5",
     "addr": {
@@ -691,7 +691,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EDB54.bin",
+    "path": "direct_sound_samples/080edb54.bin",
     "dir": "sound",
     "count": "0x9BD",
     "addr": {
@@ -700,7 +700,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EE514.bin",
+    "path": "direct_sound_samples/080ee514.bin",
     "dir": "sound",
     "count": "0xB16",
     "addr": {
@@ -709,7 +709,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EF02C.bin",
+    "path": "direct_sound_samples/080ef02c.bin",
     "dir": "sound",
     "count": "0x633",
     "addr": {
@@ -718,7 +718,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080EF660.bin",
+    "path": "direct_sound_samples/080ef660.bin",
     "dir": "sound",
     "count": "0x164E",
     "addr": {
@@ -727,7 +727,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F0CB0.bin",
+    "path": "direct_sound_samples/080f0cb0.bin",
     "dir": "sound",
     "count": "0x2616",
     "addr": {
@@ -736,7 +736,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F32C8.bin",
+    "path": "direct_sound_samples/080f32c8.bin",
     "dir": "sound",
     "count": "0x834",
     "addr": {
@@ -745,7 +745,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F3AFC.bin",
+    "path": "direct_sound_samples/080f3afc.bin",
     "dir": "sound",
     "count": "0xA49",
     "addr": {
@@ -754,7 +754,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F4548.bin",
+    "path": "direct_sound_samples/080f4548.bin",
     "dir": "sound",
     "count": "0x1A37",
     "addr": {
@@ -763,7 +763,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F5F80.bin",
+    "path": "direct_sound_samples/080f5f80.bin",
     "dir": "sound",
     "count": "0x1070",
     "addr": {
@@ -772,7 +772,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F6FF0.bin",
+    "path": "direct_sound_samples/080f6ff0.bin",
     "dir": "sound",
     "count": "0x9ED",
     "addr": {
@@ -781,7 +781,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F79E0.bin",
+    "path": "direct_sound_samples/080f79e0.bin",
     "dir": "sound",
     "count": "0x2046",
     "addr": {
@@ -790,7 +790,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/080F9A28.bin",
+    "path": "direct_sound_samples/080f9a28.bin",
     "dir": "sound",
     "count": "0x20318",
     "addr": {
@@ -799,7 +799,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08119D40.bin",
+    "path": "direct_sound_samples/08119d40.bin",
     "dir": "sound",
     "count": "0x644",
     "addr": {
@@ -808,7 +808,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811A384.bin",
+    "path": "direct_sound_samples/0811a384.bin",
     "dir": "sound",
     "count": "0x130",
     "addr": {
@@ -817,7 +817,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811A4B4.bin",
+    "path": "direct_sound_samples/0811a4b4.bin",
     "dir": "sound",
     "count": "0x202",
     "addr": {
@@ -826,7 +826,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811A6B8.bin",
+    "path": "direct_sound_samples/0811a6b8.bin",
     "dir": "sound",
     "count": "0x4E0",
     "addr": {
@@ -835,7 +835,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811AB98.bin",
+    "path": "direct_sound_samples/0811ab98.bin",
     "dir": "sound",
     "count": "0x118",
     "addr": {
@@ -844,7 +844,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811ACB0.bin",
+    "path": "direct_sound_samples/0811acb0.bin",
     "dir": "sound",
     "count": "0x1AB",
     "addr": {
@@ -853,7 +853,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811AE5C.bin",
+    "path": "direct_sound_samples/0811ae5c.bin",
     "dir": "sound",
     "count": "0x2C7",
     "addr": {
@@ -862,7 +862,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811B124.bin",
+    "path": "direct_sound_samples/0811b124.bin",
     "dir": "sound",
     "count": "0x27F",
     "addr": {
@@ -871,7 +871,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811B3A4.bin",
+    "path": "direct_sound_samples/0811b3a4.bin",
     "dir": "sound",
     "count": "0x3BC",
     "addr": {
@@ -880,7 +880,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811B760.bin",
+    "path": "direct_sound_samples/0811b760.bin",
     "dir": "sound",
     "count": "0x14E",
     "addr": {
@@ -889,7 +889,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811B8B0.bin",
+    "path": "direct_sound_samples/0811b8b0.bin",
     "dir": "sound",
     "count": "0x2C1",
     "addr": {
@@ -898,7 +898,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811BB74.bin",
+    "path": "direct_sound_samples/0811bb74.bin",
     "dir": "sound",
     "count": "0x3D5",
     "addr": {
@@ -907,7 +907,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811BF4C.bin",
+    "path": "direct_sound_samples/0811bf4c.bin",
     "dir": "sound",
     "count": "0x23B",
     "addr": {
@@ -916,7 +916,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811C188.bin",
+    "path": "direct_sound_samples/0811c188.bin",
     "dir": "sound",
     "count": "0x257",
     "addr": {
@@ -925,7 +925,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811C3E0.bin",
+    "path": "direct_sound_samples/0811c3e0.bin",
     "dir": "sound",
     "count": "0x54D",
     "addr": {
@@ -934,7 +934,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811C930.bin",
+    "path": "direct_sound_samples/0811c930.bin",
     "dir": "sound",
     "count": "0x275",
     "addr": {
@@ -943,7 +943,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811CBA8.bin",
+    "path": "direct_sound_samples/0811cba8.bin",
     "dir": "sound",
     "count": "0x4EF",
     "addr": {
@@ -952,7 +952,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811D098.bin",
+    "path": "direct_sound_samples/0811d098.bin",
     "dir": "sound",
     "count": "0x8C5",
     "addr": {
@@ -961,7 +961,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811D960.bin",
+    "path": "direct_sound_samples/0811d960.bin",
     "dir": "sound",
     "count": "0x85C",
     "addr": {
@@ -970,7 +970,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811E1BC.bin",
+    "path": "direct_sound_samples/0811e1bc.bin",
     "dir": "sound",
     "count": "0x845",
     "addr": {
@@ -979,7 +979,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811EA04.bin",
+    "path": "direct_sound_samples/0811ea04.bin",
     "dir": "sound",
     "count": "0x3FD",
     "addr": {
@@ -988,7 +988,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811EE04.bin",
+    "path": "direct_sound_samples/0811ee04.bin",
     "dir": "sound",
     "count": "0x424",
     "addr": {
@@ -997,7 +997,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811F228.bin",
+    "path": "direct_sound_samples/0811f228.bin",
     "dir": "sound",
     "count": "0x640",
     "addr": {
@@ -1006,7 +1006,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811F868.bin",
+    "path": "direct_sound_samples/0811f868.bin",
     "dir": "sound",
     "count": "0x220",
     "addr": {
@@ -1015,7 +1015,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811FA88.bin",
+    "path": "direct_sound_samples/0811fa88.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1024,7 +1024,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0811FE08.bin",
+    "path": "direct_sound_samples/0811fe08.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1060,7 +1060,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08120C08.bin",
+    "path": "direct_sound_samples/08120c08.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1069,7 +1069,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08120F88.bin",
+    "path": "direct_sound_samples/08120f88.bin",
     "dir": "sound",
     "count": "0x1140",
     "addr": {
@@ -1078,7 +1078,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081220C8.bin",
+    "path": "direct_sound_samples/081220c8.bin",
     "dir": "sound",
     "count": "0x4E0",
     "addr": {
@@ -1087,7 +1087,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081225A8.bin",
+    "path": "direct_sound_samples/081225a8.bin",
     "dir": "sound",
     "count": "0xDEB",
     "addr": {
@@ -1105,7 +1105,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08123CA0.bin",
+    "path": "direct_sound_samples/08123ca0.bin",
     "dir": "sound",
     "count": "0x4E6",
     "addr": {
@@ -1123,7 +1123,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812466C.bin",
+    "path": "direct_sound_samples/0812466c.bin",
     "dir": "sound",
     "count": "0x590",
     "addr": {
@@ -1132,7 +1132,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08124BFC.bin",
+    "path": "direct_sound_samples/08124bfc.bin",
     "dir": "sound",
     "count": "0x4B4",
     "addr": {
@@ -1141,7 +1141,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081250B0.bin",
+    "path": "direct_sound_samples/081250b0.bin",
     "dir": "sound",
     "count": "0xA72",
     "addr": {
@@ -1150,7 +1150,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08125B24.bin",
+    "path": "direct_sound_samples/08125b24.bin",
     "dir": "sound",
     "count": "0xA4D",
     "addr": {
@@ -1168,7 +1168,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08126E38.bin",
+    "path": "direct_sound_samples/08126e38.bin",
     "dir": "sound",
     "count": "0xCEC",
     "addr": {
@@ -1177,7 +1177,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08127B24.bin",
+    "path": "direct_sound_samples/08127b24.bin",
     "dir": "sound",
     "count": "0xB10",
     "addr": {
@@ -1195,7 +1195,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08128C80.bin",
+    "path": "direct_sound_samples/08128c80.bin",
     "dir": "sound",
     "count": "0xC0",
     "addr": {
@@ -1204,7 +1204,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08128D40.bin",
+    "path": "direct_sound_samples/08128d40.bin",
     "dir": "sound",
     "count": "0x15E7",
     "addr": {
@@ -1213,7 +1213,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812A328.bin",
+    "path": "direct_sound_samples/0812a328.bin",
     "dir": "sound",
     "count": "0xE97",
     "addr": {
@@ -1222,7 +1222,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812B1C0.bin",
+    "path": "direct_sound_samples/0812b1c0.bin",
     "dir": "sound",
     "count": "0x451",
     "addr": {
@@ -1231,7 +1231,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812B614.bin",
+    "path": "direct_sound_samples/0812b614.bin",
     "dir": "sound",
     "count": "0x8F6",
     "addr": {
@@ -1240,7 +1240,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812BF0C.bin",
+    "path": "direct_sound_samples/0812bf0c.bin",
     "dir": "sound",
     "count": "0x5EC",
     "addr": {
@@ -1249,7 +1249,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812C4F8.bin",
+    "path": "direct_sound_samples/0812c4f8.bin",
     "dir": "sound",
     "count": "0x1DB",
     "addr": {
@@ -1258,7 +1258,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812C6D4.bin",
+    "path": "direct_sound_samples/0812c6d4.bin",
     "dir": "sound",
     "count": "0x5D3",
     "addr": {
@@ -1267,7 +1267,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812CCA8.bin",
+    "path": "direct_sound_samples/0812cca8.bin",
     "dir": "sound",
     "count": "0x16A",
     "addr": {
@@ -1276,7 +1276,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812CE14.bin",
+    "path": "direct_sound_samples/0812ce14.bin",
     "dir": "sound",
     "count": "0x430",
     "addr": {
@@ -1285,7 +1285,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812D244.bin",
+    "path": "direct_sound_samples/0812d244.bin",
     "dir": "sound",
     "count": "0x430",
     "addr": {
@@ -1294,7 +1294,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812D674.bin",
+    "path": "direct_sound_samples/0812d674.bin",
     "dir": "sound",
     "count": "0x430",
     "addr": {
@@ -1303,7 +1303,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812DAA4.bin",
+    "path": "direct_sound_samples/0812daa4.bin",
     "dir": "sound",
     "count": "0x38D",
     "addr": {
@@ -1312,7 +1312,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812DE34.bin",
+    "path": "direct_sound_samples/0812de34.bin",
     "dir": "sound",
     "count": "0x70A",
     "addr": {
@@ -1321,7 +1321,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812E540.bin",
+    "path": "direct_sound_samples/0812e540.bin",
     "dir": "sound",
     "count": "0x430",
     "addr": {
@@ -1330,7 +1330,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812E970.bin",
+    "path": "direct_sound_samples/0812e970.bin",
     "dir": "sound",
     "count": "0x7AB",
     "addr": {
@@ -1339,7 +1339,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812F11C.bin",
+    "path": "direct_sound_samples/0812f11c.bin",
     "dir": "sound",
     "count": "0x7A8",
     "addr": {
@@ -1348,7 +1348,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812F8C4.bin",
+    "path": "direct_sound_samples/0812f8c4.bin",
     "dir": "sound",
     "count": "0x517",
     "addr": {
@@ -1357,7 +1357,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0812FDDC.bin",
+    "path": "direct_sound_samples/0812fddc.bin",
     "dir": "sound",
     "count": "0x974",
     "addr": {
@@ -1384,7 +1384,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081314F8.bin",
+    "path": "direct_sound_samples/081314f8.bin",
     "dir": "sound",
     "count": "0x4EF",
     "addr": {
@@ -1393,7 +1393,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081319E8.bin",
+    "path": "direct_sound_samples/081319e8.bin",
     "dir": "sound",
     "count": "0xB10",
     "addr": {
@@ -1402,7 +1402,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081324F8.bin",
+    "path": "direct_sound_samples/081324f8.bin",
     "dir": "sound",
     "count": "0x21C0",
     "addr": {
@@ -1411,7 +1411,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081346B8.bin",
+    "path": "direct_sound_samples/081346b8.bin",
     "dir": "sound",
     "count": "0x2950",
     "addr": {
@@ -1438,7 +1438,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0813B7A8.bin",
+    "path": "direct_sound_samples/0813b7a8.bin",
     "dir": "sound",
     "count": "0x1A30",
     "addr": {
@@ -1447,7 +1447,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0813D1D8.bin",
+    "path": "direct_sound_samples/0813d1d8.bin",
     "dir": "sound",
     "count": "0x2690",
     "addr": {
@@ -1456,7 +1456,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0813F868.bin",
+    "path": "direct_sound_samples/0813f868.bin",
     "dir": "sound",
     "count": "0x220",
     "addr": {
@@ -1465,7 +1465,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0813FA88.bin",
+    "path": "direct_sound_samples/0813fa88.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1474,7 +1474,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0813FE08.bin",
+    "path": "direct_sound_samples/0813fe08.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1510,7 +1510,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081409F8.bin",
+    "path": "direct_sound_samples/081409f8.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1519,7 +1519,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08140CC8.bin",
+    "path": "direct_sound_samples/08140cc8.bin",
     "dir": "sound",
     "count": "0x56D",
     "addr": {
@@ -1537,7 +1537,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081415B8.bin",
+    "path": "direct_sound_samples/081415b8.bin",
     "dir": "sound",
     "count": "0x4E0",
     "addr": {
@@ -1546,7 +1546,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08141A98.bin",
+    "path": "direct_sound_samples/08141a98.bin",
     "dir": "sound",
     "count": "0xFE0",
     "addr": {
@@ -1555,7 +1555,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08142A78.bin",
+    "path": "direct_sound_samples/08142a78.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1564,7 +1564,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08142DF8.bin",
+    "path": "direct_sound_samples/08142df8.bin",
     "dir": "sound",
     "count": "0xE30",
     "addr": {
@@ -1573,7 +1573,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08143C28.bin",
+    "path": "direct_sound_samples/08143c28.bin",
     "dir": "sound",
     "count": "0x3A4",
     "addr": {
@@ -1582,7 +1582,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08143FCC.bin",
+    "path": "direct_sound_samples/08143fcc.bin",
     "dir": "sound",
     "count": "0x220",
     "addr": {
@@ -1591,7 +1591,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081441EC.bin",
+    "path": "direct_sound_samples/081441ec.bin",
     "dir": "sound",
     "count": "0x1B0",
     "addr": {
@@ -1600,7 +1600,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814439C.bin",
+    "path": "direct_sound_samples/0814439c.bin",
     "dir": "sound",
     "count": "0x514",
     "addr": {
@@ -1609,7 +1609,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081448B0.bin",
+    "path": "direct_sound_samples/081448b0.bin",
     "dir": "sound",
     "count": "0x97E",
     "addr": {
@@ -1627,7 +1627,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081455D4.bin",
+    "path": "direct_sound_samples/081455d4.bin",
     "dir": "sound",
     "count": "0x3DA",
     "addr": {
@@ -1636,7 +1636,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081459B0.bin",
+    "path": "direct_sound_samples/081459b0.bin",
     "dir": "sound",
     "count": "0x43D",
     "addr": {
@@ -1645,7 +1645,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08145DF0.bin",
+    "path": "direct_sound_samples/08145df0.bin",
     "dir": "sound",
     "count": "0x15E",
     "addr": {
@@ -1654,7 +1654,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08145F50.bin",
+    "path": "direct_sound_samples/08145f50.bin",
     "dir": "sound",
     "count": "0xDD0",
     "addr": {
@@ -1663,7 +1663,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08146D20.bin",
+    "path": "direct_sound_samples/08146d20.bin",
     "dir": "sound",
     "count": "0x1090",
     "addr": {
@@ -1672,7 +1672,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08147DB0.bin",
+    "path": "direct_sound_samples/08147db0.bin",
     "dir": "sound",
     "count": "0xD9A",
     "addr": {
@@ -1681,7 +1681,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08148B4C.bin",
+    "path": "direct_sound_samples/08148b4c.bin",
     "dir": "sound",
     "count": "0x1CEB",
     "addr": {
@@ -1690,7 +1690,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814A838.bin",
+    "path": "direct_sound_samples/0814a838.bin",
     "dir": "sound",
     "count": "0xFE0",
     "addr": {
@@ -1699,7 +1699,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814B818.bin",
+    "path": "direct_sound_samples/0814b818.bin",
     "dir": "sound",
     "count": "0xFE0",
     "addr": {
@@ -1708,7 +1708,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814C7F8.bin",
+    "path": "direct_sound_samples/0814c7f8.bin",
     "dir": "sound",
     "count": "0xC70",
     "addr": {
@@ -1717,7 +1717,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814D468.bin",
+    "path": "direct_sound_samples/0814d468.bin",
     "dir": "sound",
     "count": "0x3FE",
     "addr": {
@@ -1726,7 +1726,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814D868.bin",
+    "path": "direct_sound_samples/0814d868.bin",
     "dir": "sound",
     "count": "0x640",
     "addr": {
@@ -1735,7 +1735,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814DEA8.bin",
+    "path": "direct_sound_samples/0814dea8.bin",
     "dir": "sound",
     "count": "0x3C5",
     "addr": {
@@ -1744,7 +1744,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814E270.bin",
+    "path": "direct_sound_samples/0814e270.bin",
     "dir": "sound",
     "count": "0x61F",
     "addr": {
@@ -1753,7 +1753,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814E890.bin",
+    "path": "direct_sound_samples/0814e890.bin",
     "dir": "sound",
     "count": "0x6E1",
     "addr": {
@@ -1762,7 +1762,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814EF74.bin",
+    "path": "direct_sound_samples/0814ef74.bin",
     "dir": "sound",
     "count": "0x560",
     "addr": {
@@ -1771,7 +1771,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814F4D4.bin",
+    "path": "direct_sound_samples/0814f4d4.bin",
     "dir": "sound",
     "count": "0x258",
     "addr": {
@@ -1780,7 +1780,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814F72C.bin",
+    "path": "direct_sound_samples/0814f72c.bin",
     "dir": "sound",
     "count": "0x22A",
     "addr": {
@@ -1789,7 +1789,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814F958.bin",
+    "path": "direct_sound_samples/0814f958.bin",
     "dir": "sound",
     "count": "0x3DF",
     "addr": {
@@ -1798,7 +1798,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0814FD38.bin",
+    "path": "direct_sound_samples/0814fd38.bin",
     "dir": "sound",
     "count": "0x59C",
     "addr": {
@@ -1807,7 +1807,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081502D4.bin",
+    "path": "direct_sound_samples/081502d4.bin",
     "dir": "sound",
     "count": "0x3D8",
     "addr": {
@@ -1816,7 +1816,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081506AC.bin",
+    "path": "direct_sound_samples/081506ac.bin",
     "dir": "sound",
     "count": "0x380",
     "addr": {
@@ -1825,7 +1825,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08150A2C.bin",
+    "path": "direct_sound_samples/08150a2c.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1834,7 +1834,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08150CFC.bin",
+    "path": "direct_sound_samples/08150cfc.bin",
     "dir": "sound",
     "count": "0x3C0",
     "addr": {
@@ -1843,7 +1843,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081510BC.bin",
+    "path": "direct_sound_samples/081510bc.bin",
     "dir": "sound",
     "count": "0x1E0",
     "addr": {
@@ -1852,7 +1852,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815129C.bin",
+    "path": "direct_sound_samples/0815129c.bin",
     "dir": "sound",
     "count": "0x42E",
     "addr": {
@@ -1861,7 +1861,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081516CC.bin",
+    "path": "direct_sound_samples/081516cc.bin",
     "dir": "sound",
     "count": "0xA07",
     "addr": {
@@ -1870,7 +1870,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081520D4.bin",
+    "path": "direct_sound_samples/081520d4.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1879,7 +1879,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081523A4.bin",
+    "path": "direct_sound_samples/081523a4.bin",
     "dir": "sound",
     "count": "0xC0A",
     "addr": {
@@ -1888,7 +1888,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08152FB0.bin",
+    "path": "direct_sound_samples/08152fb0.bin",
     "dir": "sound",
     "count": "0xB9E",
     "addr": {
@@ -1897,7 +1897,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08153B50.bin",
+    "path": "direct_sound_samples/08153b50.bin",
     "dir": "sound",
     "count": "0x170",
     "addr": {
@@ -1906,7 +1906,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08153CC0.bin",
+    "path": "direct_sound_samples/08153cc0.bin",
     "dir": "sound",
     "count": "0x865",
     "addr": {
@@ -1933,7 +1933,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08155B48.bin",
+    "path": "direct_sound_samples/08155b48.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1942,7 +1942,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08155E18.bin",
+    "path": "direct_sound_samples/08155e18.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1951,7 +1951,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081560E8.bin",
+    "path": "direct_sound_samples/081560e8.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1960,7 +1960,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081563B8.bin",
+    "path": "direct_sound_samples/081563b8.bin",
     "dir": "sound",
     "count": "0x2D0",
     "addr": {
@@ -1987,7 +1987,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08157BF8.bin",
+    "path": "direct_sound_samples/08157bf8.bin",
     "dir": "sound",
     "count": "0xB97",
     "addr": {
@@ -2005,7 +2005,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081590A4.bin",
+    "path": "direct_sound_samples/081590a4.bin",
     "dir": "sound",
     "count": "0x18D0",
     "addr": {
@@ -2014,7 +2014,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815A974.bin",
+    "path": "direct_sound_samples/0815a974.bin",
     "dir": "sound",
     "count": "0x940",
     "addr": {
@@ -2023,7 +2023,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815B2B4.bin",
+    "path": "direct_sound_samples/0815b2b4.bin",
     "dir": "sound",
     "count": "0x590",
     "addr": {
@@ -2032,7 +2032,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815B844.bin",
+    "path": "direct_sound_samples/0815b844.bin",
     "dir": "sound",
     "count": "0x1820",
     "addr": {
@@ -2041,7 +2041,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815D064.bin",
+    "path": "direct_sound_samples/0815d064.bin",
     "dir": "sound",
     "count": "0x14B0",
     "addr": {
@@ -2050,7 +2050,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815E514.bin",
+    "path": "direct_sound_samples/0815e514.bin",
     "dir": "sound",
     "count": "0x1090",
     "addr": {
@@ -2059,7 +2059,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815F5A4.bin",
+    "path": "direct_sound_samples/0815f5a4.bin",
     "dir": "sound",
     "count": "0x7E0",
     "addr": {
@@ -2068,7 +2068,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815FD84.bin",
+    "path": "direct_sound_samples/0815fd84.bin",
     "dir": "sound",
     "count": "0x220",
     "addr": {
@@ -2077,7 +2077,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0815FFA4.bin",
+    "path": "direct_sound_samples/0815ffa4.bin",
     "dir": "sound",
     "count": "0x78C",
     "addr": {
@@ -2095,7 +2095,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08161A48.bin",
+    "path": "direct_sound_samples/08161a48.bin",
     "dir": "sound",
     "count": "0x7E0",
     "addr": {
@@ -2113,7 +2113,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081644C8.bin",
+    "path": "direct_sound_samples/081644c8.bin",
     "dir": "sound",
     "count": "0x1B63",
     "addr": {
@@ -2122,7 +2122,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0816602C.bin",
+    "path": "direct_sound_samples/0816602c.bin",
     "dir": "sound",
     "count": "0x1B90",
     "addr": {
@@ -2131,7 +2131,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08167BBC.bin",
+    "path": "direct_sound_samples/08167bbc.bin",
     "dir": "sound",
     "count": "0x11D3",
     "addr": {
@@ -2140,7 +2140,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08168D90.bin",
+    "path": "direct_sound_samples/08168d90.bin",
     "dir": "sound",
     "count": "0x1E50",
     "addr": {
@@ -2149,7 +2149,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0816ABE0.bin",
+    "path": "direct_sound_samples/0816abe0.bin",
     "dir": "sound",
     "count": "0x1770",
     "addr": {
@@ -2158,7 +2158,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0816C350.bin",
+    "path": "direct_sound_samples/0816c350.bin",
     "dir": "sound",
     "count": "0x1F00",
     "addr": {
@@ -2167,7 +2167,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0816E250.bin",
+    "path": "direct_sound_samples/0816e250.bin",
     "dir": "sound",
     "count": "0x11D8",
     "addr": {
@@ -2176,7 +2176,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0816F428.bin",
+    "path": "direct_sound_samples/0816f428.bin",
     "dir": "sound",
     "count": "0x12A0",
     "addr": {
@@ -2185,7 +2185,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081706C8.bin",
+    "path": "direct_sound_samples/081706c8.bin",
     "dir": "sound",
     "count": "0x1AE0",
     "addr": {
@@ -2194,7 +2194,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081721A8.bin",
+    "path": "direct_sound_samples/081721a8.bin",
     "dir": "sound",
     "count": "0x3DF0",
     "addr": {
@@ -2203,7 +2203,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08175F98.bin",
+    "path": "direct_sound_samples/08175f98.bin",
     "dir": "sound",
     "count": "0xE1F",
     "addr": {
@@ -2212,7 +2212,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08176DB8.bin",
+    "path": "direct_sound_samples/08176db8.bin",
     "dir": "sound",
     "count": "0x7A0",
     "addr": {
@@ -2230,7 +2230,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08177A38.bin",
+    "path": "direct_sound_samples/08177a38.bin",
     "dir": "sound",
     "count": "0x970",
     "addr": {
@@ -2239,7 +2239,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081783A8.bin",
+    "path": "direct_sound_samples/081783a8.bin",
     "dir": "sound",
     "count": "0x965",
     "addr": {
@@ -2248,7 +2248,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08178D10.bin",
+    "path": "direct_sound_samples/08178d10.bin",
     "dir": "sound",
     "count": "0xA25",
     "addr": {
@@ -2266,7 +2266,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0817A198.bin",
+    "path": "direct_sound_samples/0817a198.bin",
     "dir": "sound",
     "count": "0x1176",
     "addr": {
@@ -2275,7 +2275,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0817B310.bin",
+    "path": "direct_sound_samples/0817b310.bin",
     "dir": "sound",
     "count": "0x2B60",
     "addr": {
@@ -2284,7 +2284,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0817DE70.bin",
+    "path": "direct_sound_samples/0817de70.bin",
     "dir": "sound",
     "count": "0x113D",
     "addr": {
@@ -2293,7 +2293,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0817EFB0.bin",
+    "path": "direct_sound_samples/0817efb0.bin",
     "dir": "sound",
     "count": "0x14B0",
     "addr": {
@@ -2311,7 +2311,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081830F8.bin",
+    "path": "direct_sound_samples/081830f8.bin",
     "dir": "sound",
     "count": "0x3E9E",
     "addr": {
@@ -2320,7 +2320,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08186F98.bin",
+    "path": "direct_sound_samples/08186f98.bin",
     "dir": "sound",
     "count": "0xB7C",
     "addr": {
@@ -2329,7 +2329,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08187B14.bin",
+    "path": "direct_sound_samples/08187b14.bin",
     "dir": "sound",
     "count": "0x10B9",
     "addr": {
@@ -2338,7 +2338,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08188BD0.bin",
+    "path": "direct_sound_samples/08188bd0.bin",
     "dir": "sound",
     "count": "0xDD0",
     "addr": {
@@ -2347,7 +2347,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081899A0.bin",
+    "path": "direct_sound_samples/081899a0.bin",
     "dir": "sound",
     "count": "0x1B90",
     "addr": {
@@ -2356,7 +2356,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818B530.bin",
+    "path": "direct_sound_samples/0818b530.bin",
     "dir": "sound",
     "count": "0x1400",
     "addr": {
@@ -2365,7 +2365,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818C930.bin",
+    "path": "direct_sound_samples/0818c930.bin",
     "dir": "sound",
     "count": "0x1090",
     "addr": {
@@ -2374,7 +2374,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818D9C0.bin",
+    "path": "direct_sound_samples/0818d9c0.bin",
     "dir": "sound",
     "count": "0xF30",
     "addr": {
@@ -2383,7 +2383,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818E8F0.bin",
+    "path": "direct_sound_samples/0818e8f0.bin",
     "dir": "sound",
     "count": "0x1090",
     "addr": {
@@ -2392,7 +2392,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818F980.bin",
+    "path": "direct_sound_samples/0818f980.bin",
     "dir": "sound",
     "count": "0x369",
     "addr": {
@@ -2401,7 +2401,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0818FCEC.bin",
+    "path": "direct_sound_samples/0818fcec.bin",
     "dir": "sound",
     "count": "0x5AD",
     "addr": {
@@ -2410,7 +2410,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819029C.bin",
+    "path": "direct_sound_samples/0819029c.bin",
     "dir": "sound",
     "count": "0x1EA",
     "addr": {
@@ -2428,7 +2428,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08190AB4.bin",
+    "path": "direct_sound_samples/08190ab4.bin",
     "dir": "sound",
     "count": "0x261",
     "addr": {
@@ -2437,7 +2437,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08190D18.bin",
+    "path": "direct_sound_samples/08190d18.bin",
     "dir": "sound",
     "count": "0x6C7",
     "addr": {
@@ -2446,7 +2446,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081913E0.bin",
+    "path": "direct_sound_samples/081913e0.bin",
     "dir": "sound",
     "count": "0x600",
     "addr": {
@@ -2455,7 +2455,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081919E0.bin",
+    "path": "direct_sound_samples/081919e0.bin",
     "dir": "sound",
     "count": "0xA43",
     "addr": {
@@ -2473,7 +2473,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081937EC.bin",
+    "path": "direct_sound_samples/081937ec.bin",
     "dir": "sound",
     "count": "0x6D8",
     "addr": {
@@ -2482,7 +2482,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08193EC4.bin",
+    "path": "direct_sound_samples/08193ec4.bin",
     "dir": "sound",
     "count": "0xAA8",
     "addr": {
@@ -2491,7 +2491,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819496C.bin",
+    "path": "direct_sound_samples/0819496c.bin",
     "dir": "sound",
     "count": "0x66C",
     "addr": {
@@ -2500,7 +2500,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08194FD8.bin",
+    "path": "direct_sound_samples/08194fd8.bin",
     "dir": "sound",
     "count": "0x695",
     "addr": {
@@ -2518,7 +2518,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08195EBC.bin",
+    "path": "direct_sound_samples/08195ebc.bin",
     "dir": "sound",
     "count": "0xAC5",
     "addr": {
@@ -2545,7 +2545,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08197CC0.bin",
+    "path": "direct_sound_samples/08197cc0.bin",
     "dir": "sound",
     "count": "0x1C7",
     "addr": {
@@ -2554,7 +2554,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08197E88.bin",
+    "path": "direct_sound_samples/08197e88.bin",
     "dir": "sound",
     "count": "0x7FA",
     "addr": {
@@ -2581,7 +2581,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819A0B0.bin",
+    "path": "direct_sound_samples/0819a0b0.bin",
     "dir": "sound",
     "count": "0x26A1",
     "addr": {
@@ -2590,7 +2590,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819C754.bin",
+    "path": "direct_sound_samples/0819c754.bin",
     "dir": "sound",
     "count": "0x39A",
     "addr": {
@@ -2599,7 +2599,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819CAF0.bin",
+    "path": "direct_sound_samples/0819caf0.bin",
     "dir": "sound",
     "count": "0x8D6",
     "addr": {
@@ -2608,7 +2608,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819D3C8.bin",
+    "path": "direct_sound_samples/0819d3c8.bin",
     "dir": "sound",
     "count": "0x6F5",
     "addr": {
@@ -2617,7 +2617,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819DAC0.bin",
+    "path": "direct_sound_samples/0819dac0.bin",
     "dir": "sound",
     "count": "0xA61",
     "addr": {
@@ -2626,7 +2626,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819E524.bin",
+    "path": "direct_sound_samples/0819e524.bin",
     "dir": "sound",
     "count": "0x434",
     "addr": {
@@ -2635,7 +2635,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819E958.bin",
+    "path": "direct_sound_samples/0819e958.bin",
     "dir": "sound",
     "count": "0x511",
     "addr": {
@@ -2644,7 +2644,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819EE6C.bin",
+    "path": "direct_sound_samples/0819ee6c.bin",
     "dir": "sound",
     "count": "0x104E",
     "addr": {
@@ -2653,7 +2653,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0819FEBC.bin",
+    "path": "direct_sound_samples/0819febc.bin",
     "dir": "sound",
     "count": "0x78D",
     "addr": {
@@ -2662,7 +2662,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A064C.bin",
+    "path": "direct_sound_samples/081a064c.bin",
     "dir": "sound",
     "count": "0x1DB0",
     "addr": {
@@ -2671,7 +2671,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A23FC.bin",
+    "path": "direct_sound_samples/081a23fc.bin",
     "dir": "sound",
     "count": "0x4F9",
     "addr": {
@@ -2680,7 +2680,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A28F8.bin",
+    "path": "direct_sound_samples/081a28f8.bin",
     "dir": "sound",
     "count": "0x4F9",
     "addr": {
@@ -2689,7 +2689,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A2DF4.bin",
+    "path": "direct_sound_samples/081a2df4.bin",
     "dir": "sound",
     "count": "0x4F9",
     "addr": {
@@ -2698,7 +2698,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A32F0.bin",
+    "path": "direct_sound_samples/081a32f0.bin",
     "dir": "sound",
     "count": "0x4F9",
     "addr": {
@@ -2707,7 +2707,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A37EC.bin",
+    "path": "direct_sound_samples/081a37ec.bin",
     "dir": "sound",
     "count": "0xBE1",
     "addr": {
@@ -2716,7 +2716,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A43D0.bin",
+    "path": "direct_sound_samples/081a43d0.bin",
     "dir": "sound",
     "count": "0x6EF",
     "addr": {
@@ -2725,7 +2725,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A4AC0.bin",
+    "path": "direct_sound_samples/081a4ac0.bin",
     "dir": "sound",
     "count": "0x5CE",
     "addr": {
@@ -2734,7 +2734,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A5090.bin",
+    "path": "direct_sound_samples/081a5090.bin",
     "dir": "sound",
     "count": "0x3A3",
     "addr": {
@@ -2743,7 +2743,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A5434.bin",
+    "path": "direct_sound_samples/081a5434.bin",
     "dir": "sound",
     "count": "0xA0B",
     "addr": {
@@ -2752,7 +2752,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A5E40.bin",
+    "path": "direct_sound_samples/081a5e40.bin",
     "dir": "sound",
     "count": "0xCB9",
     "addr": {
@@ -2761,7 +2761,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081A6AFC.bin",
+    "path": "direct_sound_samples/081a6afc.bin",
     "dir": "sound",
     "count": "0x45B4",
     "addr": {
@@ -2770,7 +2770,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081AB0B0.bin",
+    "path": "direct_sound_samples/081ab0b0.bin",
     "dir": "sound",
     "count": "0x26D",
     "addr": {
@@ -2779,7 +2779,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081AB320.bin",
+    "path": "direct_sound_samples/081ab320.bin",
     "dir": "sound",
     "count": "0x776",
     "addr": {
@@ -2788,7 +2788,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081ABA98.bin",
+    "path": "direct_sound_samples/081aba98.bin",
     "dir": "sound",
     "count": "0x18CB",
     "addr": {
@@ -2797,7 +2797,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081AD364.bin",
+    "path": "direct_sound_samples/081ad364.bin",
     "dir": "sound",
     "count": "0x1BC1",
     "addr": {
@@ -2806,7 +2806,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081AEF28.bin",
+    "path": "direct_sound_samples/081aef28.bin",
     "dir": "sound",
     "count": "0x1A30",
     "addr": {
@@ -2815,7 +2815,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B0958.bin",
+    "path": "direct_sound_samples/081b0958.bin",
     "dir": "sound",
     "count": "0x673",
     "addr": {
@@ -2824,7 +2824,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B0FCC.bin",
+    "path": "direct_sound_samples/081b0fcc.bin",
     "dir": "sound",
     "count": "0x7D3",
     "addr": {
@@ -2833,7 +2833,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B17A0.bin",
+    "path": "direct_sound_samples/081b17a0.bin",
     "dir": "sound",
     "count": "0x601",
     "addr": {
@@ -2842,7 +2842,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B1DA4.bin",
+    "path": "direct_sound_samples/081b1da4.bin",
     "dir": "sound",
     "count": "0xB3A",
     "addr": {
@@ -2851,7 +2851,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B28E0.bin",
+    "path": "direct_sound_samples/081b28e0.bin",
     "dir": "sound",
     "count": "0x294F",
     "addr": {
@@ -2860,7 +2860,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B5230.bin",
+    "path": "direct_sound_samples/081b5230.bin",
     "dir": "sound",
     "count": "0x2C53",
     "addr": {
@@ -2869,7 +2869,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B7E84.bin",
+    "path": "direct_sound_samples/081b7e84.bin",
     "dir": "sound",
     "count": "0x208",
     "addr": {
@@ -2878,7 +2878,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B808C.bin",
+    "path": "direct_sound_samples/081b808c.bin",
     "dir": "sound",
     "count": "0x4B9",
     "addr": {
@@ -2887,7 +2887,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B8548.bin",
+    "path": "direct_sound_samples/081b8548.bin",
     "dir": "sound",
     "count": "0x2AA",
     "addr": {
@@ -2896,7 +2896,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B87F4.bin",
+    "path": "direct_sound_samples/081b87f4.bin",
     "dir": "sound",
     "count": "0x7E8",
     "addr": {
@@ -2905,7 +2905,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081B8FDC.bin",
+    "path": "direct_sound_samples/081b8fdc.bin",
     "dir": "sound",
     "count": "0x20ED",
     "addr": {
@@ -2914,7 +2914,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BB0CC.bin",
+    "path": "direct_sound_samples/081bb0cc.bin",
     "dir": "sound",
     "count": "0x3A4",
     "addr": {
@@ -2923,7 +2923,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BB470.bin",
+    "path": "direct_sound_samples/081bb470.bin",
     "dir": "sound",
     "count": "0x2C00",
     "addr": {
@@ -2932,7 +2932,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BE070.bin",
+    "path": "direct_sound_samples/081be070.bin",
     "dir": "sound",
     "count": "0x11E",
     "addr": {
@@ -2941,7 +2941,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BE190.bin",
+    "path": "direct_sound_samples/081be190.bin",
     "dir": "sound",
     "count": "0x9BC",
     "addr": {
@@ -2950,7 +2950,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BEB4C.bin",
+    "path": "direct_sound_samples/081beb4c.bin",
     "dir": "sound",
     "count": "0x79B",
     "addr": {
@@ -2959,7 +2959,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BF2E8.bin",
+    "path": "direct_sound_samples/081bf2e8.bin",
     "dir": "sound",
     "count": "0x6C0",
     "addr": {
@@ -2968,7 +2968,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BF9A8.bin",
+    "path": "direct_sound_samples/081bf9a8.bin",
     "dir": "sound",
     "count": "0x29D",
     "addr": {
@@ -2977,7 +2977,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BFC48.bin",
+    "path": "direct_sound_samples/081bfc48.bin",
     "dir": "sound",
     "count": "0x36F",
     "addr": {
@@ -2986,7 +2986,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081BFFB8.bin",
+    "path": "direct_sound_samples/081bffb8.bin",
     "dir": "sound",
     "count": "0x83D",
     "addr": {
@@ -2995,7 +2995,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C07F8.bin",
+    "path": "direct_sound_samples/081c07f8.bin",
     "dir": "sound",
     "count": "0x925",
     "addr": {
@@ -3004,7 +3004,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C1120.bin",
+    "path": "direct_sound_samples/081c1120.bin",
     "dir": "sound",
     "count": "0x1C5",
     "addr": {
@@ -3013,7 +3013,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C12E8.bin",
+    "path": "direct_sound_samples/081c12e8.bin",
     "dir": "sound",
     "count": "0x381",
     "addr": {
@@ -3022,7 +3022,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C166C.bin",
+    "path": "direct_sound_samples/081c166c.bin",
     "dir": "sound",
     "count": "0x4D3",
     "addr": {
@@ -3031,7 +3031,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C1B40.bin",
+    "path": "direct_sound_samples/081c1b40.bin",
     "dir": "sound",
     "count": "0xA4B",
     "addr": {
@@ -3040,7 +3040,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C258C.bin",
+    "path": "direct_sound_samples/081c258c.bin",
     "dir": "sound",
     "count": "0xA76",
     "addr": {
@@ -3049,7 +3049,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C3004.bin",
+    "path": "direct_sound_samples/081c3004.bin",
     "dir": "sound",
     "count": "0x6FE",
     "addr": {
@@ -3058,7 +3058,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C3704.bin",
+    "path": "direct_sound_samples/081c3704.bin",
     "dir": "sound",
     "count": "0x702",
     "addr": {
@@ -3067,7 +3067,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C3E08.bin",
+    "path": "direct_sound_samples/081c3e08.bin",
     "dir": "sound",
     "count": "0x90A",
     "addr": {
@@ -3076,7 +3076,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C4714.bin",
+    "path": "direct_sound_samples/081c4714.bin",
     "dir": "sound",
     "count": "0x1F5",
     "addr": {
@@ -3085,7 +3085,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C490C.bin",
+    "path": "direct_sound_samples/081c490c.bin",
     "dir": "sound",
     "count": "0x568",
     "addr": {
@@ -3094,7 +3094,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C4E74.bin",
+    "path": "direct_sound_samples/081c4e74.bin",
     "dir": "sound",
     "count": "0x160C",
     "addr": {
@@ -3103,7 +3103,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C6480.bin",
+    "path": "direct_sound_samples/081c6480.bin",
     "dir": "sound",
     "count": "0x139C",
     "addr": {
@@ -3112,7 +3112,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081C781C.bin",
+    "path": "direct_sound_samples/081c781c.bin",
     "dir": "sound",
     "count": "0x643F",
     "addr": {
@@ -3121,7 +3121,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081CDC5C.bin",
+    "path": "direct_sound_samples/081cdc5c.bin",
     "dir": "sound",
     "count": "0x526F",
     "addr": {
@@ -3130,7 +3130,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081D2ECC.bin",
+    "path": "direct_sound_samples/081d2ecc.bin",
     "dir": "sound",
     "count": "0x9AD",
     "addr": {
@@ -3139,7 +3139,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081D387C.bin",
+    "path": "direct_sound_samples/081d387c.bin",
     "dir": "sound",
     "count": "0xB24",
     "addr": {
@@ -3148,7 +3148,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081D43A0.bin",
+    "path": "direct_sound_samples/081d43a0.bin",
     "dir": "sound",
     "count": "0x19B7",
     "addr": {
@@ -3157,7 +3157,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081D5D58.bin",
+    "path": "direct_sound_samples/081d5d58.bin",
     "dir": "sound",
     "count": "0x1C39",
     "addr": {
@@ -3166,7 +3166,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081D7994.bin",
+    "path": "direct_sound_samples/081d7994.bin",
     "dir": "sound",
     "count": "0x8D60",
     "addr": {
@@ -3175,7 +3175,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E06F4.bin",
+    "path": "direct_sound_samples/081e06f4.bin",
     "dir": "sound",
     "count": "0x10ED",
     "addr": {
@@ -3184,7 +3184,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E17E4.bin",
+    "path": "direct_sound_samples/081e17e4.bin",
     "dir": "sound",
     "count": "0x192D",
     "addr": {
@@ -3193,7 +3193,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E3114.bin",
+    "path": "direct_sound_samples/081e3114.bin",
     "dir": "sound",
     "count": "0x6B1",
     "addr": {
@@ -3202,7 +3202,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E37C8.bin",
+    "path": "direct_sound_samples/081e37c8.bin",
     "dir": "sound",
     "count": "0xA6D",
     "addr": {
@@ -3211,7 +3211,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E4238.bin",
+    "path": "direct_sound_samples/081e4238.bin",
     "dir": "sound",
     "count": "0x23E5",
     "addr": {
@@ -3220,7 +3220,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E6620.bin",
+    "path": "direct_sound_samples/081e6620.bin",
     "dir": "sound",
     "count": "0xAD7",
     "addr": {
@@ -3229,7 +3229,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081E70F8.bin",
+    "path": "direct_sound_samples/081e70f8.bin",
     "dir": "sound",
     "count": "0x5CC2",
     "addr": {
@@ -3238,7 +3238,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081ECDBC.bin",
+    "path": "direct_sound_samples/081ecdbc.bin",
     "dir": "sound",
     "count": "0x29B1",
     "addr": {
@@ -3247,7 +3247,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081EF770.bin",
+    "path": "direct_sound_samples/081ef770.bin",
     "dir": "sound",
     "count": "0x27CA",
     "addr": {
@@ -3256,7 +3256,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081F1F3C.bin",
+    "path": "direct_sound_samples/081f1f3c.bin",
     "dir": "sound",
     "count": "0x2463",
     "addr": {
@@ -3265,7 +3265,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081F43A0.bin",
+    "path": "direct_sound_samples/081f43a0.bin",
     "dir": "sound",
     "count": "0x248F",
     "addr": {
@@ -3274,7 +3274,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081F6830.bin",
+    "path": "direct_sound_samples/081f6830.bin",
     "dir": "sound",
     "count": "0x234E",
     "addr": {
@@ -3283,7 +3283,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081F8B80.bin",
+    "path": "direct_sound_samples/081f8b80.bin",
     "dir": "sound",
     "count": "0x27CC",
     "addr": {
@@ -3292,7 +3292,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081FB34C.bin",
+    "path": "direct_sound_samples/081fb34c.bin",
     "dir": "sound",
     "count": "0x284A",
     "addr": {
@@ -3301,7 +3301,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/081FDB98.bin",
+    "path": "direct_sound_samples/081fdb98.bin",
     "dir": "sound",
     "count": "0x27E4",
     "addr": {
@@ -3310,7 +3310,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0820037C.bin",
+    "path": "direct_sound_samples/0820037c.bin",
     "dir": "sound",
     "count": "0x243C",
     "addr": {
@@ -3319,7 +3319,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/082027B8.bin",
+    "path": "direct_sound_samples/082027b8.bin",
     "dir": "sound",
     "count": "0x278D",
     "addr": {
@@ -3328,7 +3328,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08204F48.bin",
+    "path": "direct_sound_samples/08204f48.bin",
     "dir": "sound",
     "count": "0x2D90",
     "addr": {
@@ -3337,7 +3337,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08207CD8.bin",
+    "path": "direct_sound_samples/08207cd8.bin",
     "dir": "sound",
     "count": "0x2480",
     "addr": {
@@ -3346,7 +3346,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0820A158.bin",
+    "path": "direct_sound_samples/0820a158.bin",
     "dir": "sound",
     "count": "0x23E3",
     "addr": {
@@ -3355,7 +3355,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0820C53C.bin",
+    "path": "direct_sound_samples/0820c53c.bin",
     "dir": "sound",
     "count": "0x209C",
     "addr": {
@@ -3364,7 +3364,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0820E5D8.bin",
+    "path": "direct_sound_samples/0820e5d8.bin",
     "dir": "sound",
     "count": "0x2162",
     "addr": {
@@ -3373,7 +3373,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0821073C.bin",
+    "path": "direct_sound_samples/0821073c.bin",
     "dir": "sound",
     "count": "0x2431",
     "addr": {
@@ -3382,7 +3382,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08212B70.bin",
+    "path": "direct_sound_samples/08212b70.bin",
     "dir": "sound",
     "count": "0x2728",
     "addr": {
@@ -3400,7 +3400,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0821E0EC.bin",
+    "path": "direct_sound_samples/0821e0ec.bin",
     "dir": "sound",
     "count": "0xAA77",
     "addr": {
@@ -3409,7 +3409,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08228B64.bin",
+    "path": "direct_sound_samples/08228b64.bin",
     "dir": "sound",
     "count": "0x53FB",
     "addr": {
@@ -3418,7 +3418,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0822DF60.bin",
+    "path": "direct_sound_samples/0822df60.bin",
     "dir": "sound",
     "count": "0x63A0",
     "addr": {
@@ -3436,7 +3436,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/08236BE0.bin",
+    "path": "direct_sound_samples/08236be0.bin",
     "dir": "sound",
     "count": "0x5617",
     "addr": {
@@ -3445,7 +3445,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0823C1F8.bin",
+    "path": "direct_sound_samples/0823c1f8.bin",
     "dir": "sound",
     "count": "0x38D2",
     "addr": {
@@ -3454,7 +3454,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/0823FACC.bin",
+    "path": "direct_sound_samples/0823facc.bin",
     "dir": "sound",
     "count": "0x3E15",
     "addr": {
@@ -3463,7 +3463,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/082438E4.bin",
+    "path": "direct_sound_samples/082438e4.bin",
     "dir": "sound",
     "count": "0x2DFB",
     "addr": {
@@ -3472,7 +3472,7 @@
     "size": 1
   },
   {
-    "path": "direct_sound_samples/082466E0.bin",
+    "path": "direct_sound_samples/082466e0.bin",
     "dir": "sound",
     "count": "0x1227C",
     "addr": {
