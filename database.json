@@ -1,13 +1,5 @@
 [
   {
-    "path": "Blob_a5224_a5258.bin",
-    "count": "0x34",
-    "addr": {
-      "us": "0xA5224"
-    },
-    "size": 1
-  },
-  {
     "path": "Blob_a5710_a8cdc.bin",
     "count": "0x35CC",
     "addr": {
