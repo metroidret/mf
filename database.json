@@ -12697,12 +12697,36 @@
     "size": 1
   },
   {
-    "path": "Blob_39ad58_39f4b0.bin",
-    "count": "0x4758",
+    "path": "sprites/gunship_end.gfx",
+    "count": "0xE00",
     "addr": {
       "us": "0x39AD58"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "sprites/gunship_end.pal",
+    "count": "0x70",
+    "addr": {
+      "us": "0x39E558"
+    },
+    "size": 2
+  },
+  {
+    "path": "sprites/electric_water_box2.gfx",
+    "count": "0x200",
+    "addr": {
+      "us": "0x39EC90"
+    },
+    "size": 4
+  },
+  {
+    "path": "sprites/electric_water_box2.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x39F490"
+    },
+    "size": 2
   },
   {
     "path": "sprites/frozen_ridley.gfx",

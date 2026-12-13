@@ -82,7 +82,7 @@ void GunshipEndInit(void) {
     gCurrentSprite.hitboxLeft = -BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.hitboxRight = BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.pose = SPRITE_POSE_IDLE_INIT;
-    gCurrentSprite.pOam = (struct FrameData* )0x0839EC68; //todo: extract oam frames
+    gCurrentSprite.pOam = sGunshipEndOam_Waiting;
     gCurrentSprite.animationDurationCounter = 0;
     gCurrentSprite.currentAnimationFrame = 0;
 }
@@ -205,7 +205,7 @@ void GunshipEndEntering(void)
     {
         gCurrentSprite.status &= ~(SPRITE_STATUS_ROTATION_SCALING_WHOLE);
         gCurrentSprite.pose = GUNSHIP_END_POSE_WAITING_FOR_SAMUS;
-        gCurrentSprite.pOam = (struct FrameData* )0x0839EB48; //todo: extract oam data
+        gCurrentSprite.pOam = sGunshipEndOam_WaitingForSamus;
         gCurrentSprite.animationDurationCounter = 0;
         gCurrentSprite.currentAnimationFrame = 0;
         gCurrentSprite.work2 = 0;
@@ -215,7 +215,7 @@ void GunshipEndEntering(void)
 
         gCurrentSprite.work4 = newSecondarySpriteSlot;
         gSpriteData[newSecondarySpriteSlot].status &= ~(SPRITE_STATUS_NOT_DRAWN);
-        gSpriteData[newSecondarySpriteSlot].pOam = (struct FrameData*) 0x0839ec30; //todo: extract oam data
+        gSpriteData[newSecondarySpriteSlot].pOam = sGunshipEndBottomOam_Idle;
         gSpriteData[newSecondarySpriteSlot].animationDurationCounter = 0;
         gSpriteData[newSecondarySpriteSlot].currentAnimationFrame = 0;
         gSpriteData[newSecondarySpriteSlot].properties |= SP_ALWAYS_ACTIVE;
@@ -300,7 +300,7 @@ void GunshipEndStartingEngine1(void)
     if (SpriteUtilHasCurrentAnimationEnded())
     {
         gCurrentSprite.pose = GUNSHIP_END_POSE_STARTING_ENGINE2;
-        gCurrentSprite.pOam = (struct FrameData* )0x0839EC68; //todo: extract oam data
+        gCurrentSprite.pOam = sGunshipEndOam_Waiting;
         gCurrentSprite.animationDurationCounter = 0;
         gCurrentSprite.currentAnimationFrame = 0;
         gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
@@ -342,7 +342,7 @@ void GunshipEndStartingEngine2(void)
         gCurrentSprite.work1--;
         if (gCurrentSprite.work1 == 0)
         {
-            gCurrentSprite.pOam = (struct FrameData* )0x0839EC08;
+            gCurrentSprite.pOam = sGunshipEndOam_StartingEngine2_A;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
             gCurrentSprite.work1 = CONVERT_SECONDS(1.f);
@@ -354,7 +354,7 @@ void GunshipEndStartingEngine2(void)
         gCurrentSprite.work1--;
         if (gCurrentSprite.work1 == 0)
         {
-            gCurrentSprite.pOam = (struct FrameData* )0x0839EC78;
+            gCurrentSprite.pOam = sGunshipEndOam_StartingEngine2_B;
             gCurrentSprite.animationDurationCounter = 0;
             gCurrentSprite.currentAnimationFrame = 0;
             gCurrentSprite.work1 = CONVERT_SECONDS(1.5f);
@@ -475,7 +475,7 @@ void GunshipEndBeamInit(void)
     gCurrentSprite.hitboxBottom = BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.hitboxLeft = -BLOCK_TO_SUB_PIXEL(1.f/16);
     gCurrentSprite.hitboxRight = BLOCK_TO_SUB_PIXEL(1.f/16);
-    gCurrentSprite.pOam = (struct FrameData*) 0x0839EBB8;
+    gCurrentSprite.pOam = sGunshipEndBeamOam_Idle;
     gCurrentSprite.animationDurationCounter = 0;
     gCurrentSprite.currentAnimationFrame = 0;
     gCurrentSprite.pose = SPRITE_POSE_IDLE;
