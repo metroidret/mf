@@ -34,7 +34,7 @@ These are known bugs and glitches in the game: code that clearly does not work a
 
 ### Y-flipped Zoro uses the wrong size for top hitbox
 
-**Fix:** Edit `ZoroSetHitboxAndDrawDistance` in [zoro.c](../src/sprites_AI/zoro.c) to make the `hitboxTop` value negative.
+**Fix:** Edit `ZoroSetHitboxAndDrawDistance` in [zoro.c](../src/sprites_ai/zoro.c) to make the `hitboxTop` value negative.
 
 ```diff
   if (gCurrentSprite.status & SPRITE_STATUS_Y_FLIP)
@@ -49,7 +49,7 @@ These are known bugs and glitches in the game: code that clearly does not work a
 
 ### Y-flipped Sciser uses the wrong size for top hitbox
 
-**Fix:** Edit `SciserUpdateHitbox` in [sciser.c](../src/sprites_AI/sciser.c) to make the `hitboxTop` value negative.
+**Fix:** Edit `SciserUpdateHitbox` in [sciser.c](../src/sprites_ai/sciser.c) to make the `hitboxTop` value negative.
 
 ```diff
   if (gCurrentSprite.status & SPRITE_STATUS_Y_FLIP)
@@ -66,7 +66,7 @@ These are known bugs and glitches in the game: code that clearly does not work a
 
 Gerutas update their hitbox when returning to idle after attacking, but not after turning around. The difference is minor though, with the hitbox only being offset by a quarter of a block (4 pixels).
 
-**Fix:** Edit `GerutaTurningAround` in [geruta.c](../src/sprites_AI/geruta.c) to call `GerutaSetIdleHitboxes`
+**Fix:** Edit `GerutaTurningAround` in [geruta.c](../src/sprites_ai/geruta.c) to call `GerutaSetIdleHitboxes`
 
 ```diff
   if (SpriteUtilHasCurrentAnimationNearlyEnded())
@@ -82,7 +82,7 @@ Gerutas update their hitbox when returning to idle after attacking, but not afte
 
 **Note:** Yards that can roll don't appear in the final game, so this code was likely unfinished/untested.
 
-**Fix:** Edit `YardRolling` in [yard.c](../src/sprites_AI/yard.c) to subtract one pixel from the Y position instead of a quarter block.
+**Fix:** Edit `YardRolling` in [yard.c](../src/sprites_ai/yard.c) to subtract one pixel from the Y position instead of a quarter block.
 
 ```diff
   // Still on ground or slope, check block above bottom-left
@@ -103,7 +103,7 @@ Gerutas update their hitbox when returning to idle after attacking, but not afte
 
 Choot spit checks collision when exploding to determine which animation to use (on ground vs mid-air). However, it checks one block to the right when it should just check at the spit's X position. Note that there are no setups in the original game where this bug can occur.
 
-**Fix:** Edit `ChootSpitExplodingInit` in [choot.c](../src/sprites_AI/choot.c) to not subtract one block from the X position.
+**Fix:** Edit `ChootSpitExplodingInit` in [choot.c](../src/sprites_ai/choot.c) to not subtract one block from the X position.
 
 ```diff
 - // BUG: Center of spit should be checked for collision, not one block to the right
@@ -118,7 +118,7 @@ Choot spit checks collision when exploding to determine which animation to use (
 
 Each geron type uses a variable to track which ones have been destroyed. Since the variables are 16-bit, up to 16 of each type can be tracked. The sprite IDs for each type appear sequentially, so subtracting the first geron's ID from the current geron's ID will get its bit position. However, power bomb gerons subtract the first *super missile* geron ID instead of the first *power bomb* geron ID. This ends up not causing any problems, because power bomb geron IDs are immediately after super missile geron IDs, and there are only 8 of each, so power bomb gerons end up using the top 8 bits of their destroyed variable.
 
-**Fix:** Edit `PowerBombGeronInit` and `PowerBombGeronDying` in [power_bomb_geron.c](../src/sprites_AI/power_bomb_geron.c) to subtract the first power bomb geron sprite ID.
+**Fix:** Edit `PowerBombGeronInit` and `PowerBombGeronDying` in [power_bomb_geron.c](../src/sprites_ai/power_bomb_geron.c) to subtract the first power bomb geron sprite ID.
 
 ```diff
   spriteId = gCurrentSprite.spriteId;
@@ -153,7 +153,7 @@ When spawning a new sprite, if all the sprite slots are full, the spawn function
 
 **Note:** Kihunter hives don't appear in the final game, so this code was likely unfinished/untested.
 
-**Fix:** Edit `KihunterHiveSpawnKihunter` in [kihunter.c](../src/sprites_AI/kihunter.c) to check the spawn function return value before modifying data on the sprite.
+**Fix:** Edit `KihunterHiveSpawnKihunter` in [kihunter.c](../src/sprites_ai/kihunter.c) to check the spawn function return value before modifying data on the sprite.
 
 ```diff
   ramSlot = SpriteSpawnPrimary(PSPRITE_KIHUNTER_FLYING, 0, gCurrentSprite.spritesetGfxSlot, SSP_X_ABSORBABLE_BY_SAMUS,
@@ -172,7 +172,7 @@ When spawning a new sprite, if all the sprite slots are full, the spawn function
 
 The function `SaXSeeAndLocateSamus` in the SA-X sprite AI accesses `sSamusCollisionData` as if it has 6 items per pose, even though there are actually 5. The result is that the value read will be an unexpected or invalid hitbox type. In practice, this only has a minor effect on the SA-X's detection of Samus.
 
-**Fix:** Edit [sa_x.c](../src/sprites_AI/sa_x.c) to remove the incorrect declaration and include samus_data.h instead.
+**Fix:** Edit [sa_x.c](../src/sprites_ai/sa_x.c) to remove the incorrect declaration and include samus_data.h instead.
 
 ```diff
 - // Incorrectly declared here to produce matching code in SaXSeeAndLocateSamus
@@ -364,7 +364,7 @@ See `ClipdataConvertToCollision` in [clipdata.c](../src/clipdata.c)
 
 `BeamCoreXEyeHandleRotation` contains code for calculating the target angle and new rotation that was likely directly copied from `SpriteUtilMakeSpriteRotateTowardsTarget`. It even includes [the same bug](#sprites-that-rotate-toward-a-target-will-never-target-directly-up). Given the size and complexity of the code, a function call makes more sense.
 
-**Fix:** Edit `BeamCoreXEyeHandleRotation` in [beam_core_x.c](../src/sprites_AI/beam_core_x.c) to replace all of the code from `SpriteUtilMakeSpriteRotateTowardsTarget` with a function call. Also remove the local variables `intensity` and `targetRotation`.
+**Fix:** Edit `BeamCoreXEyeHandleRotation` in [beam_core_x.c](../src/sprites_ai/beam_core_x.c) to replace all of the code from `SpriteUtilMakeSpriteRotateTowardsTarget` with a function call. Also remove the local variables `intensity` and `targetRotation`.
 
 ```diff
 - u8 intensity;
@@ -395,7 +395,7 @@ See `ClipdataConvertToCollision` in [clipdata.c](../src/clipdata.c)
 
 To trigger the first BOX fight, the game calls `EventCheckRoomEventTrigger` to check if Samus is in a certain range and sets `EVENT_TRIGGERED_BOX_RUMBLE` if so. To trigger the screen shake, the game checks for both the event being set and Samus being within a certain range of the "ceiling debris" sprite. However, the screen shake range is smaller than the event range, so the screen shake can be skipped. Since having two range checks is redundant, the screen shake range check can be removed.
 
-**Fix:** In [shake_trigger.c](../src/sprites_AI/shake_trigger.c), delete `PreBoxCeilingDebrisCheckSamusInRange` and remove the function call in `PreBoxCeilingDebris`.
+**Fix:** In [shake_trigger.c](../src/sprites_ai/shake_trigger.c), delete `PreBoxCeilingDebrisCheckSamusInRange` and remove the function call in `PreBoxCeilingDebris`.
 
 ```diff
   case SPRITE_POSE_IDLE:

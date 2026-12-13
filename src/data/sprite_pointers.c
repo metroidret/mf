@@ -1,4 +1,4 @@
-#include "sprites_AI/sprites.h"
+#include "sprites_ai/sprites.h"
 #include "data/sprite_pointers.h"
 #include "data/spritesets.h"
 

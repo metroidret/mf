@@ -1,6 +1,6 @@
 #include "data/sprites/zazabi.h"
 #include "macros.h"
-#include "sprites_AI/zazabi.h"
+#include "sprites_ai/zazabi.h"
 
 static const s16 sZazabiMultiOam_Idle4_Frame2[ZAZABI_PART_END][MULTI_SPRITE_DATA_ELEMENT_END] = {
     [ZAZABI_PART_MOUTH_FRONT] = MULTI_SPRITE_DATA_INFO(ZAZABI_OAM_MOUTH_FRONT_IDLE, 73, 0),
