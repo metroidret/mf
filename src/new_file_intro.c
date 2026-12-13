@@ -146,20 +146,20 @@ static const u32* sIntroSamusHelmetCloseupBgGfxPointers[6] = {
 };
 
 const u32* sTitleIntroCollisionWarningBgGfxPointers[5] = {
-    (const u32*)0x0864e470,
-    (const u32*)0x0864eba8,
-    (const u32*)0x0864f48c,
-    (const u32*)0x0864fff0,
-    (const u32*)0x08650874
+    sTitleIntroCollisionWarningBgGfx0,
+    sTitleIntroCollisionWarningBgGfx1,
+    sTitleIntroCollisionWarningBgGfx2,
+    sTitleIntroCollisionWarningBgGfx3,
+    sTitleIntroCollisionWarningBgGfx4
 };
 
 const u32* sTitleIntroCollisionWarningObjGfxPointers[6] = {
-    (const u32*)0x086510fc,
-    (const u32*)0x086517c0,
-    (const u32*)0x08651eec,
-    (const u32*)0x08652208,
-    (const u32*)0x08652594,
-    (const u32*)0x08652994
+    sTitleIntroCollisionWarningObjGfx0,
+    sTitleIntroCollisionWarningObjGfx1,
+    sTitleIntroCollisionWarningObjGfx2,
+    sTitleIntroCollisionWarningObjGfx3,
+    sTitleIntroCollisionWarningObjGfx4,
+    sTitleIntroCollisionWarningObjGfx5,
 };
 
 static u8 sBlob_79c474_79c4a8[] = INCBIN_U8("data/Blob_79c474_79c4a8.bin");

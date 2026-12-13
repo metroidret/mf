@@ -538,6 +538,19 @@ extern const u32 sIntroSamusHelmetCloseupBgGfx3[812];
 extern const u32 sIntroSamusHelmetCloseupBgGfx4[844];
 extern const u32 sIntroSamusHelmetCloseupBgGfx5[403];
 
+extern const u32 sTitleIntroCollisionWarningBgGfx0[462];
+extern const u32 sTitleIntroCollisionWarningBgGfx1[569];
+extern const u32 sTitleIntroCollisionWarningBgGfx2[729];
+extern const u32 sTitleIntroCollisionWarningBgGfx3[545];
+extern const u32 sTitleIntroCollisionWarningBgGfx4[546];
+
+extern const u32 sTitleIntroCollisionWarningObjGfx0[433];
+extern const u32 sTitleIntroCollisionWarningObjGfx1[459];
+extern const u32 sTitleIntroCollisionWarningObjGfx2[199];
+extern const u32 sTitleIntroCollisionWarningObjGfx3[227];
+extern const u32 sTitleIntroCollisionWarningObjGfx4[256];
+extern const u32 sTitleIntroCollisionWarningObjGfx5[144];
+
 extern const u32 sTitleIntroSpaceBgTilemap_Unused[385];
 extern const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW];
 extern const u32 sTitleIntroCollisionWarningBgTilemap[368];

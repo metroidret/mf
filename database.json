@@ -28338,10 +28338,98 @@
     "size": 4
   },
   {
-    "path": "Blob_64e470_658be0.bin",
-    "count": "0xA770",
+    "path": "title_intro/collision_warning_bg_0.gfx.lz",
+    "count": "0x1CE",
     "addr": {
       "us": "0x64E470"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_bg_1.gfx.lz",
+    "count": "0x239",
+    "addr": {
+      "us": "0x64EBA8"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_bg_2.gfx.lz",
+    "count": "0x2D9",
+    "addr": {
+      "us": "0x64F48C"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_bg_3.gfx.lz",
+    "count": "0x221",
+    "addr": {
+      "us": "0x64FFF0"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_bg_4.gfx.lz",
+    "count": "0x222",
+    "addr": {
+      "us": "0x650874"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_0.gfx.lz",
+    "count": "0x1B1",
+    "addr": {
+      "us": "0x6510FC"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_1.gfx.lz",
+    "count": "0x1CB",
+    "addr": {
+      "us": "0x6517C0"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_2.gfx.lz",
+    "count": "0xC7",
+    "addr": {
+      "us": "0x651EEC"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_3.gfx.lz",
+    "count": "0xE3",
+    "addr": {
+      "us": "0x652208"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_4.gfx.lz",
+    "count": "0x100",
+    "addr": {
+      "us": "0x652594"
+    },
+    "size": 4
+  },
+  {
+    "path": "title_intro/collision_warning_obj_5.gfx.lz",
+    "count": "0x90",
+    "addr": {
+      "us": "0x652994"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_652bd4_658be0.bin",
+    "count": "0x600C",
+    "addr": {
+      "us": "0x652BD4"
     },
     "size": 1
   },

@@ -31667,7 +31667,20 @@ const u32 sIntroSamusHelmetCloseupBgGfx3[812] = INCBIN_U32("data/new_file_intro/
 const u32 sIntroSamusHelmetCloseupBgGfx4[844] = INCBIN_U32("data/new_file_intro/samus_helmet_closeup_bg_4.gfx.lz");
 const u32 sIntroSamusHelmetCloseupBgGfx5[403] = INCBIN_U32("data/new_file_intro/samus_helmet_closeup_bg_5.gfx.lz");
 
-static const u8 sBlob_64e470_658be0[] = INCBIN_U8("data/Blob_64e470_658be0.bin");
+const u32 sTitleIntroCollisionWarningBgGfx0[462] = INCBIN_U32("data/title_intro/collision_warning_bg_0.gfx.lz");
+const u32 sTitleIntroCollisionWarningBgGfx1[569] = INCBIN_U32("data/title_intro/collision_warning_bg_1.gfx.lz");
+const u32 sTitleIntroCollisionWarningBgGfx2[729] = INCBIN_U32("data/title_intro/collision_warning_bg_2.gfx.lz");
+const u32 sTitleIntroCollisionWarningBgGfx3[545] = INCBIN_U32("data/title_intro/collision_warning_bg_3.gfx.lz");
+const u32 sTitleIntroCollisionWarningBgGfx4[546] = INCBIN_U32("data/title_intro/collision_warning_bg_4.gfx.lz");
+
+const u32 sTitleIntroCollisionWarningObjGfx0[433] = INCBIN_U32("data/title_intro/collision_warning_obj_0.gfx.lz");
+const u32 sTitleIntroCollisionWarningObjGfx1[459] = INCBIN_U32("data/title_intro/collision_warning_obj_1.gfx.lz");
+const u32 sTitleIntroCollisionWarningObjGfx2[199] = INCBIN_U32("data/title_intro/collision_warning_obj_2.gfx.lz");
+const u32 sTitleIntroCollisionWarningObjGfx3[227] = INCBIN_U32("data/title_intro/collision_warning_obj_3.gfx.lz");
+const u32 sTitleIntroCollisionWarningObjGfx4[256] = INCBIN_U32("data/title_intro/collision_warning_obj_4.gfx.lz");
+const u32 sTitleIntroCollisionWarningObjGfx5[144] = INCBIN_U32("data/title_intro/collision_warning_obj_5.gfx.lz");
+
+static const u8 sBlob_652bd4_658be0[] = INCBIN_U8("data/Blob_652bd4_658be0.bin");
 
 const u32 sTitleIntroSpaceBgTilemap_Unused[385] = INCBIN_U32("data/title_intro/space_bg_unused.tm.lz");
 const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW] = INCBIN_U16("data/title_intro/samus_sitting_bg.pal");
