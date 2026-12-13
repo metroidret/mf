@@ -12673,14 +12673,6 @@
     "size": 2
   },
   {
-    "path": "Blob_39aa34_39aae0.bin",
-    "count": "0xAC",
-    "addr": {
-      "us": "0x39AA34"
-    },
-    "size": 1
-  },
-  {
     "path": "sprites/gunship_end.gfx",
     "count": "0xE00",
     "addr": {
