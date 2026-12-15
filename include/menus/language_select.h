@@ -4,7 +4,7 @@
 #include "types.h"
 
 bools32 SetLanguage(s8 language);
-void unk_a13e0(void);
+void LanguageSelectInit(void);
 bools32 unk_a147c(void);
 void LanguageSelectVBlank(void);
 

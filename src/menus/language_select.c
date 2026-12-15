@@ -9,7 +9,7 @@ bools32 SetLanguage(s8 language)
     return TRUE;
 };
 
-void unk_a13e0(void)
+void LanguageSelectInit(void)
 {
     WRITE_16(REG_IME, 0);
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
