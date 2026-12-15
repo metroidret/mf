@@ -513,6 +513,10 @@ SECTIONS {
 
         asm/disasm_0x0809e598.o(.text);
 
+        src/menus/language_select.o(.text);
+
+        asm/disasm_0x080a13d0.o(.text);
+
         src/ending.o(.text);
 
         *libgcc.a:_call_via_rX.o(.text);
