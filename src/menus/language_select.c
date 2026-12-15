@@ -7,7 +7,7 @@ bools32 SetLanguage(s8 language)
 {
     gLanguage = LANGUAGE_ENGLISH;
     return TRUE;
-};
+}
 
 void LanguageSelectInit(void)
 {
@@ -47,4 +47,4 @@ void LanguageSelectVBlank(void)
 bools32 unk_a147c(void)
 {
     return TRUE;
-};
+}
