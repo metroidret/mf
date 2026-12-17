@@ -26304,7 +26304,6 @@
     },
     "size": 4
   },
-
   {
     "path": "menus/erase_sram_menu_confirm_english.gfx.lz",
     "count": "0xBF",
@@ -28906,20 +28905,108 @@
     "size": 4
   },
   {
-    "path": "Blob_73cfac_740f08.bin",
-    "count": "0x3F5C",
+    "path": "menus/file_select/file_overlay_text.tm.lz",
+    "count": "0xF5",
     "addr": {
       "us": "0x73CFAC"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/file_action_panel_text.tm.lz",
+    "count": "0x9B",
+    "addr": {
+      "us": "0x73D380"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/secondary_panel_text.tm.lz",
+    "count": "0x9A",
+    "addr": {
+      "us": "0x73D5EC"
+    },
+    "size": 4
+  },
+  {
+    "path": "Blob_73d854_73dac4.bin",
+    "count": "0x270",
+    "addr": {
+      "us": "0x73D854"
     },
     "size": 1
   },
   {
-    "path": "Blob_742f66_7478a0.bin",
-    "count": "0x493A",
+    "path": "menus/file_select/73dac4.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x73DAC4"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_73dae4_73db84.bin",
+    "count": "0xA0",
+    "addr": {
+      "us": "0x73DAE4"
+    },
+    "size": 1
+  },
+  {
+    "path": "menus/file_select/text.pal",
+    "count": "0x10",
+    "addr": {
+      "us": "0x73DB84"
+    },
+    "size": 2
+  },
+  {
+    "path": "menus/file_select/object.gfx.lz",
+    "count": "0x585",
+    "addr": {
+      "us": "0x73DC20"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/object.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x740D08"
+    },
+    "size": 2
+  },
+  {
+    "path": "Blob_742f66_742fb4.bin",
+    "count": "0x4E",
     "addr": {
       "us": "0x742F66"
     },
     "size": 1
+  },
+  {
+    "path": "menus/file_select/background.gfx.lz",
+    "count": "0x104B",
+    "addr": {
+      "us": "0x742FB4"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/background.tm.lz",
+    "count": "0x170",
+    "addr": {
+      "us": "0x7470E0"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/background.pal",
+    "count": "0x100",
+    "addr": {
+      "us": "0x7476A0"
+    },
+    "size": 2
   },
   {
     "path": "ending/7478a0.pal",
@@ -29490,14 +29577,6 @@
     "size": 1
   },
   {
-    "path": "Blob_79bec0_79c128.bin",
-    "count": "0x268",
-    "addr": {
-      "us": "0x79BEC0"
-    },
-    "size": 1
-  },
-  {
     "path": "Blob_79c394_79c3ac.bin",
     "count": "0x18",
     "addr": {
@@ -29506,18 +29585,18 @@
     "size": 1
   },
   {
-    "path": "Blob_79e890_79ea08.bin",
-    "count": "0x178",
+    "path": "Blob_79e8c8_79ea08.bin",
+    "count": "0x140",
     "addr": {
-      "us": "0x79E890"
+      "us": "0x79E8C8"
     },
     "size": 1
   },
   {
-    "path": "Blob_79ec60_79eca0.bin",
-    "count": "0x40",
+    "path": "Blob_79ec84_79eca0.bin",
+    "count": "0x1C",
     "addr": {
-      "us": "0x79EC60"
+      "us": "0x79EC84"
     },
     "size": 1
   }

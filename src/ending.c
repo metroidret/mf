@@ -1,3 +1,4 @@
+#include "ending.h"
 #include "globals.h"
 #include "init_helpers.h"
 #include "macros.h"
@@ -12,15 +13,7 @@
 #include "structs/ending.h"
 #include "structs/samus.h"
 
-void CreditsInit(void);
-boolu32 CreditsProcess(void);
-u32 CreditsDisplayLine(u32 line);
-boolu32 EndingSamusPosingInit(void);
-boolu32 EndingFadeIn(void);
-boolu32 EndingSamusPosing(void);
-boolu32 EndingSamusPosingTransforming(void);
-boolu32 EndingImageInit(void);
-boolu32 EndingImage(void);
+static u8 sBlob_79ec84_79eca0[] = INCBIN_U8("data/Blob_79ec84_79eca0.bin");
 
 static boolu32 (*sEndingSamusPosingFunctionPointers[7]) (void) = {
     EndingSamusPosingInit,
@@ -40,7 +33,7 @@ static boolu32 (*sEndingImageFunctionPointers[3]) (void) = {
 
 /**
  * @brief a1c84 | 78 | Main handler for the credits
- * 
+ *
  * @return boolu32 Finished
  */
 boolu32 CreditsHandler(void)
@@ -86,7 +79,7 @@ boolu32 CreditsHandler(void)
 
 /**
  * @brief a1cfc | c | VBlank for the ending/credits init functions
- * 
+ *
  */
 void EndingInitFunctionsVBlank(void)
 {
@@ -95,7 +88,7 @@ void EndingInitFunctionsVBlank(void)
 
 /**
  * @brief a1d08 | 68 | VBlank for the credits roll
- * 
+ *
  */
 void CreditsVBlank(void)
 {
@@ -111,7 +104,7 @@ void CreditsVBlank(void)
 
 /**
  * @brief a1d70 | 58 | VBlank for Samus posing after credits
- * 
+ *
  */
 void EndingSamusPosingVBlank(void)
 {
@@ -124,7 +117,7 @@ void EndingSamusPosingVBlank(void)
 
 /**
  * @brief a1dc8 | 9c | VBlank for the ending image display
- * 
+ *
  */
 void EndingImageVBlank(void)
 {
@@ -135,7 +128,7 @@ void EndingImageVBlank(void)
         DMA3_COPY_16(ENDING_DATA.creditLineTilemap_1, VRAM_BASE + ENDING_DATA.unk_8C, 32);
         DMA3_COPY_16(ENDING_DATA.creditLineTilemap_1, VRAM_BASE + ENDING_DATA.unk_90, 32);
     }
-    
+
     WRITE_16(REG_BLDY, gWrittenToBldy);
     WRITE_16(REG_BG0VOFS, MOD_AND(gBg0YPosition / 16, 512));
     WRITE_16(REG_BG1VOFS, MOD_AND(gBg1YPosition / 16, 512));
@@ -143,7 +136,7 @@ void EndingImageVBlank(void)
 
 /**
  * @brief a1e64 | 28 | HBlank code for Samus posing after credits
- * 
+ *
  */
 void EndingSamusPosingHBlankCode(void)
 {
@@ -155,7 +148,7 @@ void EndingSamusPosingHBlankCode(void)
 
 /**
  * @brief a1e8c | 260 | Setup for the credits roll
- * 
+ *
  */
 void CreditsInit(void)
 {
@@ -168,15 +161,15 @@ void CreditsInit(void)
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
     WRITE_16(REG_IME, TRUE);
-    
+
     CallbackSetVBlank(EndingInitFunctionsVBlank);
 
     WRITE_16(REG_DISPCNT, 0);
-    
+
     DMA3_FILL_32(0, &gNonGameplayRam, sizeof(gNonGameplayRam));
-    
+
     ClearGfxRam();
-    
+
     DMA3_COPY_16(sCreditsCharacterGfx, VRAM_BASE, 0x400);
     DMA3_COPY_16(sCreditsCharacterGfx + 0x800, VRAM_BASE + 0x800, 0x400);
     DMA3_COPY_16(sCreditsCharacterGfx + 0x1000, VRAM_BASE + 0x1000, 0x200);
@@ -185,13 +178,13 @@ void CreditsInit(void)
     DMA3_COPY_16(sCreditsCopyrightText3_Gfx, VRAM_BASE + 0x1C00, 0x160);
     DMA3_COPY_16(sCreditsCopyrightText4_Gfx, VRAM_BASE + 0x2000, 0x120);
     DMA3_COPY_16(sPal_7478A0, PALRAM_BASE, 0x30);
-    
+
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(0, 16, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_OBJ);
-    
+
     gNextOamSlot = 0;
     ResetFreeOam();
-    
+
     gBg0XPosition = 0;
     gBg0YPosition = 0;
     gBg1XPosition = 0;
@@ -209,38 +202,38 @@ void CreditsInit(void)
     WRITE_16(REG_BG2VOFS, 0);
     WRITE_16(REG_BG3HOFS, 0);
     WRITE_16(REG_BG3VOFS, 0);
-    
+
     ENDING_DATA.unk_8 = 128;
-    
+
     minutes = gInGameTimer.hours * 60 + gInGameTimer.minutes;
     if (minutes < 120)
         ENDING_DATA.unk_99 = 2;
     else if (minutes < 240)
         ENDING_DATA.unk_99 = 1;
-    
+
     energyTanks = (gEquipment.maxEnergy - 99) / 100;
     if (energyTanks < 0)
         energyTanks = 0;
-    
+
     missileTanks = (gEquipment.maxMissiles - 10) / 5;
     if (missileTanks < 0)
         missileTanks = 0;
-    
+
     powerBombTanks = (gEquipment.maxPowerBombs - 10) / 2;
     if (powerBombTanks < 0)
         powerBombTanks = 0;
-    
+
     ENDING_DATA.completionPercentage = energyTanks + missileTanks + powerBombTanks;
     if (ENDING_DATA.completionPercentage > 100)
         ENDING_DATA.completionPercentage = 100;
-    
+
     PlayMusic(MUSIC_ENDING, 14);
     CallbackSetVBlank(CreditsVBlank);
 }
 
 /**
  * @brief a20ec | 1f4 | Processes the credits and ending sequence
- * 
+ *
  * @return boolu32 Finished
  */
 boolu32 CreditsProcess(void)
@@ -252,18 +245,18 @@ boolu32 CreditsProcess(void)
     s32 i;
 
     finished = FALSE;
-    
+
     switch (ENDING_DATA.stage)
     {
         case 0:
             if (ENDING_DATA.unk_8 > 127)
             {
                 ENDING_DATA.unk_8 = MOD_AND(ENDING_DATA.unk_8, 128);
-                
+
                 if (ENDING_DATA.unk_2 == ENDING_DATA.unk_4)
                 {
                     lineHeight = CreditsDisplayLine(ENDING_DATA.currentCreditLine);
-                    
+
                     if (lineHeight == 9)
                     {
                         ENDING_DATA.stage++;
@@ -272,30 +265,30 @@ boolu32 CreditsProcess(void)
                     {
                         temp_r3 = ENDING_DATA.unk_4 * 0x40;
                         var_r0 = temp_r3 + 0x500;
-                        
+
                         if (var_r0 > 0x7FF)
                             var_r0 = MOD_AND(var_r0, 0x800);
-                        
+
                         ENDING_DATA.unk_8C = var_r0 + 0x8000;
                         var_r0 = temp_r3 + 0x540;
-                        
+
                         if (var_r0 > 0x7FF)
                             var_r0 = MOD_AND(var_r0, 0x800);
-                        
+
                         ENDING_DATA.unk_90 = var_r0 + 0x8000;
                         ENDING_DATA.unk_4 += lineHeight;
                         ENDING_DATA.currentCreditLine++;
                         ENDING_DATA.unk_0++;
                     }
                 }
-                
+
                 ENDING_DATA.unk_2++;
             }
-            
+
             ENDING_DATA.unk_8 += 9;
             gBg0YPosition += 9;
             break;
-        
+
         case 1:
             for (i = 0; i < ARRAY_SIZE(ENDING_DATA.creditLineTilemap_1); i++)
             {
@@ -305,9 +298,9 @@ boolu32 CreditsProcess(void)
 
             if (ENDING_DATA.timer++ > 512)
             {
-                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL | 
-                    BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT | 
-                    BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL | 
+                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL |
+                    BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT |
+                    BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL |
                     BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
 
                 gWrittenToBldy = 0;
@@ -315,7 +308,7 @@ boolu32 CreditsProcess(void)
                 ENDING_DATA.stage++;
             }
             break;
-        
+
         case 2:
         case 5:
         case 8:
@@ -331,19 +324,19 @@ boolu32 CreditsProcess(void)
                 ENDING_DATA.stage++;
             }
             break;
-        
+
         case 3:
             if (sEndingSamusPosingFunctionPointers[ENDING_DATA.unk_98]())
                 ENDING_DATA.stage++;
 
             gBg2YPosition += 4;
             break;
-        
+
         case 4:
         case 7:
-            WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL | 
-                BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT | 
-                BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL | 
+            WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL |
+                BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT |
+                BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL |
                 BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
 
             gWrittenToBldy = 0;
@@ -352,24 +345,24 @@ boolu32 CreditsProcess(void)
             ENDING_DATA.unk_98 = 0;
             ENDING_DATA.stage++;
             break;
-        
+
         case 6:
             if (sEndingImageFunctionPointers[ENDING_DATA.unk_98]())
                 ENDING_DATA.stage++;
             break;
-        
+
         case 9:
             finished++;
             FadeMusic(CONVERT_SECONDS(0.5f));
             break;
     }
-    
+
     return finished;
 }
 
 /**
  * @brief a22e0 | 26c | Displays a credit line
- * 
+ *
  * @param line Line
  * @return u32 Height of line in tiles
  */
@@ -389,7 +382,7 @@ u32 CreditsDisplayLine(u32 line)
     }
 
     i = 0;
-    
+
     switch (pCredits->type)
     {
         case CREDIT_LINE_TYPE_BLUE:
@@ -399,7 +392,7 @@ u32 CreditsDisplayLine(u32 line)
                 {
                     break;
                 }
-            
+
                 if (pCredits->text[i] >= 'A' && pCredits->text[i] <= 'Z')
                 {
                     ENDING_DATA.creditLineTilemap_1[i] = pCredits->text[i] + 0xFC0;
@@ -419,10 +412,10 @@ u32 CreditsDisplayLine(u32 line)
 
                 i++;
             }
-        
+
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_RED:
             while (TRUE)
             {
@@ -450,14 +443,14 @@ u32 CreditsDisplayLine(u32 line)
 
                 i++;
             }
-            
+
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_END:
             lineHeight = 9;
             break;
-        
+
         case CREDIT_LINE_TYPE_ALL_RIGHTS:
             for (i = 8; i < 22; i++)
                 ENDING_DATA.creditLineTilemap_1[i] = i + 0x98;
@@ -468,28 +461,28 @@ u32 CreditsDisplayLine(u32 line)
         case CREDIT_LINE_TYPE_BLANK:
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_THE_COPYRIGHT:
             for (i = 6; i < 24; i++)
                 ENDING_DATA.creditLineTilemap_1[i] = i + 0xBA;
-        
+
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_SCENARIO:
             for (i = 4; i < 26; i++)
                 ENDING_DATA.creditLineTilemap_1[i] = i + 0xDC;
-        
+
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_RESERVED:
             for (i = 6; i < 24; i++)
                 ENDING_DATA.creditLineTilemap_1[i] = i + 0xFA;
-        
+
             lineHeight = 1;
             break;
-        
+
         case CREDIT_LINE_TYPE_WHITE_BIG:
             while (TRUE)
             {
@@ -497,7 +490,7 @@ u32 CreditsDisplayLine(u32 line)
                 {
                     break;
                 }
-            
+
                 if (pCredits->text[i] >= 'A' && pCredits->text[i] <= 'Z')
                 {
                     ENDING_DATA.creditLineTilemap_1[i] = pCredits->text[i] + 0xFFDF;
@@ -532,13 +525,13 @@ u32 CreditsDisplayLine(u32 line)
             lineHeight = 2;
             break;
     }
-    
+
     return lineHeight;
 }
 
 /**
  * @brief a254c | 170 | Setup for Samus posing after the credits
- * 
+ *
  * @return boolu32 Always false
  */
 boolu32 EndingSamusPosingInit(void)
@@ -562,8 +555,8 @@ boolu32 EndingSamusPosingInit(void)
     WRITE_16(REG_BG1CNT, CREATE_BGCNT(2, 30, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(0, 29, BGCNT_LOW_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG2 | DCNT_OBJ);
-    WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL | BLDCNT_BG3_FIRST_TARGET_PIXEL | 
-        BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT | BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | 
+    WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL | BLDCNT_BG3_FIRST_TARGET_PIXEL |
+        BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT | BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL |
         BLDCNT_BG2_SECOND_TARGET_PIXEL | BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
 
     gBg0YPosition = 0;
@@ -574,7 +567,7 @@ boolu32 EndingSamusPosingInit(void)
     ENDING_DATA.unk_4 = 0;
     ENDING_DATA.currentCreditLine = 0;
     ENDING_DATA.unk_98++;
-    
+
     CallbackSetVBlank(EndingSamusPosingVBlank);
 
     DMA3_COPY_16(EndingSamusPosingHBlankCode, &ENDING_DATA.unk_270, 32);
@@ -586,7 +579,7 @@ boolu32 EndingSamusPosingInit(void)
 
 /**
  * @brief a26bc | 58 | Handles fading in Samus posing and ending image
- * 
+ *
  * @return boolu32 Always false
  */
 boolu32 EndingFadeIn(void)
@@ -595,7 +588,7 @@ boolu32 EndingFadeIn(void)
     {
         if (ENDING_DATA.unk_97 & 1)
             gWrittenToBldy--;
-        
+
         ENDING_DATA.unk_97++;
     }
     else
@@ -604,13 +597,13 @@ boolu32 EndingFadeIn(void)
         ENDING_DATA.unk_98++;
         ENDING_DATA.unk_97 = 0;
     }
-    
+
     return FALSE;
 }
 
 /**
  * @brief a2714 | 1d8 | Processes Samus posing after the credits
- * 
+ *
  * @return boolu32 Always false
  */
 boolu32 EndingSamusPosing(void)
@@ -624,37 +617,37 @@ boolu32 EndingSamusPosing(void)
     {
         case 0:
             index = ENDING_DATA.unk_98 - 2;
-            
+
             if (ENDING_DATA.unk_98 & 1)
                 offset = 0x8000;
-            else 
+            else
                 offset = 0xA800;
-            
+
             LZ77UncompVram(sPreResultsSamusBgGfxPointers1[index], VRAM_BASE + offset);
             break;
-        
+
         case CONVERT_SECONDS(1.f / 60):
             index = ENDING_DATA.unk_98 - 2;
 
             if (ENDING_DATA.unk_98 & 1)
                 offset = 0x9000;
-            else 
+            else
                 offset = 0xB800;
 
             LZ77UncompVram(sPreResultsSamusBgGfxPointers2[index], VRAM_BASE + offset);
             break;
-        
+
         case CONVERT_SECONDS(1.f / 30):
             index = ENDING_DATA.unk_98 - 2;
 
             if (ENDING_DATA.unk_98 & 1)
                 offset = 0xF800;
-            else 
+            else
                 offset = 0xF000;
-                
+
             LZ77UncompVram(sPreResultsSamusBgTilemapPointers[index], VRAM_BASE + offset);
             break;
-        
+
         case CONVERT_SECONDS(5.f / 6):
             gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
             gWrittenToBldalpha_Evb = 0;
@@ -663,63 +656,63 @@ boolu32 EndingSamusPosing(void)
             temp1 = REG_BLDALPHA;
             temp2 = BLDALPHA_MAX_VALUE;
             WRITE_16(temp1, temp2);
-            
+
             if (ENDING_DATA.unk_98 & 1)
-                WRITE_16(REG_BLDCNT, BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT | 
+                WRITE_16(REG_BLDCNT, BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT |
                     BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL);
             else
-                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT | 
+                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT |
                     BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL);
-            
+
             WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG1 | DCNT_BG2 | DCNT_OBJ);
             ENDING_DATA.unk_2 = 1;
             break;
-        
+
         case CONVERT_SECONDS(1 + 2.f / 3):
             WRITE_16(REG_BLDCNT, 0);
-            
-            if (ENDING_DATA.unk_98 & 1) 
+
+            if (ENDING_DATA.unk_98 & 1)
             {
                 WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG2 | DCNT_OBJ);
                 WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 31, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
                 WRITE_16(REG_BG1CNT, CREATE_BGCNT(2, 30, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
-            } 
+            }
             else
             {
                 WRITE_16(REG_DISPCNT, DCNT_BG1 | DCNT_BG2 | DCNT_OBJ);
                 WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 31, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
                 WRITE_16(REG_BG1CNT, CREATE_BGCNT(2, 30, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
             }
-        
+
             ENDING_DATA.unk_2 = 0;
             ENDING_DATA.timer = 0;
             ENDING_DATA.unk_97 = 0;
             ENDING_DATA.unk_98++;
             break;
     }
-    
-    if (ENDING_DATA.unk_2 == 1 && ENDING_DATA.unk_97++ > 1) 
+
+    if (ENDING_DATA.unk_2 == 1 && ENDING_DATA.unk_97++ > 1)
     {
         ENDING_DATA.unk_97 = 0;
-            
+
         if (gWrittenToBldalpha_Eva)
             gWrittenToBldalpha_Eva--;
-                
+
         if (gWrittenToBldalpha_Evb < BLDALPHA_MAX_VALUE)
             gWrittenToBldalpha_Evb++;
 
         WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     }
-    
+
     return FALSE;
 }
 
 /**
  * @brief a28ec | 448 | Processes Samus transforming her suit after the credits
- * 
+ *
  * @return boolu32 finished
  */
-boolu32 EndingSamusPosingTransforming(void) 
+boolu32 EndingSamusPosingTransforming(void)
 {
     boolu32 finished;
     u16* src;
@@ -731,19 +724,19 @@ boolu32 EndingSamusPosingTransforming(void)
     u32 temp2;
 
     finished = FALSE;
-    
-    switch (ENDING_DATA.timer++) 
+
+    switch (ENDING_DATA.timer++)
     {
         case CONVERT_SECONDS(5.f / 6):
             gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
             gWrittenToBldalpha_Evb = 0;
-            
+
             //WRITE_16(REG_BLDALPHA, BLDALPHA_MAX_VALUE); // Doesn't match
             temp1 = REG_BLDALPHA;
             temp2 = BLDALPHA_MAX_VALUE;
             WRITE_16(temp1, temp2);
-            
-            WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT | 
+
+            WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_ALPHA_BLENDING_EFFECT |
                 BLDCNT_BG2_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
             ENDING_DATA.unk_9B = 1;
             ENDING_DATA.unk_9D = 1;
@@ -800,7 +793,7 @@ boolu32 EndingSamusPosingTransforming(void)
                 LZ77UncompVram(sPreResultsSamusSuitlessBgGfx1, VRAM_BASE + 0x8000);
             }
             break;
-        
+
         case CONVERT_SECONDS(2 + 22.f / 60):
             if (ENDING_DATA.unk_99 == 1)
             {
@@ -817,7 +810,7 @@ boolu32 EndingSamusPosingTransforming(void)
             {
                 LZ77UncompVram(sTilemap_75E990, VRAM_BASE + 0xF000);
             }
-            else if (ENDING_DATA.unk_99) 
+            else if (ENDING_DATA.unk_99)
             {
                 LZ77UncompVram(sTilemap_75EB94, VRAM_BASE + 0xF000);
             }
@@ -833,12 +826,12 @@ boolu32 EndingSamusPosingTransforming(void)
                 DMA3_COPY_16(sPreResultsSamusSuitlessBgPal, PALRAM_BASE + 6 * PAL_ROW_SIZE, 10 * PAL_ROW);
             }
             break;
-        
+
         case CONVERT_SECONDS(2 + 5.f / 6):
-            if (ENDING_DATA.unk_99 == 1) 
+            if (ENDING_DATA.unk_99 == 1)
             {
                 ENDING_DATA.unk_A0 = (u16*)sOamFrame_749d18;
-            } 
+            }
             else if (ENDING_DATA.unk_99)
             {
                 ENDING_DATA.unk_A0 = (u16*)sOamFrame_749d3e;
@@ -851,20 +844,20 @@ boolu32 EndingSamusPosingTransforming(void)
             {
                 gWrittenToBldalpha_Eva = BLDALPHA_MAX_VALUE;
                 gWrittenToBldalpha_Evb = 0;
-                
+
                 //WRITE_16(REG_BLDALPHA, BLDALPHA_MAX_VALUE); // Doesn't match
                 temp1 = REG_BLDALPHA;
                 temp2 = BLDALPHA_MAX_VALUE;
                 WRITE_16(temp1, temp2);
-                
-                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | 
+
+                WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL |
                     BLDCNT_ALPHA_BLENDING_EFFECT | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL);
                 WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG1 | DCNT_BG2 | DCNT_OBJ | DCNT_WIN0 | DCNT_WINOBJ);
                 ENDING_DATA.unk_2 = 1;
                 ENDING_DATA.unk_97 = 0;
             }
             break;
-        
+
         case CONVERT_SECONDS(4 + 1.f / 2):
             if (ENDING_DATA.unk_99)
             {
@@ -881,19 +874,19 @@ boolu32 EndingSamusPosingTransforming(void)
             break;
     }
 
-    if (ENDING_DATA.unk_2 == 1 && ENDING_DATA.unk_97++ > 1) 
+    if (ENDING_DATA.unk_2 == 1 && ENDING_DATA.unk_97++ > 1)
     {
         ENDING_DATA.unk_97 = 0;
-            
+
         if (gWrittenToBldalpha_Eva)
             gWrittenToBldalpha_Eva--;
-                
+
         if (gWrittenToBldalpha_Evb < BLDALPHA_MAX_VALUE)
             gWrittenToBldalpha_Evb++;
-            
+
         WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
     }
-    
+
     if (ENDING_DATA.unk_96)
         ENDING_DATA.currentCreditLine++;
 
@@ -905,7 +898,7 @@ boolu32 EndingSamusPosingTransforming(void)
         src = ENDING_DATA.unk_A0;
         part = *src++;
         nextSlot = (u8)part;
-        
+
         for (currSlot = 0; currSlot < nextSlot; currSlot++)
         {
             part = *src++;
@@ -920,7 +913,7 @@ boolu32 EndingSamusPosingTransforming(void)
             gOamData[currSlot].split.x = (part + 0x82) & 0x1FF;
 
             *dst = *src++;
-            
+
             gOamData[currSlot].split.priority = ENDING_DATA.unk_9D;
 
             dst += 2;
@@ -929,21 +922,21 @@ boolu32 EndingSamusPosingTransforming(void)
 
     gNextOamSlot = nextSlot;
     ResetFreeOam();
-    
+
     return finished;
 }
 
 /**
  * @brief a2d34 | 378 | Setup for the ending image
- * 
+ *
  * @return boolu32 Always false
  */
-boolu32 EndingImageInit(void) 
+boolu32 EndingImageInit(void)
 {
     s32 ending;
     u32 value;
     s32 i;
-    
+
     WRITE_16(REG_IME, 0);
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
     WRITE_16(REG_IE, READ_16(REG_IE) & ~IF_HBLANK);
@@ -952,7 +945,7 @@ boolu32 EndingImageInit(void)
     CallbackSetVBlank(EndingInitFunctionsVBlank);
 
     WRITE_16(REG_DISPCNT, 0);
-    
+
     if (ENDING_DATA.completionPercentage > 99)
     {
         ending = 3;
@@ -1038,9 +1031,9 @@ boolu32 EndingImageInit(void)
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(0, 30, BGCNT_HIGH_MID_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG1CNT, CREATE_BGCNT(2, 31, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG1 | DCNT_OBJ);
-    WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL | 
-        BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT | 
-        BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL | 
+    WRITE_16(REG_BLDCNT, BLDCNT_BG0_FIRST_TARGET_PIXEL | BLDCNT_BG1_FIRST_TARGET_PIXEL | BLDCNT_BG2_FIRST_TARGET_PIXEL |
+        BLDCNT_BG3_FIRST_TARGET_PIXEL | BLDCNT_OBJ_FIRST_TARGET_PIXEL | BLDCNT_BRIGHTNESS_DECREASE_EFFECT |
+        BLDCNT_BG0_SECOND_TARGET_PIXEL | BLDCNT_BG1_SECOND_TARGET_PIXEL | BLDCNT_BG2_SECOND_TARGET_PIXEL |
         BLDCNT_BG3_SECOND_TARGET_PIXEL | BLDCNT_OBJ_SECOND_TARGET_PIXEL);
 
     gNextOamSlot = 0;
@@ -1076,15 +1069,15 @@ boolu32 EndingImageInit(void)
 
     CallbackSetVBlank(EndingImageVBlank);
 
-    return FALSE;    
+    return FALSE;
 }
 
 /**
  * @brief a30ac | 380 | Processes the ending image display
- * 
+ *
  * @return boolu32 Finished
  */
-boolu32 EndingImage(void) 
+boolu32 EndingImage(void)
 {
     boolu32 finished;
     s32 i;
@@ -1094,79 +1087,79 @@ boolu32 EndingImage(void)
     s32 currSlot;
     s32 nextSlot;
     u16 part;
-    
+
     finished = FALSE;
-    
-    switch (gLanguage) 
+
+    switch (gLanguage)
     {
         case LANGUAGE_GERMAN:
         case LANGUAGE_FRENCH:
         case LANGUAGE_SPANISH:
             break;
-        
+
         case LANGUAGE_ITALIAN:
         default:
-            if (ENDING_DATA.timer == CONVERT_SECONDS(6 + 1.f / 4)) 
+            if (ENDING_DATA.timer == CONVERT_SECONDS(6 + 1.f / 4))
             {
                 EndingImageDisplayLinePermanently(2);
-            } 
-            else if (ENDING_DATA.timer == CONVERT_SECONDS(6 + 1.f / 3)) 
+            }
+            else if (ENDING_DATA.timer == CONVERT_SECONDS(6 + 1.f / 3))
             {
                 EndingImageLoadTextOam(2);
             }
             break;
     }
-    
-    switch (ENDING_DATA.timer++) 
+
+    switch (ENDING_DATA.timer++)
     {
         case 0:
             EndingDrawIgtAndCompletionPercentage();
             ENDING_DATA.unk_2 = 1;
             break;
-        
+
         case CONVERT_SECONDS(1.f / 2):
             EndingImageLoadTextOam(0);
             ENDING_DATA.unk_97 = 1;
             break;
-        
+
         //case CONVERT_SECONDS(1 + 5.f / 6): // No match
         case CONVERT_SECONDS(11.f / 6):
             EndingImageDisplayLinePermanently(0);
             break;
-        
+
         case CONVERT_SECONDS(3):
             EndingImageDisplayLinePermanently(1);
             break;
-        
+
         case CONVERT_SECONDS(5 + 1.f / 2):
             EndingImageLoadTextOam(1);
             break;
-        
+
         case CONVERT_SECONDS(7 + 2.f / 3):
             EndingImageDisplayLinePermanently(3);
             break;
-        
+
         case CONVERT_SECONDS(8 + 5.f / 6):
             EndingImageDisplayLinePermanently(4);
             break;
-        
+
         case CONVERT_SECONDS(13):
             EndingImageDisplayLinePermanently(5);
             break;
-        
+
         case CONVERT_SECONDS(22 + 14.f / 15):
             if (!(gChangedInput & (KEY_A | KEY_B | KEY_START)))
                 ENDING_DATA.timer--;
             break;
-        
+
         case CONVERT_SECONDS(27 + 11.f / 15):
             finished++;
             break;
     }
-    
-    if (ENDING_DATA.unk_2 == 1) 
+
+    if (ENDING_DATA.unk_2 == 1)
     {
-        if (ENDING_DATA.unk_8 > 127) 
+        if (ENDING_DATA.unk_8 > 127)
         {
             ENDING_DATA.unk_8 = MOD_AND(ENDING_DATA.unk_8, 128);
             ENDING_DATA.unk_8C = ((u16)-64 - ENDING_DATA.unk_4 * 64);
@@ -1178,54 +1171,54 @@ boolu32 EndingImage(void)
         gBg0YPosition -= 6;
         gBg1YPosition -= 6;
         ENDING_DATA.unk_8 += 6;
-        
+
         if (!gBg0YPosition || (gBg0YPosition & 0x8000))
         {
             gBg0YPosition = 0;
             ENDING_DATA.unk_2 = 0;
         }
     }
-    
-    if (ENDING_DATA.unk_97 == 1) 
+
+    if (ENDING_DATA.unk_97 == 1)
     {
         for (currSlot = 6; currSlot < ENDING_DATA.unk_9B; currSlot++)
             EndingImageUpdateLettersSpawnDelay(currSlot);
     }
 
-    if (ENDING_DATA.timer <= CONVERT_SECONDS(23) && (ENDING_DATA.timer < CONVERT_SECONDS(13 + 1.f / 2) || 
-        !(gButtonInput & (KEY_L | KEY_R))))  
+    if (ENDING_DATA.timer <= CONVERT_SECONDS(23) && (ENDING_DATA.timer < CONVERT_SECONDS(13 + 1.f / 2) ||
+        !(gButtonInput & (KEY_L | KEY_R))))
     {
         dst = (u16*)&gOamData;
         dst += gNextOamSlot * sizeof(union OamData) / sizeof(*dst);
-        
+
         currSlot = nextSlot = gNextOamSlot;
 
         EMPTY_DO_WHILE
-        
-        for (i = 0; i < ENDING_DATA.unk_9B; i++) 
+
+        for (i = 0; i < ENDING_DATA.unk_9B; i++)
         {
             if (ENDING_DATA.unk_124[i] <= 1)
                 continue;
-            
+
             if (ENDING_DATA.unk_160[i] <= 63)
                 ENDING_DATA.unk_160[i]++;
-                
+
             palette = 0;
-            
-            if (i > 5) 
-            {                    
+
+            if (i > 5)
+            {
                 if (ENDING_DATA.unk_160[i] < 4)
                     palette = 3;
                 else if (ENDING_DATA.unk_160[i] < 8)
                     palette = 2;
                 else if (ENDING_DATA.unk_160[i] < 12)
                     palette = 1;
-            } 
-            else if (i == 5) 
+            }
+            else if (i == 5)
             {
                 if (ENDING_DATA.unk_160[i] > 63)
                     ENDING_DATA.unk_160[i] = palette;
-                    
+
                 switch (ENDING_DATA.unk_160[i] / 8)
                 {
                     case 0:
@@ -1237,22 +1230,22 @@ boolu32 EndingImage(void)
                     case 6:
                         palette = 2;
                         break;
-                        
+
                     case 2:
-                    case 5:    
+                    case 5:
                         palette = 1;
                         break;
 
                     case 3:
                     case 4:
-                        break;  
+                        break;
                 }
             }
 
             src = ENDING_DATA.oamFramePointers[i];
             part = *src++;
             nextSlot += MOD_AND(part, 0x100);
-            
+
             for (; currSlot < nextSlot; currSlot++)
             {
                 part = *src++;
@@ -1266,19 +1259,19 @@ boolu32 EndingImage(void)
                 gOamData[currSlot].split.x = MOD_AND(part + ENDING_DATA.oamXPositions[i], 0x200);
 
                 *dst++ = *src++;
-                
+
                 gOamData[currSlot].split.priority = 0;
                 gOamData[currSlot].split.paletteNum = palette;
-                
+
                 dst++;
             }
         }
-        
+
         gNextOamSlot = nextSlot;
     }
-                
+
     ResetFreeOam();
-    
+
     return finished;
 }
 
