@@ -13,12 +13,32 @@ extern const u32 sFileSelectSecondaryPanelTextTilemap[154];
 
 extern const u16 sFileSelectPal_73dac4[1 * PAL_ROW];
 
+extern const u32 sData_73DAE4[8];
+extern const u32 sData_73DB04[8];
+extern const u32 sData_73DB24[8];
+extern const u32 sData_73DB44[8];
+extern const u32 sData_73DB64[8];
+
 extern const u16 sFileSelectTextPal[1 * PAL_ROW];
 
 extern const u8 sArray_73dba4[3][4];
 extern const u8 sArray_73dbb0[LANGUAGE_COUNT][2];
 extern const u8 sArray_73dbbe[LANGUAGE_COUNT][2];
-extern const u8 sArray_73dbcc[84];
+
+extern const u16 sArray_73dbcc[3];
+extern const u16 sArray_73dbd2[3];
+extern const u16 sArray_73dbd8[3];
+extern const u16 sArray_73dbde[3];
+extern const u16 sArray_73dbe4[3];
+extern const u16 sArray_73dbea[3];
+extern const u16 sArray_73dbf0[3];
+extern const u16 sArray_73dbf6[3];
+extern const u16 sArray_73dbfc[3];
+extern const u16 sArray_73dc02[3];
+extern const u16 sArray_73dc08[3];
+extern const u16 sArray_73dc0e[3];
+extern const u16 sArray_73dc14[3];
+extern const u16 sArray_73dc1a[3];
 
 extern const u32 sFileSelectObjGfx[1413];
 

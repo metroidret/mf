@@ -28945,12 +28945,44 @@
     "size": 2
   },
   {
-    "path": "Blob_73dae4_73db84.bin",
-    "count": "0xA0",
+    "path": "menus/file_select/73DAE4.gfx",
+    "count": "0x8",
     "addr": {
       "us": "0x73DAE4"
     },
-    "size": 1
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/73DB04.gfx",
+    "count": "0x8",
+    "addr": {
+      "us": "0x73DB04"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/73DB24.gfx",
+    "count": "0x8",
+    "addr": {
+      "us": "0x73DB24"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/73DB44.gfx",
+    "count": "0x8",
+    "addr": {
+      "us": "0x73DB44"
+    },
+    "size": 4
+  },
+  {
+    "path": "menus/file_select/73DB64.gfx",
+    "count": "0x8",
+    "addr": {
+      "us": "0x73DB64"
+    },
+    "size": 4
   },
   {
     "path": "menus/file_select/text.pal",
@@ -29581,22 +29613,6 @@
     "count": "0x18",
     "addr": {
       "us": "0x79C394"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_79e8c8_79ea08.bin",
-    "count": "0x140",
-    "addr": {
-      "us": "0x79E8C8"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_79ec84_79eca0.bin",
-    "count": "0x1C",
-    "addr": {
-      "us": "0x79EC84"
     },
     "size": 1
   }

@@ -1,12 +1,16 @@
 #include "menus/file_select.h"
 #include "globals.h"
 #include "macros.h"
+#include "text.h"
 
 #include "data/menus/file_select_data.h"
+#include "data/text_data.h"
 
 #include "constants/audio.h"
+#include "constants/connection.h"
 #include "constants/menus/file_select.h"
 #include "constants/game_state.h"
+#include "constants/text.h"
 
 #include "structs/save_file.h"
 
@@ -24,7 +28,117 @@ const struct FrameData* sFileSelectFileCopyOverlayOamPointers[3][3] = {
     [2] = {sFileSelectFileOverlayOam_CopyCtoA, sFileSelectFileOverlayOam_CopyCtoB, sFileSelectFileOverlayOam_CopyCtoB},
 };
 
-static u8 sBlob_79e8c8_79ea08[] = INCBIN_U8("data/Blob_79e8c8_79ea08.bin");
+const u16* sArray_79e8c8[6] = {
+    sArray_73dbcc,
+    sArray_73dbd8,
+    sArray_73dbde,
+    sArray_73dbde,
+    sArray_73dbde,
+    sArray_73dbe4
+};
+
+const u16* sArray_79e8e0[6] = {
+    sArray_73dbea,
+    sArray_73dbf6,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dc02
+};
+
+const u16* sArray_79e8f8[6] = {
+    sArray_73dc08,
+    sArray_73dbf6,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dc02
+};
+
+const u16* sArray_79e910[6] = {
+    sArray_73dc14,
+    sArray_73dbf6,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dbfc,
+    sArray_73dc02
+};
+
+const u16** sArray_79E928[LANGUAGE_COUNT] = {
+    sArray_79e8c8,
+    sArray_79e8c8,
+    sArray_79e8e0,
+    sArray_79e8e0,
+    sArray_79e8f8,
+    sArray_79e8e0,
+    sArray_79e910
+};
+
+const struct FrameData* sArray_79E944[LANGUAGE_COUNT][AREA_NORMAL_COUNT] = {
+    [LANGUAGE_JAPANESE] = {
+        sOam_740a38,
+        sOam_7409d8,
+        sOam_7409e8,
+        sOam_7409f8,
+        sOam_740a08,
+        sOam_740a18,
+        sOam_740a28,
+    },
+    [LANGUAGE_HIRAGANA] = {
+        sOam_740a38,
+        sOam_7409d8,
+        sOam_7409e8,
+        sOam_7409f8,
+        sOam_740a08,
+        sOam_740a18,
+        sOam_740a28,
+    },
+    [LANGUAGE_ENGLISH] = {
+        sOam_740a38,
+        sOam_7409d8,
+        sOam_7409e8,
+        sOam_7409f8,
+        sOam_740a08,
+        sOam_740a18,
+        sOam_740a28,
+    },
+    [LANGUAGE_GERMAN] = {
+        sOam_740c08,
+        sOam_740ba8,
+        sOam_740bb8,
+        sOam_740bc8,
+        sOam_740bd8,
+        sOam_740be8,
+        sOam_740bf8,
+    },
+    [LANGUAGE_FRENCH] = {
+        sOam_740c78,
+        sOam_740c18,
+        sOam_740c28,
+        sOam_740c38,
+        sOam_740c48,
+        sOam_740c58,
+        sOam_740c68,
+    },
+    [LANGUAGE_ITALIAN] = {
+        sOam_740ce8,
+        sOam_740c88,
+        sOam_740c98,
+        sOam_740ca8,
+        sOam_740cb8,
+        sOam_740cc8,
+        sOam_740cd8,
+    },
+    [LANGUAGE_SPANISH] = {
+        sOam_740cf8,
+        sOam_7409d8,
+        sOam_7409e8,
+        sOam_7409f8,
+        sOam_740a08,
+        sOam_740a18,
+        sOam_740a28,
+    }
+};
 
 const u16* sFileSelectTextJapanesePointers[FST_COUNT] = {
     [FST_MENU_OPTIONS] = sFileSelectText_Japanese_MenuOptions,
@@ -225,6 +339,16 @@ const u16** sFileSelectTextPointers[LANGUAGE_COUNT] = {
     sFileSelectTextFrenchPointers,
     sFileSelectTextItalianPointers,
     sFileSelectTextSpanishPointers
+};
+
+const u16** sArray_79ec84[7] = {
+    sArray_79ec60,
+    sArray_79ec60,
+    sArray_79ec60,
+    sArray_79ec60,
+    sArray_79ec60,
+    sArray_79ec60,
+    sArray_79ec60
 };
 
 /**
@@ -2152,3 +2276,702 @@ void FileSelectProcessOam_Empty(struct FileSelectOam* pOam)
     return;
 }
 
+/**
+ * @brief a051c | 520 | Draws energy, E-tanks and ingame time of a file on the file select screen
+ */
+void FileSelectDrawFileInfo(u8 file)
+{
+    struct SaveFileInfo* pFileInfo;
+    const u8* charSrc;
+    void* charDst;
+    void* dst;
+    const u16* pText;
+    u32 width;
+    u8 i;
+    s32 flag;
+    u32 timeDigits[4];
+    u32 energyDigits[4];
+    s32 etankInfo[4];
+
+    pFileInfo = &gSaveFilesInfo[file];
+
+    if (file == 0)
+    {
+        charDst = VRAM_BASE;
+        charDst += 0x88C0;
+    }
+    else if (file == 1)
+    {
+        charDst = VRAM_BASE;
+        charDst += 0x90C0;
+    }
+    else
+    {
+        charDst = VRAM_BASE;
+        charDst += 0x98C0;
+    }
+
+    dst = charDst;
+
+    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.indent = 0;
+
+    if (pFileInfo->exists)
+    {
+        flag = TRUE;
+    }
+    else if (gSaveFilesInfo[file].completedGame == TRUE || gSaveFilesInfo[file].introPlayed == TRUE)
+    {
+        FILE_SELECT_DATA.fileInfo.currentEnergy = 99;
+        pFileInfo = &FILE_SELECT_DATA.fileInfo;
+        flag = TRUE;
+    }
+    else
+    {
+        FileSelectDestroyOamOfType(file + 14);
+        FileSelectDestroyOamOfType(file + 20);
+
+        // Clear the BG text graphics of that file
+        DMA3_FILL_32(0, charDst, 0x300);
+        DMA3_FILL_32(0, charDst + 0x400, 0x300);
+
+        pText = sArray_79ec84[gLanguage][0];
+        FILE_SELECT_DATA.unk_0 = 8;
+
+        while (*pText != CHAR_TERMINATOR)
+        {
+            if (*pText == 0x5A)
+                width = TextGetCharacterWidth(*pText) + 2;
+            else if (*pText == CHAR_SPACE)
+                width = 8 - FILE_SELECT_DATA.indent;
+            else
+                width = 8;
+
+            charDst = dst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for match
+            TextDrawCharacter(*pText, charDst, width, FILE_SELECT_DATA.indent, 0);
+
+            FILE_SELECT_DATA.indent += width;
+            while (FILE_SELECT_DATA.indent >= 8)
+            {
+                FILE_SELECT_DATA.indent -= 8;
+                FILE_SELECT_DATA.unk_0++;
+            }
+
+            pText++;
+        }
+
+        flag = FALSE;
+    }
+
+    if (flag)
+    {
+        if (gLanguage != 0) // Needed for
+            i = 0;          // matching asm...
+
+        // energyDigits[0] = energy thousands
+        // energyDigits[1] = energy hundreds
+        // energyDigits[2] = energy tens
+        // energyDigits[3] = energy ones
+        energyDigits[0] = DivArmDiv(1000, pFileInfo->currentEnergy);
+        etankInfo[0] = energyDigits[1] = DivArmDiv(100, pFileInfo->currentEnergy);
+        etankInfo[1] = energyDigits[1] = DivArmMod(10, energyDigits[1]);
+        energyDigits[2] = DivArmDiv(10, pFileInfo->currentEnergy);
+        energyDigits[2] = DivArmMod(10, energyDigits[2]);
+        energyDigits[3] = pFileInfo->currentEnergy;
+        energyDigits[3] = DivArmMod(10, energyDigits[3]);
+
+        // Draw energy digits
+        for (i = 2; i < ARRAY_SIZE(energyDigits); charDst += 0x20, i++)
+        {
+            charSrc = &sCharactersGfx[(energyDigits[i] + 0x50) * 0x20];
+
+            DMA3_COPY_32(charSrc, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(charSrc + 0x400, charDst + 0x400, 0x20 / sizeof(u32));
+        }
+
+        // Clear the space where E-tank and IGT graphics go
+        DMA3_FILL_32(0, charDst, 0x200);
+        DMA3_FILL_32(0, charDst + 0x400, 0x200);
+
+        // etankInfo[0] = current E-tanks
+        // etankInfo[1] = current E-tanks % 2
+        // etankInfo[2] = max E-tanks
+        // etankInfo[3] = max E-tanks % 2
+        etankInfo[1] = DivArmMod(2, etankInfo[1]);
+        etankInfo[2] = DivArmDiv(100, pFileInfo->maxEnergy);
+        etankInfo[3] = DivArmMod(10, etankInfo[2]);
+        etankInfo[3] = DivArmMod(2, etankInfo[3]);
+
+        charSrc = charDst;
+        charDst += 0x400;
+
+        // Draw pairs of full E-tanks
+        for (i = 0; i < etankInfo[0] - etankInfo[1]; charDst += 0x20, i += 2)
+        {
+            if (i == 10) // If bottom row full, switch to top row
+                charDst -= 0x4A0;
+
+            DMA3_COPY_32(sData_73DB64, charDst, 0x20 / sizeof(u32));
+        }
+
+        // If the number of full E-tanks is odd, draw the last full tank
+        if (etankInfo[1] == 1)
+        {
+            if (i == 10) // If bottom row full, switch to top row
+                charDst -= 0x4A0;
+
+            // If all E-tanks are full
+            if (etankInfo[2] == etankInfo[0])
+            {
+                DMA3_COPY_32(sData_73DB04, charDst, 0x20 / sizeof(u32));
+            }
+            else
+            {
+                DMA3_COPY_32(sData_73DB44, charDst, 0x20 / sizeof(u32));
+            }
+
+            i += 2;
+            charDst += 0x20;
+        }
+
+        // Draw pairs of empty E-tanks
+        for (; i < etankInfo[2] - etankInfo[3]; charDst += 0x20, i += 2)
+        {
+            if (i == 10) // If bottom row full, switch to top row
+                charDst -= 0x4A0;
+
+            DMA3_COPY_32(sData_73DB24, charDst, 0x20 / sizeof(u32));
+        }
+
+        // If the number of empty E-tanks is odd, draw the last empty tank
+        if (etankInfo[3] == 1 && i < etankInfo[2])
+        {
+            if (i == 10) // If bottom row full, switch to top row
+                charDst -= 0x4A0;
+
+            DMA3_COPY_32(sData_73DAE4, charDst, 0x20 / sizeof(u32));
+        }
+
+        charDst = (void*)charSrc + 0xC0;
+
+        // timeDigits[0] = hours tens
+        // timeDigits[1] = hours ones
+        timeDigits[0] = DivArmDiv(10, pFileInfo->igtHours);
+        timeDigits[0] = DivArmMod(10, timeDigits[0]);
+        timeDigits[1] = pFileInfo->igtHours;
+        timeDigits[1] = DivArmMod(10, timeDigits[1]);
+
+        // Draw hours digits
+        for (i = 0; i <= 1; charDst += 0x20, i++)
+        {
+            charSrc = &sCharactersGfx[(timeDigits[i] + 0x50) * 0x20];
+
+            DMA3_COPY_32(charSrc, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(charSrc + 0x400, charDst + 0x400, 0x20 / sizeof(u32));
+        }
+
+        // Draw colon between hours and minutes
+        FILE_SELECT_DATA.unk_0 = 10;
+        charDst = dst + FILE_SELECT_DATA.unk_0 * 0x20;
+        width = TextGetCharacterWidth(0x5A) + 3;
+        TextDrawCharacter(0x5A, charDst, width, FILE_SELECT_DATA.indent, 0);
+
+        FILE_SELECT_DATA.indent += width;
+        while (FILE_SELECT_DATA.indent >= 8)
+        {
+            FILE_SELECT_DATA.indent -= 8;
+            FILE_SELECT_DATA.unk_0++;
+        }
+
+        // timeDigits[0] = minutess tens
+        // timeDigits[1] = minutess ones
+        timeDigits[0] = DivArmDiv(10, pFileInfo->igtMinutes);
+        timeDigits[0] = DivArmMod(10, timeDigits[0]);
+        timeDigits[1] = pFileInfo->igtMinutes;
+        timeDigits[1] = DivArmMod(10, timeDigits[1]);
+
+        // Draw minutes digits
+        for (i = 0; i <= 1; i++)
+        {
+            charDst = dst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for match
+            TextDrawCharacter(timeDigits[i] + 0x50, charDst, 8, FILE_SELECT_DATA.indent, 0);
+
+            FILE_SELECT_DATA.indent += 8;
+            while (FILE_SELECT_DATA.indent >= 8)
+            {
+                FILE_SELECT_DATA.indent -= 8;
+                FILE_SELECT_DATA.unk_0++;
+            }
+        }
+
+        FileSelectDestroyOamOfType(file + 14);
+        FileSelectSetUpAreaNameOam(file + 14, 157, file * 16 + 32, pFileInfo->currentArea);
+        FileSelectDestroyOamOfType(file + 20);
+
+        if (gSaveFilesInfo[file].completedGame == TRUE)
+            FileSelectSetupOam(file + 20, 220, file * 16 + 40, 1);
+    }
+}
+
+/**
+ * @brief a0a3c | 148 | To document
+ */
+void FileSelectDrawText(u8 type)
+{
+    const u16* pUnknown;
+    void* dst;
+    u32 color;
+    u32* charDst;
+    u32 width;
+
+    FILE_SELECT_DATA.unk_2 = 0;
+    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.indent = 0;
+
+    if (FILE_SELECT_DATA.textId == 24)
+        pUnknown = sArray_79E928[gLanguage][5];
+    else
+        pUnknown = sArray_79E928[gLanguage][FILE_SELECT_DATA.textId];
+
+    if (type == 1)
+    {
+        dst = VRAM_BASE + 0x8000;
+        color = 6;
+    }
+    else if (type == 2)
+    {
+        dst = VRAM_BASE + 0xB000;
+        color = 0;
+    }
+    else if (type == 3)
+    {
+        dst = VRAM_BASE + 0xC800;
+        color = 0;
+    }
+
+    while (*FILE_SELECT_DATA.pText != CHAR_TERMINATOR)
+    {
+        if (*FILE_SELECT_DATA.pText == CHAR_NEWLINE)
+        {
+            FILE_SELECT_DATA.unk_0 = 0;
+            FILE_SELECT_DATA.unk_2 += 2;
+            FILE_SELECT_DATA.indent = 0;
+            pUnknown++;
+            color = 0;
+        }
+        else
+        {
+            charDst = FILE_SELECT_DATA.unk_0 * 0x20 + FILE_SELECT_DATA.unk_2 * 0x400 + dst + *pUnknown * 0x20;
+            width = TextGetCharacterWidth(*FILE_SELECT_DATA.pText);
+            TextDrawCharacter(*FILE_SELECT_DATA.pText, charDst, width, FILE_SELECT_DATA.indent, color);
+
+            FILE_SELECT_DATA.indent += width;
+            while (FILE_SELECT_DATA.indent >= 8)
+            {
+                FILE_SELECT_DATA.indent -= 8;
+                FILE_SELECT_DATA.unk_0++;
+            }
+        }
+
+        FILE_SELECT_DATA.pText++;
+    }
+}
+
+/**
+ * @brief a0b84 | 280 | To document
+ */
+boolu32 FileSelectProcessCorruptedFile(void)
+{
+    boolu32 finished;
+
+    finished = FALSE;
+
+    FileSelectProcessOam();
+
+    switch (FILE_SELECT_DATA.unk_14)
+    {
+        case 0:
+            FILE_SELECT_DATA.timer++;
+            if (FILE_SELECT_DATA.timer == 1)
+            {
+                FileSelectDrawText(1);
+            }
+            else if (FILE_SELECT_DATA.timer == 2)
+            {
+                if (!gSaveFilesInfo[0].corruptionFlag)
+                    FileSelectDrawFileInfo(0);
+                else
+                    FileSelectDrawFileCorruptedText(0);
+            }
+            else if (FILE_SELECT_DATA.timer == 3)
+            {
+                if (!gSaveFilesInfo[1].corruptionFlag)
+                    FileSelectDrawFileInfo(1);
+                else
+                    FileSelectDrawFileCorruptedText(1);
+            }
+            else if (FILE_SELECT_DATA.timer == 4)
+            {
+                if (!gSaveFilesInfo[2].corruptionFlag)
+                    FileSelectDrawFileInfo(2);
+                else
+                    FileSelectDrawFileCorruptedText(2);
+
+                FILE_SELECT_DATA.timer = 0;
+                gWrittenToBldy = 14;
+                FILE_SELECT_DATA.unk_14 = 1;
+            }
+            break;
+
+        case 1:
+            if (gWrittenToBldy != 0)
+                gWrittenToBldy--;
+            else
+                FILE_SELECT_DATA.unk_14 = 2;
+            break;
+
+        case 2:
+            for (; FILE_SELECT_DATA.unk_15 <= 2; FILE_SELECT_DATA.unk_15++)
+            {
+                if (gSaveFilesInfo[FILE_SELECT_DATA.unk_15].corruptionFlag)
+                {
+                    FILE_SELECT_DATA.unk_14 = 3;
+                    break;
+                }
+            }
+
+            if (FILE_SELECT_DATA.unk_15 == 3)
+                FILE_SELECT_DATA.unk_14 = 7;
+            break;
+
+        case 3:
+            FILE_SELECT_DATA.timer++;
+            if (FILE_SELECT_DATA.timer == 10)
+            {
+                FILE_SELECT_DATA.unk_14 = 4;
+                FILE_SELECT_DATA.timer = 0;
+                FileSelectSetupOam(17, 122, 68, FALSE);
+            }
+            break;
+
+        case 4:
+            if (gSaveFilesInfo[FILE_SELECT_DATA.unk_15].corruptionFlag == TRUE)
+                FILE_SELECT_DATA.textId = FILE_SELECT_DATA.unk_15 + 5;
+            else
+                FILE_SELECT_DATA.textId = FILE_SELECT_DATA.unk_15 + 8;
+
+            FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
+            FileSelectDrawCorruptionText(2);
+            FileSelectSetupOam(10, SCREEN_X_MIDDLE, 100, FALSE);
+            FILE_SELECT_DATA.dispcntAction = 3;
+            FILE_SELECT_DATA.unk_14 = 5;
+            break;
+
+        case 5:
+            if (gChangedInput & (KEY_A | KEY_B))
+            {
+                FileSelectDestroyOamOfType(10);
+                FileSelectDestroyOamOfType(17);
+                SoundPlay(0x1FB);
+                FILE_SELECT_DATA.dispcntAction = 4;
+                Sram_SetCurrentFile(FILE_SELECT_DATA.unk_15);
+                FileSelectDrawFileInfo(FILE_SELECT_DATA.unk_15);
+                FILE_SELECT_DATA.unk_14 = 6;
+            }
+            break;
+
+        case 6:
+            FILE_SELECT_DATA.timer++;
+            if (FILE_SELECT_DATA.timer == 1)
+            {
+                DMA3_FILL_32(0, VRAM_BASE + 0xB000, 0x1800);
+            }
+            else if (FILE_SELECT_DATA.timer == 10)
+            {
+                FILE_SELECT_DATA.unk_14 = 2;
+                FILE_SELECT_DATA.timer = 0;
+            }
+            break;
+
+        case 7:
+            FILE_SELECT_DATA.timer = 0;
+            finished = TRUE;
+            break;
+    }
+
+    FileSelectDrawAllOam();
+
+    return finished;
+}
+
+/**
+ * @brief a0e04 | 114 | To document
+ */
+void FileSelectDrawFileCorruptedText(u8 file)
+{
+    void* dst;
+    void* tmpDst;
+    const u16* pText;
+    u32 width;
+
+    if (file == 0)
+    {
+        dst = VRAM_BASE;
+        dst += 0x88C0;
+    }
+    else if (file == 1)
+    {
+        dst = VRAM_BASE;
+        dst += 0x90C0;
+    }
+    else
+    {
+        dst = VRAM_BASE;
+        dst += 0x98C0;
+    }
+
+    tmpDst = dst;
+
+    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.indent = 0;
+
+    EMPTY_DO_WHILE
+
+    DMA3_FILL_32(0, dst, 0x300);
+    DMA3_FILL_32(0, dst + 0x400, 0x300);
+
+    pText = sArray_79ec84[gLanguage][0];
+    FILE_SELECT_DATA.unk_0 = 8;
+
+    while (*pText != CHAR_TERMINATOR)
+    {
+        if (*pText == 0x5A)
+            width = TextGetCharacterWidth(*pText) + 3;
+        else if (*pText == 0x40)
+            width = 8 - FILE_SELECT_DATA.indent;
+        else
+            width = 8;
+
+        dst = tmpDst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for matching asm
+        TextDrawCharacter(*pText, dst, width, FILE_SELECT_DATA.indent, 0);
+
+        FILE_SELECT_DATA.indent += width;
+        while (FILE_SELECT_DATA.indent >= 8)
+        {
+            FILE_SELECT_DATA.indent -= 8;
+            FILE_SELECT_DATA.unk_0++;
+        }
+
+        pText++;
+    }
+}
+
+/**
+ * @brief a0f18 | f0 | To document
+ */
+void FileSelectDrawCorruptionText(u8 type)
+{
+    u32 dst;
+    void* charDst;
+    u32 width;
+
+    FILE_SELECT_DATA.unk_2 = 0;
+    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.indent = 0;
+
+    if (type == 1)
+        dst = (u32)(VRAM_BASE + 0x8000); // Casting jank to make it match
+    else if (type == 2)
+        dst = (u32)(VRAM_BASE + 0xB000);
+    else if (type == 3)
+        dst = (u32)(VRAM_BASE + 0xC800);
+
+    while (*FILE_SELECT_DATA.pText != CHAR_TERMINATOR)
+    {
+        if (*FILE_SELECT_DATA.pText == CHAR_NEWLINE)
+        {
+            FILE_SELECT_DATA.unk_0 = 0;
+            FILE_SELECT_DATA.unk_2 += 2;
+            FILE_SELECT_DATA.indent = 0;
+        }
+        else
+        {
+            charDst = (void*)(FILE_SELECT_DATA.unk_0 * 0x20 + FILE_SELECT_DATA.unk_2 * 0x400) + dst; // More jank
+            width = TextGetCharacterWidth(*FILE_SELECT_DATA.pText);
+            TextDrawCharacter(*FILE_SELECT_DATA.pText, charDst, width, FILE_SELECT_DATA.indent, 0);
+
+            FILE_SELECT_DATA.indent += width;
+            while (FILE_SELECT_DATA.indent >= 8)
+            {
+                FILE_SELECT_DATA.indent -= 8;
+                FILE_SELECT_DATA.unk_0++;
+            }
+        }
+
+        FILE_SELECT_DATA.pText++;
+    }
+}
+
+/**
+ * @brief a1008 | 34 | To document
+ */
+void FileSelectDestroyOamOfType(u8 type)
+{
+    u8 slot;
+
+    for (slot = 0; slot < ARRAY_SIZE(FILE_SELECT_DATA.oam); slot++)
+    {
+        if (FILE_SELECT_DATA.oam[slot].type == type)
+        {
+            FILE_SELECT_DATA.oam[slot].type = 0;
+            FILE_SELECT_DATA.oam[slot].isDrawn = FALSE;
+            break;
+        }
+    }
+}
+
+/**
+ * @brief a103c | 190 | To document
+ */
+void FileSelectSetUpAreaNameOam(u8 type, s16 xPosition, s16 yPosition, s16 area)
+{
+    u8 slot;
+
+    slot = FileSelectSetupOam(type, xPosition, yPosition, 1);
+
+    switch (area)
+    {
+        case 1:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][1];
+            break;
+
+        case 2:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][2];
+            break;
+
+        case 3:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][3];
+            break;
+
+        case 4:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][4];
+            break;
+
+        case 5:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][5];
+            break;
+
+        case 6:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][6];
+            break;
+
+        case 0:
+        default:
+            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][0];
+            break;
+    }
+}
+
+/**
+ * @brief a11cc | 3c | To document
+ */
+void FileSelectProcessOam(void)
+{
+    u8 i;
+
+    for (i = 0; i < ARRAY_SIZE(FILE_SELECT_DATA.oam); i++)
+    {
+        if (FILE_SELECT_DATA.oam[i].type != 0)
+            FILE_SELECT_DATA.oam[i].pFunction(&FILE_SELECT_DATA.oam[i]);
+    }
+}
+
+/**
+ * @brief a1208 | 40 | To document
+ */
+void FileSelectDrawAllOam(void)
+{
+    u8 i;
+
+    for (i = 0; i < ARRAY_SIZE(FILE_SELECT_DATA.oam); i++)
+    {
+        if (FILE_SELECT_DATA.oam[i].isDrawn)
+            FileSelectDrawOam(&FILE_SELECT_DATA.oam[i]);
+    }
+
+    ResetFreeOam();
+    gNextOamSlot = 0;
+}
+
+/**
+ * @brief a1248 | 188 | To document
+ */
+void FileSelectDrawOam(struct FileSelectOam* pOam)
+{
+    const struct FrameData* frame;
+    const u16* src;
+    u16* dst;
+    u16 partsCount;
+    s32 i;
+    u16 part1;
+    u16 part2;
+    u32 slot;
+    u32 offset;
+    u16 x;
+    u16 y;
+
+    dst = (u16*)&gOamData[gNextOamSlot];
+    frame = &pOam->pOam[pOam->currentAnimationFrame];
+    if (frame->timer == pOam->animationDurationCounter)
+    {
+        pOam->currentAnimationFrame++;
+        pOam->animationDurationCounter = 0;
+        frame++;
+    }
+
+    if (frame->timer == 0)
+    {
+        frame -= pOam->currentAnimationFrame;
+        pOam->currentAnimationFrame = 0;
+    }
+
+    src = frame->pFrame;
+    partsCount = *src++;
+
+    for (i = 0; i < partsCount; i++)
+    {
+        part1 = *src++;
+        part2 = *src++;
+
+        *dst++ = part1;
+        *dst++ = part2;
+        *dst++ = *src++;
+
+        slot = gNextOamSlot + i;
+
+        if (pOam->xFlip == TRUE)
+        {
+            gOamData[slot].split.xFlip ^= TRUE;
+            offset = sArray_73dba4[gOamData[slot].split.shape][gOamData[slot].split.size] * 8 + part2;
+            x = MOD_AND(pOam->xPosition - offset, 512);
+            y = MOD_AND(part1 + pOam->yPosition, 256);
+        }
+        else
+        {
+            y = MOD_AND(part1 + pOam->yPosition, 256);
+            x = MOD_AND(part2 + pOam->xPosition, 512);
+        }
+
+        gOamData[slot].split.y = y;
+        gOamData[slot].split.x = x;
+        gOamData[slot].split.priority = pOam->priority;
+        gOamData[slot].split.paletteNum += pOam->palette;
+        gOamData[slot].split.tileNum += pOam->tile;
+        gOamData[slot].split.objMode = pOam->objMode;
+
+        dst++;
+    }
+
+    gNextOamSlot += partsCount;
+    pOam->animationDurationCounter++;
+}

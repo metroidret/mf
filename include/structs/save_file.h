@@ -14,4 +14,22 @@ struct SaveFile {
 
 extern u8 gMostRecentSaveFile;
 
+struct SaveFileInfo {
+    boolu8 exists;
+    boolu8 corruptionFlag;
+    u8 currentArea;
+    u8 currentEvent;
+    u16 currentEnergy;
+    u16 maxEnergy;
+    u16 currentMissiles;
+    u16 maxMissiles;
+    u8 unk_C;
+    u8 igtHours;
+    u8 igtMinutes;
+    u8 unk_F;
+    bools8 completedGame;
+    bools8 introPlayed;
+    u8 unk_12[2];
+};
+
 #endif /* SAVE_FILE_STRUCT_H */

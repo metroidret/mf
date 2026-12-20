@@ -512,9 +512,6 @@ SECTIONS {
         src/sa_x_close_up.o(.text);
         src/menus/game_over.o(.text);
         src/menus/file_select.o(.text);
-
-        asm/disasm_0x0809e598.o(.text);
-
         src/menus/language_select.o(.text);
 
         asm/disasm_0x080a13d0.o(.text);

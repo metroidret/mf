@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+#include "structs/save_file.h"
+
 struct FileSelectOam {
     s16 xPosition;
     s16 yPosition;
@@ -40,8 +42,7 @@ struct FileSelectData {
     u8 unk_15;
     u8 padding_16[2];
     struct FileSelectOam oam[23];
-    u8 padding_29C[4];
-    u16 unk_2A0;
+    struct SaveFileInfo fileInfo;
 };
 
 #endif /* FILE_SELECT_STRUCT_H */

@@ -15,7 +15,11 @@ static const u8 sBlob_73d854_73dac4[] = INCBIN_U8("data/Blob_73d854_73dac4.bin")
 
 const u16 sFileSelectPal_73dac4[1 * PAL_ROW] = INCBIN_U16("data/menus/file_select/73dac4.pal");
 
-static const u8 sBlob_73dae4_73db84[] = INCBIN_U8("data/Blob_73dae4_73db84.bin");
+const u32 sData_73DAE4[8] = INCBIN_U32("data/menus/file_select/73DAE4.gfx");
+const u32 sData_73DB04[8] = INCBIN_U32("data/menus/file_select/73DB04.gfx");
+const u32 sData_73DB24[8] = INCBIN_U32("data/menus/file_select/73DB24.gfx");
+const u32 sData_73DB44[8] = INCBIN_U32("data/menus/file_select/73DB44.gfx");
+const u32 sData_73DB64[8] = INCBIN_U32("data/menus/file_select/73DB64.gfx");
 
 const u16 sFileSelectTextPal[1 * PAL_ROW] = INCBIN_U16("data/menus/file_select/text.pal");
 
@@ -51,14 +55,20 @@ const u8 sArray_73dbbe[LANGUAGE_COUNT][2] = {
     [LANGUAGE_SPANISH] = {119, 159}
 };
 
-const u8 sArray_73dbcc[84] = {
-    10, 0, 0, 0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0, 3, 0,
-    3, 0, 13, 0, 13, 0, 15, 0, 13, 0, 13, 0, 15, 0, 10, 0,
-    0, 0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0,
-    11, 0, 11, 0, 15, 0, 13, 0, 13, 0, 15, 0, 8, 0, 0, 0,
-    0, 0, 0, 0, 3, 0, 3, 0, 9, 0, 0, 0, 0, 0, 0, 0,
-    3, 0, 3, 0
-};
+const u16 sArray_73dbcc[3] = {10, 0, 0};
+const u16 sArray_73dbd2[3] = {0, 3, 3};
+const u16 sArray_73dbd8[3] = {3, 3, 3};
+const u16 sArray_73dbde[3] = {13, 13, 15};
+const u16 sArray_73dbe4[3] = {13, 13, 15};
+const u16 sArray_73dbea[3] = {10, 0, 0};
+const u16 sArray_73dbf0[3] = {0, 3, 3};
+const u16 sArray_73dbf6[3] = {3, 3, 3};
+const u16 sArray_73dbfc[3] = {11, 11, 15};
+const u16 sArray_73dc02[3] = {13, 13, 15};
+const u16 sArray_73dc08[3] = {8, 0, 0};
+const u16 sArray_73dc0e[3] = {0, 3, 3};
+const u16 sArray_73dc14[3] = {9, 0, 0};
+const u16 sArray_73dc1a[3] = {0, 3, 3};
 
 const u32 sFileSelectObjGfx[1413] = INCBIN_U32("data/menus/file_select/object.gfx.lz");
 
