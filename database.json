@@ -28945,7 +28945,7 @@
     "size": 2
   },
   {
-    "path": "menus/file_select/73DAE4.gfx",
+    "path": "menus/file_select/etank_empty_single.gfx",
     "count": "0x8",
     "addr": {
       "us": "0x73DAE4"
@@ -28953,7 +28953,7 @@
     "size": 4
   },
   {
-    "path": "menus/file_select/73DB04.gfx",
+    "path": "menus/file_select/etank_full_single.gfx",
     "count": "0x8",
     "addr": {
       "us": "0x73DB04"
@@ -28961,7 +28961,7 @@
     "size": 4
   },
   {
-    "path": "menus/file_select/73DB24.gfx",
+    "path": "menus/file_select/etank_empty_pair.gfx",
     "count": "0x8",
     "addr": {
       "us": "0x73DB24"
@@ -28969,7 +28969,7 @@
     "size": 4
   },
   {
-    "path": "menus/file_select/73DB44.gfx",
+    "path": "menus/file_select/etank_full_empty_pair.gfx",
     "count": "0x8",
     "addr": {
       "us": "0x73DB44"
@@ -28977,7 +28977,7 @@
     "size": 4
   },
   {
-    "path": "menus/file_select/73DB64.gfx",
+    "path": "menus/file_select/etank_full_pair.gfx",
     "count": "0x8",
     "addr": {
       "us": "0x73DB64"
@@ -29007,14 +29007,6 @@
       "us": "0x740D08"
     },
     "size": 2
-  },
-  {
-    "path": "Blob_742f66_742fb4.bin",
-    "count": "0x4E",
-    "addr": {
-      "us": "0x742F66"
-    },
-    "size": 1
   },
   {
     "path": "menus/file_select/background.gfx.lz",

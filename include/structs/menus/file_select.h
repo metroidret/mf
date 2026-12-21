@@ -12,21 +12,21 @@ struct FileSelectOam {
     boolu8 isDrawn;
     u8 currentAnimationFrame;
     u8 animationDurationCounter;
-    u8 padding_8;
+    u8 unused1;
     u8 stage;
     u8 objMode;
     u8 priority;
     boolu8 xFlip;
     u8 palette;
     u16 tile;
-    u8 padding_10[4];
+    u8 unused2[4];
     const struct FrameData* pOam;
     void (*pFunction)(struct FileSelectOam* pOam);
 };
 
 struct FileSelectData {
-    u16 unk_0;
-    u16 unk_2;
+    u16 textTileX;
+    u16 textTileY;
     const u16* pText;
     u16 textId;
     s16 inputStage;
@@ -38,9 +38,8 @@ struct FileSelectData {
     u8 dispcntAction;
     s8 inputExitCode;
     u8 indent;
-    u8 unk_14;
-    u8 unk_15;
-    u8 padding_16[2];
+    u8 corruptedFileProcessingStage;
+    u8 corruptedFileSlot;
     struct FileSelectOam oam[23];
     struct SaveFileInfo fileInfo;
 };

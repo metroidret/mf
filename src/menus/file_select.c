@@ -25,118 +25,118 @@ const struct FrameData* sFileSelectFileOverlayOamPointers[5] = {
 const struct FrameData* sFileSelectFileCopyOverlayOamPointers[3][3] = {
     [0] = {sFileSelectFileOverlayOam_CopyAtoB, sFileSelectFileOverlayOam_CopyAtoB, sFileSelectFileOverlayOam_CopyAtoC},
     [1] = {sFileSelectFileOverlayOam_CopyBtoA, sFileSelectFileOverlayOam_CopyBtoA, sFileSelectFileOverlayOam_CopyBtoC},
-    [2] = {sFileSelectFileOverlayOam_CopyCtoA, sFileSelectFileOverlayOam_CopyCtoB, sFileSelectFileOverlayOam_CopyCtoB},
+    [2] = {sFileSelectFileOverlayOam_CopyCtoA, sFileSelectFileOverlayOam_CopyCtoB, sFileSelectFileOverlayOam_CopyCtoB}
 };
 
-const u16* sArray_79e8c8[6] = {
-    sArray_73dbcc,
-    sArray_73dbd8,
-    sArray_73dbde,
-    sArray_73dbde,
-    sArray_73dbde,
-    sArray_73dbe4
+const u16* sFileSelectTextTileIndentPointers_Japanese[6] = {
+    sFileSelectTextTileIndent_MenuOptions_Jp,
+    sFileSelectTextTileIndent_FileOptions_Jp,
+    sFileSelectTextTileIndent_CopyErase_Jp,
+    sFileSelectTextTileIndent_CopyErase_Jp,
+    sFileSelectTextTileIndent_CopyErase_Jp,
+    sFileSelectTextTileIndent_ContinueStartOver_Jp
 };
 
-const u16* sArray_79e8e0[6] = {
-    sArray_73dbea,
-    sArray_73dbf6,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dc02
+const u16* sFileSelectTextTileIndentPointers_EnglishGermanItalian[6] = {
+    sFileSelectTextTileIndent_MenuOptions_EnGerIta,
+    sFileSelectTextTileIndent_FileOptions_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_ContinueStartOver_Generic
 };
 
-const u16* sArray_79e8f8[6] = {
-    sArray_73dc08,
-    sArray_73dbf6,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dc02
+const u16* sFileSelectTextTileIndentPointers_French[6] = {
+    sFileSelectTextTileIndent_MenuOptions_Fr,
+    sFileSelectTextTileIndent_FileOptions_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_ContinueStartOver_Generic
 };
 
-const u16* sArray_79e910[6] = {
-    sArray_73dc14,
-    sArray_73dbf6,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dbfc,
-    sArray_73dc02
+const u16* sFileSelectTextTileIndentPointers_Spanish[6] = {
+    sFileSelectTextTileIndent_MenuOptions_Spa,
+    sFileSelectTextTileIndent_FileOptions_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_CopyErase_Generic,
+    sFileSelectTextTileIndent_ContinueStartOver_Generic
 };
 
-const u16** sArray_79E928[LANGUAGE_COUNT] = {
-    sArray_79e8c8,
-    sArray_79e8c8,
-    sArray_79e8e0,
-    sArray_79e8e0,
-    sArray_79e8f8,
-    sArray_79e8e0,
-    sArray_79e910
+const u16** sFileSelectTextTileIndentPointers[LANGUAGE_COUNT] = {
+    sFileSelectTextTileIndentPointers_Japanese,
+    sFileSelectTextTileIndentPointers_Japanese,
+    sFileSelectTextTileIndentPointers_EnglishGermanItalian,
+    sFileSelectTextTileIndentPointers_EnglishGermanItalian,
+    sFileSelectTextTileIndentPointers_French,
+    sFileSelectTextTileIndentPointers_EnglishGermanItalian,
+    sFileSelectTextTileIndentPointers_Spanish
 };
 
-const struct FrameData* sArray_79E944[LANGUAGE_COUNT][AREA_NORMAL_COUNT] = {
+const struct FrameData* sFileSelectAreaOamPointers[LANGUAGE_COUNT][AREA_NORMAL_COUNT] = {
     [LANGUAGE_JAPANESE] = {
-        sOam_740a38,
-        sOam_7409d8,
-        sOam_7409e8,
-        sOam_7409f8,
-        sOam_740a08,
-        sOam_740a18,
-        sOam_740a28,
+        sFileSelectAreaOam_MainDeck,
+        sFileSelectAreaOam_Sector1,
+        sFileSelectAreaOam_Sector2,
+        sFileSelectAreaOam_Sector3,
+        sFileSelectAreaOam_Sector4,
+        sFileSelectAreaOam_Sector5,
+        sFileSelectAreaOam_Sector6
     },
     [LANGUAGE_HIRAGANA] = {
-        sOam_740a38,
-        sOam_7409d8,
-        sOam_7409e8,
-        sOam_7409f8,
-        sOam_740a08,
-        sOam_740a18,
-        sOam_740a28,
+        sFileSelectAreaOam_MainDeck,
+        sFileSelectAreaOam_Sector1,
+        sFileSelectAreaOam_Sector2,
+        sFileSelectAreaOam_Sector3,
+        sFileSelectAreaOam_Sector4,
+        sFileSelectAreaOam_Sector5,
+        sFileSelectAreaOam_Sector6
     },
     [LANGUAGE_ENGLISH] = {
-        sOam_740a38,
-        sOam_7409d8,
-        sOam_7409e8,
-        sOam_7409f8,
-        sOam_740a08,
-        sOam_740a18,
-        sOam_740a28,
+        sFileSelectAreaOam_MainDeck,
+        sFileSelectAreaOam_Sector1,
+        sFileSelectAreaOam_Sector2,
+        sFileSelectAreaOam_Sector3,
+        sFileSelectAreaOam_Sector4,
+        sFileSelectAreaOam_Sector5,
+        sFileSelectAreaOam_Sector6
     },
     [LANGUAGE_GERMAN] = {
-        sOam_740c08,
-        sOam_740ba8,
-        sOam_740bb8,
-        sOam_740bc8,
-        sOam_740bd8,
-        sOam_740be8,
-        sOam_740bf8,
+        sFileSelectAreaOam_Hauptdeck,
+        sFileSelectAreaOam_Sektor1,
+        sFileSelectAreaOam_Sektor2,
+        sFileSelectAreaOam_Sektor3,
+        sFileSelectAreaOam_Sektor4,
+        sFileSelectAreaOam_Sektor5,
+        sFileSelectAreaOam_Sektor6
     },
     [LANGUAGE_FRENCH] = {
-        sOam_740c78,
-        sOam_740c18,
-        sOam_740c28,
-        sOam_740c38,
-        sOam_740c48,
-        sOam_740c58,
-        sOam_740c68,
+        sFileSelectAreaOam_Pont,
+        sFileSelectAreaOam_Secteur1,
+        sFileSelectAreaOam_Secteur2,
+        sFileSelectAreaOam_Secteur3,
+        sFileSelectAreaOam_Secteur4,
+        sFileSelectAreaOam_Secteur5,
+        sFileSelectAreaOam_Secteur6
     },
     [LANGUAGE_ITALIAN] = {
-        sOam_740ce8,
-        sOam_740c88,
-        sOam_740c98,
-        sOam_740ca8,
-        sOam_740cb8,
-        sOam_740cc8,
-        sOam_740cd8,
+        sFileSelectAreaOam_PontePrinc,
+        sFileSelectAreaOam_Settore1,
+        sFileSelectAreaOam_Settore2,
+        sFileSelectAreaOam_Settore3,
+        sFileSelectAreaOam_Settore4,
+        sFileSelectAreaOam_Settore5,
+        sFileSelectAreaOam_Settore6
     },
     [LANGUAGE_SPANISH] = {
-        sOam_740cf8,
-        sOam_7409d8,
-        sOam_7409e8,
-        sOam_7409f8,
-        sOam_740a08,
-        sOam_740a18,
-        sOam_740a28,
+        sFileSelectAreaOam_Cubierta,
+        sFileSelectAreaOam_Sector1,
+        sFileSelectAreaOam_Sector2,
+        sFileSelectAreaOam_Sector3,
+        sFileSelectAreaOam_Sector4,
+        sFileSelectAreaOam_Sector5,
+        sFileSelectAreaOam_Sector6
     }
 };
 
@@ -326,9 +326,9 @@ const u16* sMiscTextSpanishPointers[MISC_TEXT_COUNT] = {
     [MISC_TEXT_CONTINUE_START_OVER] = sMiscText_Spanish_ContinueStartOver,
 };
 
-const u16* sArray_79ec60[2] = {
-    (const u16*)0x8742f66,
-    (const u16*)0x8742f7a
+const u16* sFileSelectMiscTextPointers[2] = {
+    sFileSelectEmptyFileText,
+    sFileSelectSectorAbbreviationText_Unused
 };
 
 const u16** sFileSelectTextPointers[LANGUAGE_COUNT] = {
@@ -341,14 +341,14 @@ const u16** sFileSelectTextPointers[LANGUAGE_COUNT] = {
     sFileSelectTextSpanishPointers
 };
 
-const u16** sArray_79ec84[7] = {
-    sArray_79ec60,
-    sArray_79ec60,
-    sArray_79ec60,
-    sArray_79ec60,
-    sArray_79ec60,
-    sArray_79ec60,
-    sArray_79ec60
+const u16** sFileSelectEmptyOrCorruptedFileTextPointers[LANGUAGE_COUNT] = {
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers,
+    sFileSelectMiscTextPointers
 };
 
 /**
@@ -385,7 +385,7 @@ u32 FileSelectHandler(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDrawText(1);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_MENU_OPTIONS);
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
             {
@@ -629,7 +629,7 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_FILE_OPTIONS;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(2);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_FILE_OPTIONS);
                 FileSelectSetupOam(FILE_SELECT_OAM_TYPE_FILE_ACTION_PANEL, 82, 118, 1);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
@@ -649,7 +649,7 @@ u32 FileSelectInput(void)
 
                 FILE_SELECT_DATA.timer = 0;
                 FILE_SELECT_DATA.cursorPosition = 0;
-                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CURSOR_1, 22, 103, 1);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR, 22, 103, 1);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_ENABLE_BG1;
             }
             break;
@@ -675,7 +675,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_1);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG1;
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
@@ -743,7 +743,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_PANEL, 156, 120, 1);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CONTINUE_START_OVER_PANEL, 156, 120, 1);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
@@ -754,13 +754,13 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_COUNT + MISC_TEXT_CONTINUE_START_OVER;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
             {
                 FILE_SELECT_DATA.timer = 0;
                 FILE_SELECT_DATA.inputStage = 10;
-                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CURSOR_4, 102, 105, 1);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CONTINUE_START_OVER_CURSOR, 102, 105, 1);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_ENABLE_BG0;
             }
             break;
@@ -783,7 +783,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_4);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CONTINUE_START_OVER_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
@@ -850,7 +850,7 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_COPY_PROMPT;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
             {
@@ -913,7 +913,7 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_COPY_WARNING;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(1.f / 15))
             {
@@ -921,7 +921,7 @@ u32 FileSelectInput(void)
                 FILE_SELECT_DATA.timer = 0;
                 FILE_SELECT_DATA.inputStage = 22;
                 FILE_SELECT_DATA.secondaryCursorPosition = 1;
-                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CURSOR_2, sArray_73dbb0[gLanguage][1], 145, 1);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_COPY_OVER_EXISTING_FILE_CURSOR, sFileSelectCopyOverExistingFileCursorXPositions[gLanguage][1], 145, 1);
             }
             break;
 
@@ -960,7 +960,7 @@ u32 FileSelectInput(void)
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0_BG1;
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_1);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR);
                 FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_DELETE_ARROW);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(1.f / 15))
@@ -994,7 +994,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_2);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_COPY_OVER_EXISTING_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
@@ -1005,7 +1005,7 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_COPY_PROMPT;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
             {
@@ -1020,7 +1020,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.15f))
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_2);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_COPY_OVER_EXISTING_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(1.f / 6))
@@ -1031,7 +1031,7 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_COPY_PROMPT;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
             {
@@ -1076,9 +1076,9 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_1);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR);
                 FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_DELETE_ARROW);
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_2);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_COPY_OVER_EXISTING_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0_BG1;
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
@@ -1109,12 +1109,12 @@ u32 FileSelectInput(void)
             {
                 FILE_SELECT_DATA.textId = FST_ERASE_WARNING;
                 FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-                FileSelectDrawText(3);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL);
             }
             else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(.2f))
             {
                 FILE_SELECT_DATA.secondaryCursorPosition = 1;
-                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CURSOR_3, sArray_73dbbe[gLanguage][1], 145, 1);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_ERASE_FILE_CURSOR, sFileSelectEraseFileCursorXPositions[gLanguage][1], 145, 1);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_ENABLE_BG0;
                 FILE_SELECT_DATA.timer = 0;
                 FILE_SELECT_DATA.inputStage = 28;
@@ -1139,7 +1139,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_3);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_ERASE_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
@@ -1158,7 +1158,7 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(2.f / 15))
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_3);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_ERASE_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0;
                 FILE_SELECT_DATA.timer = 0;
                 FILE_SELECT_DATA.secondaryCursorPosition = 0;
@@ -1218,8 +1218,8 @@ u32 FileSelectInput(void)
             APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
             if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_1);
-                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CURSOR_3);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_ERASE_FILE_CURSOR);
                 FILE_SELECT_DATA.dispcntAction = FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0_BG1;
             }
             else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
@@ -1274,27 +1274,27 @@ u8 FileSelectSetupOam(FileSelectOamType type, s16 xPosition, s16 yPosition, u32 
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectSamusHeadOam_Idle;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessSamusHead;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_CURSOR_1)
+    else if (type == FILE_SELECT_OAM_TYPE_FILE_OPTIONS_CURSOR)
     {
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCursorOam;
-        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessCursor;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessFileOptionsCursor;
     }
     else if (type == FILE_SELECT_OAM_TYPE_DELETE_ARROW)
     {
         FILE_SELECT_DATA.oam[slot].priority = 1;
         FILE_SELECT_DATA.oam[slot].isDrawn = FALSE;
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectFileOverlayOam_A;
-        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessDeleteArrow;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessFileCopyCursor;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_CURSOR_2)
+    else if (type == FILE_SELECT_OAM_TYPE_COPY_OVER_EXISTING_FILE_CURSOR)
     {
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCursorOam;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_9fddc;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessCopyOverExistingFileCursor;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_CURSOR_3)
+    else if (type == FILE_SELECT_OAM_TYPE_ERASE_FILE_CURSOR)
     {
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCursorOam;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_9ff00;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessEraseFileCursor;
     }
     else if (type == FILE_SELECT_OAM_TYPE_AUDIO_LOGOS)
     {
@@ -1312,7 +1312,7 @@ u8 FileSelectSetupOam(FileSelectOamType type, s16 xPosition, s16 yPosition, u32 
     {
         FILE_SELECT_DATA.oam[slot].priority = 2;
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectFileOverlayUnderlineOam_2;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_a016c;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessFileOverlayPart;
     }
     else if (type == FILE_SELECT_OAM_TYPE_AUDIO_SELECT)
     {
@@ -1324,7 +1324,7 @@ u8 FileSelectSetupOam(FileSelectOamType type, s16 xPosition, s16 yPosition, u32 
     else if (type == FILE_SELECT_OAM_TYPE_DOWNWARD_ARROW)
     {
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectDownwardArrowOam;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_a01cc;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessDownwardArrow;
     }
     else if (type == FILE_SELECT_OAM_TYPE_FILE_ACTION_PANEL)
     {
@@ -1337,35 +1337,35 @@ u8 FileSelectSetupOam(FileSelectOamType type, s16 xPosition, s16 yPosition, u32 
     {
         SoundPlay(SOUND_1FC);
         FILE_SELECT_DATA.oam[slot].priority = 1;
-        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCopyFilePanelOam_Opening;
+        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectSecondaryPanelOam_Opening;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessCopyFilePanel;
     }
     else if (type == FILE_SELECT_OAM_TYPE_ERASE_FILE_PANEL)
     {
         SoundPlay(SOUND_1FC);
         FILE_SELECT_DATA.oam[slot].priority = 1;
-        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCopyFilePanelOam_Opening;
+        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectSecondaryPanelOam_Opening;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessEraseFilePanel;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_EMPTY_1)
+    else if (type == FILE_SELECT_OAM_TYPE_AREA_NAME_1)
     {
         FILE_SELECT_DATA.oam[slot].priority = 3;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessOam_Empty;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_EMPTY_2)
+    else if (type == FILE_SELECT_OAM_TYPE_AREA_NAME_2)
     {
         FILE_SELECT_DATA.oam[slot].priority = 3;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessOam_Empty;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_EMPTY_3)
+    else if (type == FILE_SELECT_OAM_TYPE_AREA_NAME_3)
     {
         FILE_SELECT_DATA.oam[slot].priority = 3;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessOam_Empty;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_PANEL_UNUSED)
+    else if (type == FILE_SELECT_OAM_TYPE_CORRUPTED_FILE_PANEL)
     {
         FILE_SELECT_DATA.oam[slot].priority = 2;
-        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCopyFilePanelOam_Idle;
+        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectSecondaryPanelOam_Idle;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessOam_Empty;
     }
     else if (type == FILE_SELECT_OAM_TYPE_METROID_ICON_1)
@@ -1386,17 +1386,17 @@ u8 FileSelectSetupOam(FileSelectOamType type, s16 xPosition, s16 yPosition, u32 
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectMetroidIconOam;
         FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessOam_Empty;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_PANEL)
+    else if (type == FILE_SELECT_OAM_TYPE_CONTINUE_START_OVER_PANEL)
     {
         SoundPlay(SOUND_1FC);
         FILE_SELECT_DATA.oam[slot].priority = 1;
-        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCopyFilePanelOam_Opening;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_a039c;
+        FILE_SELECT_DATA.oam[slot].pOam = sFileSelectSecondaryPanelOam_Opening;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessContinueStartOverPanel;
     }
-    else if (type == FILE_SELECT_OAM_TYPE_CURSOR_4)
+    else if (type == FILE_SELECT_OAM_TYPE_CONTINUE_START_OVER_CURSOR)
     {
         FILE_SELECT_DATA.oam[slot].pOam = sFileSelectCursorOam;
-        FILE_SELECT_DATA.oam[slot].pFunction = unk_a0424;
+        FILE_SELECT_DATA.oam[slot].pFunction = FileSelectProcessContinueStartOverCursor;
     }
 
     return slot;
@@ -1540,9 +1540,9 @@ void FileSelectProcessSamusHead(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief 9fad4 | 1bc | To document
+ * @brief 9fad4 | 1bc | Processes the file options cursor on the file select menu
  */
-void FileSelectProcessCursor(struct FileSelectOam *pOam)
+void FileSelectProcessFileOptionsCursor(struct FileSelectOam *pOam)
 {
     const struct FrameData *frame;
 
@@ -1645,9 +1645,9 @@ void FileSelectProcessCursor(struct FileSelectOam *pOam)
 }
 
 /**
- * @brief 9fc90 | 14c | Misnamed maybe? Seems file copy related
+ * @brief 9fc90 | 14c | Processes the file copy cursor on the file select menu
  */
-void FileSelectProcessDeleteArrow(struct FileSelectOam *pOam)
+void FileSelectProcessFileCopyCursor(struct FileSelectOam *pOam)
 {
     u32 soundFlag1;
     u32 soundFlag2;
@@ -1747,9 +1747,9 @@ void FileSelectProcessDeleteArrow(struct FileSelectOam *pOam)
 }
 
 /**
- * @brief 9fddc | 124 | To document
+ * @brief 9fddc | 124 | Processes the "copy a file over an existing file" cursor on the file select menu
  */
-void unk_9fddc(struct FileSelectOam* pOam)
+void FileSelectProcessCopyOverExistingFileCursor(struct FileSelectOam* pOam)
 {
     const struct FrameData* frame;
 
@@ -1760,7 +1760,7 @@ void unk_9fddc(struct FileSelectOam* pOam)
             if (gChangedInput & KEY_RIGHT)
             {
                 FILE_SELECT_DATA.secondaryCursorPosition = 1;
-                pOam->xPosition = sArray_73dbb0[gLanguage][1];
+                pOam->xPosition = sFileSelectCopyOverExistingFileCursorXPositions[gLanguage][1];
                 SoundPlay(SOUND_1FA);
             }
         }
@@ -1769,7 +1769,7 @@ void unk_9fddc(struct FileSelectOam* pOam)
             if (gChangedInput & KEY_LEFT)
             {
                 FILE_SELECT_DATA.secondaryCursorPosition = 0;
-                pOam->xPosition = sArray_73dbb0[gLanguage][0];
+                pOam->xPosition = sFileSelectCopyOverExistingFileCursorXPositions[gLanguage][0];
                 SoundPlay(SOUND_1FA);
             }
         }
@@ -1819,9 +1819,9 @@ void unk_9fddc(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief 9ff00 | 124 | To document
+ * @brief 9ff00 | 124 | Processes the erase file cursor on the file select menu
  */
-void unk_9ff00(struct FileSelectOam* pOam)
+void FileSelectProcessEraseFileCursor(struct FileSelectOam* pOam)
 {
     const struct FrameData* frame;
 
@@ -1832,7 +1832,7 @@ void unk_9ff00(struct FileSelectOam* pOam)
             if (gChangedInput & KEY_RIGHT)
             {
                 FILE_SELECT_DATA.secondaryCursorPosition = 1;
-                pOam->xPosition = sArray_73dbbe[gLanguage][1];
+                pOam->xPosition = sFileSelectEraseFileCursorXPositions[gLanguage][1];
                 SoundPlay(SOUND_1FA);
             }
         }
@@ -1841,7 +1841,7 @@ void unk_9ff00(struct FileSelectOam* pOam)
             if (gChangedInput & KEY_LEFT)
             {
                 FILE_SELECT_DATA.secondaryCursorPosition = 0;
-                pOam->xPosition = sArray_73dbbe[gLanguage][0];
+                pOam->xPosition = sFileSelectEraseFileCursorXPositions[gLanguage][0];
                 SoundPlay(SOUND_1FA);
             }
         }
@@ -1987,9 +1987,9 @@ void FileSelectProcessFileOverlay(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief a016c | 60 | To document
+ * @brief a016c | 60 | Processes a file overlay part on the file select menu (unused?)
  */
-void unk_a016c(struct FileSelectOam* pOam)
+void FileSelectProcessFileOverlayPart(struct FileSelectOam* pOam)
 {
     if (FILE_SELECT_DATA.inputStage == 0)
     {
@@ -2017,9 +2017,9 @@ void unk_a016c(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief a01cc | 4 | To document
+ * @brief a01cc | 4 | Processes the downward arrow on the corrupted file panel on the file select menu
  */
-void unk_a01cc(struct FileSelectOam* pOam)
+void FileSelectProcessDownwardArrow(struct FileSelectOam* pOam)
 {
     return;
 }
@@ -2083,7 +2083,7 @@ void FileSelectProcessCopyFilePanel(struct FileSelectOam* pOam)
         {
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
-            pOam->pOam = sFileSelectCopyFilePanelOam_Idle;
+            pOam->pOam = sFileSelectSecondaryPanelOam_Idle;
             pOam->stage = 1;
         }
     }
@@ -2097,7 +2097,7 @@ void FileSelectProcessCopyFilePanel(struct FileSelectOam* pOam)
                 SoundPlay(SOUND_1FD);
                 pOam->animationDurationCounter = 0;
                 pOam->currentAnimationFrame = 0;
-                pOam->pOam = sFileSelectCopyFilePanelOam_Closing;
+                pOam->pOam = sFileSelectSecondaryPanelOam_Closing;
                 pOam->stage = 2;
                 break;
         }
@@ -2127,7 +2127,7 @@ void FileSelectProcessEraseFilePanel(struct FileSelectOam* pOam)
         {
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
-            pOam->pOam = sFileSelectCopyFilePanelOam_Idle;
+            pOam->pOam = sFileSelectSecondaryPanelOam_Idle;
             pOam->stage = 1;
         }
     }
@@ -2141,7 +2141,7 @@ void FileSelectProcessEraseFilePanel(struct FileSelectOam* pOam)
                 SoundPlay(SOUND_1FD);
                 pOam->animationDurationCounter = 0;
                 pOam->currentAnimationFrame = 0;
-                pOam->pOam = sFileSelectCopyFilePanelOam_Closing;
+                pOam->pOam = sFileSelectSecondaryPanelOam_Closing;
                 pOam->stage = 2;
                 break;
         }
@@ -2158,9 +2158,9 @@ void FileSelectProcessEraseFilePanel(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief a039c | 88 | To document
+ * @brief a039c | 88 | Processes the continue/start over panel on the file select menu
  */
-void unk_a039c(struct FileSelectOam* pOam)
+void FileSelectProcessContinueStartOverPanel(struct FileSelectOam* pOam)
 {
     const struct FrameData* frame;
 
@@ -2171,7 +2171,7 @@ void unk_a039c(struct FileSelectOam* pOam)
         {
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
-            pOam->pOam = sFileSelectCopyFilePanelOam_Idle;
+            pOam->pOam = sFileSelectSecondaryPanelOam_Idle;
             pOam->stage = 1;
         }
     }
@@ -2182,7 +2182,7 @@ void unk_a039c(struct FileSelectOam* pOam)
             SoundPlay(SOUND_1FD);
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
-            pOam->pOam = sFileSelectCopyFilePanelOam_Closing;
+            pOam->pOam = sFileSelectSecondaryPanelOam_Closing;
             pOam->stage = 2;
         }
     }
@@ -2198,9 +2198,9 @@ void unk_a039c(struct FileSelectOam* pOam)
 }
 
 /**
- * @brief a0424 | f4 | To document
+ * @brief a0424 | f4 | Processes the continue/start over cursor on the file select menu
  */
-void unk_a0424(struct FileSelectOam* pOam)
+void FileSelectProcessContinueStartOverCursor(struct FileSelectOam* pOam)
 {
     const struct FrameData* frame;
 
@@ -2313,7 +2313,7 @@ void FileSelectDrawFileInfo(u8 file)
 
     dst = charDst;
 
-    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.textTileX = 0;
     FILE_SELECT_DATA.indent = 0;
 
     if (pFileInfo->exists)
@@ -2328,15 +2328,15 @@ void FileSelectDrawFileInfo(u8 file)
     }
     else
     {
-        FileSelectDestroyOamOfType(file + 14);
-        FileSelectDestroyOamOfType(file + 20);
+        FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_AREA_NAME_1 + file);
+        FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_METROID_ICON_1 + file);
 
         // Clear the BG text graphics of that file
         DMA3_FILL_32(0, charDst, 0x300);
         DMA3_FILL_32(0, charDst + 0x400, 0x300);
 
-        pText = sArray_79ec84[gLanguage][0];
-        FILE_SELECT_DATA.unk_0 = 8;
+        pText = sFileSelectEmptyOrCorruptedFileTextPointers[gLanguage][0];
+        FILE_SELECT_DATA.textTileX = 8;
 
         while (*pText != CHAR_TERMINATOR)
         {
@@ -2347,14 +2347,14 @@ void FileSelectDrawFileInfo(u8 file)
             else
                 width = 8;
 
-            charDst = dst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for match
+            charDst = dst - (-FILE_SELECT_DATA.textTileX * 0x20); // Double negative needed for match
             TextDrawCharacter(*pText, charDst, width, FILE_SELECT_DATA.indent, 0);
 
             FILE_SELECT_DATA.indent += width;
             while (FILE_SELECT_DATA.indent >= 8)
             {
                 FILE_SELECT_DATA.indent -= 8;
-                FILE_SELECT_DATA.unk_0++;
+                FILE_SELECT_DATA.textTileX++;
             }
 
             pText++;
@@ -2365,8 +2365,8 @@ void FileSelectDrawFileInfo(u8 file)
 
     if (flag)
     {
-        if (gLanguage != 0) // Needed for
-            i = 0;          // matching asm...
+        if (gLanguage != 0) // Needed for matching asm...
+            i = 0;
 
         // energyDigits[0] = energy thousands
         // energyDigits[1] = energy hundreds
@@ -2411,7 +2411,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sData_73DB64, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_FullPair, charDst, 0x20 / sizeof(u32));
         }
 
         // If the number of full E-tanks is odd, draw the last full tank
@@ -2423,11 +2423,11 @@ void FileSelectDrawFileInfo(u8 file)
             // If all E-tanks are full
             if (etankInfo[2] == etankInfo[0])
             {
-                DMA3_COPY_32(sData_73DB04, charDst, 0x20 / sizeof(u32));
+                DMA3_COPY_32(sFileSelectEtankGfx_FullSingle, charDst, 0x20 / sizeof(u32));
             }
             else
             {
-                DMA3_COPY_32(sData_73DB44, charDst, 0x20 / sizeof(u32));
+                DMA3_COPY_32(sFileSelectEtankGfx_FullEmptyPair, charDst, 0x20 / sizeof(u32));
             }
 
             i += 2;
@@ -2440,7 +2440,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sData_73DB24, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_EmptyPair, charDst, 0x20 / sizeof(u32));
         }
 
         // If the number of empty E-tanks is odd, draw the last empty tank
@@ -2449,7 +2449,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sData_73DAE4, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_EmptySingle, charDst, 0x20 / sizeof(u32));
         }
 
         charDst = (void*)charSrc + 0xC0;
@@ -2471,8 +2471,8 @@ void FileSelectDrawFileInfo(u8 file)
         }
 
         // Draw colon between hours and minutes
-        FILE_SELECT_DATA.unk_0 = 10;
-        charDst = dst + FILE_SELECT_DATA.unk_0 * 0x20;
+        FILE_SELECT_DATA.textTileX = 10;
+        charDst = dst + FILE_SELECT_DATA.textTileX * 0x20;
         width = TextGetCharacterWidth(0x5A) + 3;
         TextDrawCharacter(0x5A, charDst, width, FILE_SELECT_DATA.indent, 0);
 
@@ -2480,11 +2480,11 @@ void FileSelectDrawFileInfo(u8 file)
         while (FILE_SELECT_DATA.indent >= 8)
         {
             FILE_SELECT_DATA.indent -= 8;
-            FILE_SELECT_DATA.unk_0++;
+            FILE_SELECT_DATA.textTileX++;
         }
 
-        // timeDigits[0] = minutess tens
-        // timeDigits[1] = minutess ones
+        // timeDigits[0] = minutes tens
+        // timeDigits[1] = minutes ones
         timeDigits[0] = DivArmDiv(10, pFileInfo->igtMinutes);
         timeDigits[0] = DivArmMod(10, timeDigits[0]);
         timeDigits[1] = pFileInfo->igtMinutes;
@@ -2493,57 +2493,57 @@ void FileSelectDrawFileInfo(u8 file)
         // Draw minutes digits
         for (i = 0; i <= 1; i++)
         {
-            charDst = dst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for match
+            charDst = dst - (-FILE_SELECT_DATA.textTileX * 0x20); // Double negative needed for match
             TextDrawCharacter(timeDigits[i] + 0x50, charDst, 8, FILE_SELECT_DATA.indent, 0);
 
             FILE_SELECT_DATA.indent += 8;
             while (FILE_SELECT_DATA.indent >= 8)
             {
                 FILE_SELECT_DATA.indent -= 8;
-                FILE_SELECT_DATA.unk_0++;
+                FILE_SELECT_DATA.textTileX++;
             }
         }
 
-        FileSelectDestroyOamOfType(file + 14);
-        FileSelectSetUpAreaNameOam(file + 14, 157, file * 16 + 32, pFileInfo->currentArea);
-        FileSelectDestroyOamOfType(file + 20);
+        FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_AREA_NAME_1 + file);
+        FileSelectSetUpAreaNameOam(FILE_SELECT_OAM_TYPE_AREA_NAME_1 + file, 157, file * 16 + 32, pFileInfo->currentArea);
+        FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_METROID_ICON_1 + file);
 
         if (gSaveFilesInfo[file].completedGame == TRUE)
-            FileSelectSetupOam(file + 20, 220, file * 16 + 40, 1);
+            FileSelectSetupOam(FILE_SELECT_OAM_TYPE_METROID_ICON_1 + file, 220, file * 16 + 40, 1);
     }
 }
 
 /**
- * @brief a0a3c | 148 | To document
+ * @brief a0a3c | 148 | Draws text to VRAM for the file select menu
  */
-void FileSelectDrawText(u8 type)
+void FileSelectDrawText(FileSelectTextVramLocation location)
 {
-    const u16* pUnknown;
+    const u16* pTileIndent;
     void* dst;
     u32 color;
     u32* charDst;
     u32 width;
 
-    FILE_SELECT_DATA.unk_2 = 0;
-    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.textTileY = 0;
+    FILE_SELECT_DATA.textTileX = 0;
     FILE_SELECT_DATA.indent = 0;
 
-    if (FILE_SELECT_DATA.textId == 24)
-        pUnknown = sArray_79E928[gLanguage][5];
+    if (FILE_SELECT_DATA.textId == FST_COUNT + MISC_TEXT_CONTINUE_START_OVER)
+        pTileIndent = sFileSelectTextTileIndentPointers[gLanguage][5];
     else
-        pUnknown = sArray_79E928[gLanguage][FILE_SELECT_DATA.textId];
+        pTileIndent = sFileSelectTextTileIndentPointers[gLanguage][FILE_SELECT_DATA.textId];
 
-    if (type == 1)
+    if (location == FILE_SELECT_TEXT_VRAM_LOCATION_MENU_OPTIONS)
     {
         dst = VRAM_BASE + 0x8000;
         color = 6;
     }
-    else if (type == 2)
+    else if (location == FILE_SELECT_TEXT_VRAM_LOCATION_FILE_OPTIONS)
     {
         dst = VRAM_BASE + 0xB000;
         color = 0;
     }
-    else if (type == 3)
+    else if (location == FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL)
     {
         dst = VRAM_BASE + 0xC800;
         color = 0;
@@ -2553,15 +2553,15 @@ void FileSelectDrawText(u8 type)
     {
         if (*FILE_SELECT_DATA.pText == CHAR_NEWLINE)
         {
-            FILE_SELECT_DATA.unk_0 = 0;
-            FILE_SELECT_DATA.unk_2 += 2;
+            FILE_SELECT_DATA.textTileX = 0;
+            FILE_SELECT_DATA.textTileY += 2;
             FILE_SELECT_DATA.indent = 0;
-            pUnknown++;
+            pTileIndent++;
             color = 0;
         }
         else
         {
-            charDst = FILE_SELECT_DATA.unk_0 * 0x20 + FILE_SELECT_DATA.unk_2 * 0x400 + dst + *pUnknown * 0x20;
+            charDst = FILE_SELECT_DATA.textTileX * 0x20 + FILE_SELECT_DATA.textTileY * 0x400 + dst + *pTileIndent * 0x20;
             width = TextGetCharacterWidth(*FILE_SELECT_DATA.pText);
             TextDrawCharacter(*FILE_SELECT_DATA.pText, charDst, width, FILE_SELECT_DATA.indent, color);
 
@@ -2569,7 +2569,7 @@ void FileSelectDrawText(u8 type)
             while (FILE_SELECT_DATA.indent >= 8)
             {
                 FILE_SELECT_DATA.indent -= 8;
-                FILE_SELECT_DATA.unk_0++;
+                FILE_SELECT_DATA.textTileX++;
             }
         }
 
@@ -2578,7 +2578,7 @@ void FileSelectDrawText(u8 type)
 }
 
 /**
- * @brief a0b84 | 280 | To document
+ * @brief a0b84 | 280 | Processes corrupted files on the file select menu
  */
 boolu32 FileSelectProcessCorruptedFile(void)
 {
@@ -2588,29 +2588,29 @@ boolu32 FileSelectProcessCorruptedFile(void)
 
     FileSelectProcessOam();
 
-    switch (FILE_SELECT_DATA.unk_14)
+    switch (FILE_SELECT_DATA.corruptedFileProcessingStage)
     {
         case 0:
-            FILE_SELECT_DATA.timer++;
-            if (FILE_SELECT_DATA.timer == 1)
+            APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
+            if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
-                FileSelectDrawText(1);
+                FileSelectDrawText(FILE_SELECT_TEXT_VRAM_LOCATION_MENU_OPTIONS);
             }
-            else if (FILE_SELECT_DATA.timer == 2)
+            else if (FILE_SELECT_DATA.timer == 2 * DELTA_TIME)
             {
                 if (!gSaveFilesInfo[0].corruptionFlag)
                     FileSelectDrawFileInfo(0);
                 else
                     FileSelectDrawFileCorruptedText(0);
             }
-            else if (FILE_SELECT_DATA.timer == 3)
+            else if (FILE_SELECT_DATA.timer == 3 * DELTA_TIME)
             {
                 if (!gSaveFilesInfo[1].corruptionFlag)
                     FileSelectDrawFileInfo(1);
                 else
                     FileSelectDrawFileCorruptedText(1);
             }
-            else if (FILE_SELECT_DATA.timer == 4)
+            else if (FILE_SELECT_DATA.timer == 4 * DELTA_TIME)
             {
                 if (!gSaveFilesInfo[2].corruptionFlag)
                     FileSelectDrawFileInfo(2);
@@ -2619,7 +2619,7 @@ boolu32 FileSelectProcessCorruptedFile(void)
 
                 FILE_SELECT_DATA.timer = 0;
                 gWrittenToBldy = 14;
-                FILE_SELECT_DATA.unk_14 = 1;
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 1;
             }
             break;
 
@@ -2627,68 +2627,68 @@ boolu32 FileSelectProcessCorruptedFile(void)
             if (gWrittenToBldy != 0)
                 gWrittenToBldy--;
             else
-                FILE_SELECT_DATA.unk_14 = 2;
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 2;
             break;
 
         case 2:
-            for (; FILE_SELECT_DATA.unk_15 <= 2; FILE_SELECT_DATA.unk_15++)
+            for (; FILE_SELECT_DATA.corruptedFileSlot < SAVE_FILE_COUNT; FILE_SELECT_DATA.corruptedFileSlot++)
             {
-                if (gSaveFilesInfo[FILE_SELECT_DATA.unk_15].corruptionFlag)
+                if (gSaveFilesInfo[FILE_SELECT_DATA.corruptedFileSlot].corruptionFlag)
                 {
-                    FILE_SELECT_DATA.unk_14 = 3;
+                    FILE_SELECT_DATA.corruptedFileProcessingStage = 3;
                     break;
                 }
             }
 
-            if (FILE_SELECT_DATA.unk_15 == 3)
-                FILE_SELECT_DATA.unk_14 = 7;
+            if (FILE_SELECT_DATA.corruptedFileSlot == SAVE_FILE_COUNT)
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 7;
             break;
 
         case 3:
-            FILE_SELECT_DATA.timer++;
-            if (FILE_SELECT_DATA.timer == 10)
+            APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
+            if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
-                FILE_SELECT_DATA.unk_14 = 4;
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 4;
                 FILE_SELECT_DATA.timer = 0;
-                FileSelectSetupOam(17, 122, 68, FALSE);
+                FileSelectSetupOam(FILE_SELECT_OAM_TYPE_CORRUPTED_FILE_PANEL, 122, 68, FALSE);
             }
             break;
 
         case 4:
-            if (gSaveFilesInfo[FILE_SELECT_DATA.unk_15].corruptionFlag == TRUE)
-                FILE_SELECT_DATA.textId = FILE_SELECT_DATA.unk_15 + 5;
+            if (gSaveFilesInfo[FILE_SELECT_DATA.corruptedFileSlot].corruptionFlag == TRUE)
+                FILE_SELECT_DATA.textId = FST_SAVE_DATA_A_CORRUPT_BACKUP + FILE_SELECT_DATA.corruptedFileSlot;
             else
-                FILE_SELECT_DATA.textId = FILE_SELECT_DATA.unk_15 + 8;
+                FILE_SELECT_DATA.textId = FST_SAVE_DATA_A_CORRUPT_ERASE + FILE_SELECT_DATA.corruptedFileSlot;
 
             FILE_SELECT_DATA.pText = sFileSelectTextPointers[gLanguage][FILE_SELECT_DATA.textId];
-            FileSelectDrawCorruptionText(2);
-            FileSelectSetupOam(10, SCREEN_X_MIDDLE, 100, FALSE);
+            FileSelectDrawCorruptionText(FILE_SELECT_TEXT_VRAM_LOCATION_FILE_OPTIONS);
+            FileSelectSetupOam(FILE_SELECT_OAM_TYPE_DOWNWARD_ARROW, SCREEN_X_MIDDLE, 100, FALSE);
             FILE_SELECT_DATA.dispcntAction = 3;
-            FILE_SELECT_DATA.unk_14 = 5;
+            FILE_SELECT_DATA.corruptedFileProcessingStage = 5;
             break;
 
         case 5:
             if (gChangedInput & (KEY_A | KEY_B))
             {
-                FileSelectDestroyOamOfType(10);
-                FileSelectDestroyOamOfType(17);
-                SoundPlay(0x1FB);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_DOWNWARD_ARROW);
+                FileSelectDestroyOamOfType(FILE_SELECT_OAM_TYPE_CORRUPTED_FILE_PANEL);
+                SoundPlay(SOUND_1FB);
                 FILE_SELECT_DATA.dispcntAction = 4;
-                Sram_SetCurrentFile(FILE_SELECT_DATA.unk_15);
-                FileSelectDrawFileInfo(FILE_SELECT_DATA.unk_15);
-                FILE_SELECT_DATA.unk_14 = 6;
+                Sram_SetCurrentFile(FILE_SELECT_DATA.corruptedFileSlot);
+                FileSelectDrawFileInfo(FILE_SELECT_DATA.corruptedFileSlot);
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 6;
             }
             break;
 
         case 6:
-            FILE_SELECT_DATA.timer++;
-            if (FILE_SELECT_DATA.timer == 1)
+            APPLY_DELTA_TIME_INC(FILE_SELECT_DATA.timer);
+            if (FILE_SELECT_DATA.timer == DELTA_TIME)
             {
                 DMA3_FILL_32(0, VRAM_BASE + 0xB000, 0x1800);
             }
-            else if (FILE_SELECT_DATA.timer == 10)
+            else if (FILE_SELECT_DATA.timer == CONVERT_SECONDS(1.f / 6))
             {
-                FILE_SELECT_DATA.unk_14 = 2;
+                FILE_SELECT_DATA.corruptedFileProcessingStage = 2;
                 FILE_SELECT_DATA.timer = 0;
             }
             break;
@@ -2705,7 +2705,7 @@ boolu32 FileSelectProcessCorruptedFile(void)
 }
 
 /**
- * @brief a0e04 | 114 | To document
+ * @brief a0e04 | 114 | Draws file info text for a corrupted file on the file select menu
  */
 void FileSelectDrawFileCorruptedText(u8 file)
 {
@@ -2732,7 +2732,7 @@ void FileSelectDrawFileCorruptedText(u8 file)
 
     tmpDst = dst;
 
-    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.textTileX = 0;
     FILE_SELECT_DATA.indent = 0;
 
     EMPTY_DO_WHILE
@@ -2740,26 +2740,26 @@ void FileSelectDrawFileCorruptedText(u8 file)
     DMA3_FILL_32(0, dst, 0x300);
     DMA3_FILL_32(0, dst + 0x400, 0x300);
 
-    pText = sArray_79ec84[gLanguage][0];
-    FILE_SELECT_DATA.unk_0 = 8;
+    pText = sFileSelectEmptyOrCorruptedFileTextPointers[gLanguage][0];
+    FILE_SELECT_DATA.textTileX = 8;
 
     while (*pText != CHAR_TERMINATOR)
     {
         if (*pText == 0x5A)
             width = TextGetCharacterWidth(*pText) + 3;
-        else if (*pText == 0x40)
+        else if (*pText == CHAR_SPACE)
             width = 8 - FILE_SELECT_DATA.indent;
         else
             width = 8;
 
-        dst = tmpDst - (-FILE_SELECT_DATA.unk_0 * 0x20); // Double negative needed for matching asm
+        dst = tmpDst - (-FILE_SELECT_DATA.textTileX * 0x20); // Double negative needed for matching asm
         TextDrawCharacter(*pText, dst, width, FILE_SELECT_DATA.indent, 0);
 
         FILE_SELECT_DATA.indent += width;
         while (FILE_SELECT_DATA.indent >= 8)
         {
             FILE_SELECT_DATA.indent -= 8;
-            FILE_SELECT_DATA.unk_0++;
+            FILE_SELECT_DATA.textTileX++;
         }
 
         pText++;
@@ -2767,36 +2767,38 @@ void FileSelectDrawFileCorruptedText(u8 file)
 }
 
 /**
- * @brief a0f18 | f0 | To document
+ * @brief a0f18 | f0 | Draws the "save data is corrupt" text for the file select menu
  */
-void FileSelectDrawCorruptionText(u8 type)
+void FileSelectDrawCorruptionText(FileSelectTextVramLocation location)
 {
-    u32 dst;
-    void* charDst;
+    void* dst;
+    u32* charDst;
     u32 width;
 
-    FILE_SELECT_DATA.unk_2 = 0;
-    FILE_SELECT_DATA.unk_0 = 0;
+    FILE_SELECT_DATA.textTileY = 0;
+    FILE_SELECT_DATA.textTileX = 0;
     FILE_SELECT_DATA.indent = 0;
 
-    if (type == 1)
-        dst = (u32)(VRAM_BASE + 0x8000); // Casting jank to make it match
-    else if (type == 2)
-        dst = (u32)(VRAM_BASE + 0xB000);
-    else if (type == 3)
-        dst = (u32)(VRAM_BASE + 0xC800);
+    if (location == FILE_SELECT_TEXT_VRAM_LOCATION_MENU_OPTIONS)
+        dst = VRAM_BASE + 0x8000;
+    else if (location == FILE_SELECT_TEXT_VRAM_LOCATION_FILE_OPTIONS)
+        dst = VRAM_BASE + 0xB000;
+    else if (location == FILE_SELECT_TEXT_VRAM_LOCATION_SECONDARY_PANEL)
+        dst = VRAM_BASE + 0xC800;
 
     while (*FILE_SELECT_DATA.pText != CHAR_TERMINATOR)
     {
         if (*FILE_SELECT_DATA.pText == CHAR_NEWLINE)
         {
-            FILE_SELECT_DATA.unk_0 = 0;
-            FILE_SELECT_DATA.unk_2 += 2;
+            FILE_SELECT_DATA.textTileX = 0;
+            FILE_SELECT_DATA.textTileY += 2;
             FILE_SELECT_DATA.indent = 0;
         }
         else
         {
-            charDst = (void*)(FILE_SELECT_DATA.unk_0 * 0x20 + FILE_SELECT_DATA.unk_2 * 0x400) + dst; // More jank
+            // The casts are needed for matching asm
+            charDst = (u32*)(FILE_SELECT_DATA.textTileX * 0x20 + FILE_SELECT_DATA.textTileY * 0x400);
+            charDst = dst + (u32)charDst;
             width = TextGetCharacterWidth(*FILE_SELECT_DATA.pText);
             TextDrawCharacter(*FILE_SELECT_DATA.pText, charDst, width, FILE_SELECT_DATA.indent, 0);
 
@@ -2804,7 +2806,7 @@ void FileSelectDrawCorruptionText(u8 type)
             while (FILE_SELECT_DATA.indent >= 8)
             {
                 FILE_SELECT_DATA.indent -= 8;
-                FILE_SELECT_DATA.unk_0++;
+                FILE_SELECT_DATA.textTileX++;
             }
         }
 
@@ -2813,9 +2815,9 @@ void FileSelectDrawCorruptionText(u8 type)
 }
 
 /**
- * @brief a1008 | 34 | To document
+ * @brief a1008 | 34 | Destroys a file select menu oam of the given
  */
-void FileSelectDestroyOamOfType(u8 type)
+void FileSelectDestroyOamOfType(FileSelectOamType type)
 {
     u8 slot;
 
@@ -2823,7 +2825,7 @@ void FileSelectDestroyOamOfType(u8 type)
     {
         if (FILE_SELECT_DATA.oam[slot].type == type)
         {
-            FILE_SELECT_DATA.oam[slot].type = 0;
+            FILE_SELECT_DATA.oam[slot].type = FILE_SELECT_OAM_TYPE_NONE;
             FILE_SELECT_DATA.oam[slot].isDrawn = FALSE;
             break;
         }
@@ -2831,9 +2833,9 @@ void FileSelectDestroyOamOfType(u8 type)
 }
 
 /**
- * @brief a103c | 190 | To document
+ * @brief a103c | 190 | Spawns an area name OAM for the file select menu
  */
-void FileSelectSetUpAreaNameOam(u8 type, s16 xPosition, s16 yPosition, s16 area)
+void FileSelectSetUpAreaNameOam(FileSelectOamType type, s16 xPosition, s16 yPosition, s16 area)
 {
     u8 slot;
 
@@ -2841,39 +2843,39 @@ void FileSelectSetUpAreaNameOam(u8 type, s16 xPosition, s16 yPosition, s16 area)
 
     switch (area)
     {
-        case 1:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][1];
+        case AREA_SECTOR_1:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_1];
             break;
 
-        case 2:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][2];
+        case AREA_SECTOR_2:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_2];
             break;
 
-        case 3:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][3];
+        case AREA_SECTOR_3:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_3];
             break;
 
-        case 4:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][4];
+        case AREA_SECTOR_4:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_4];
             break;
 
-        case 5:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][5];
+        case AREA_SECTOR_5:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_5];
             break;
 
-        case 6:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][6];
+        case AREA_SECTOR_6:
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_SECTOR_6];
             break;
 
-        case 0:
+        case AREA_MAIN_DECK:
         default:
-            FILE_SELECT_DATA.oam[slot].pOam = sArray_79E944[gLanguage][0];
+            FILE_SELECT_DATA.oam[slot].pOam = sFileSelectAreaOamPointers[gLanguage][AREA_MAIN_DECK];
             break;
     }
 }
 
 /**
- * @brief a11cc | 3c | To document
+ * @brief a11cc | 3c | Processes all active file select menu OAMs by running their handler functions
  */
 void FileSelectProcessOam(void)
 {
@@ -2881,13 +2883,13 @@ void FileSelectProcessOam(void)
 
     for (i = 0; i < ARRAY_SIZE(FILE_SELECT_DATA.oam); i++)
     {
-        if (FILE_SELECT_DATA.oam[i].type != 0)
+        if (FILE_SELECT_DATA.oam[i].type != FILE_SELECT_OAM_TYPE_NONE)
             FILE_SELECT_DATA.oam[i].pFunction(&FILE_SELECT_DATA.oam[i]);
     }
 }
 
 /**
- * @brief a1208 | 40 | To document
+ * @brief a1208 | 40 | Draws all file select menu OAMs with active draw flags
  */
 void FileSelectDrawAllOam(void)
 {
@@ -2904,7 +2906,7 @@ void FileSelectDrawAllOam(void)
 }
 
 /**
- * @brief a1248 | 188 | To document
+ * @brief a1248 | 188 | Draws an OAM for the file select menu
  */
 void FileSelectDrawOam(struct FileSelectOam* pOam)
 {
@@ -2952,7 +2954,7 @@ void FileSelectDrawOam(struct FileSelectOam* pOam)
         if (pOam->xFlip == TRUE)
         {
             gOamData[slot].split.xFlip ^= TRUE;
-            offset = sArray_73dba4[gOamData[slot].split.shape][gOamData[slot].split.size] * 8 + part2;
+            offset = sFileSelectOamXFlipOffsets[gOamData[slot].split.shape][gOamData[slot].split.size] * 8 + part2;
             x = MOD_AND(pOam->xPosition - offset, 512);
             y = MOD_AND(part1 + pOam->yPosition, 256);
         }
