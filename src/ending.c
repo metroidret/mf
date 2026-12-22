@@ -13,8 +13,6 @@
 #include "structs/ending.h"
 #include "structs/samus.h"
 
-static u8 sBlob_79ec84_79eca0[] = INCBIN_U8("data/Blob_79ec84_79eca0.bin");
-
 static boolu32 (*sEndingSamusPosingFunctionPointers[7]) (void) = {
     EndingSamusPosingInit,
     EndingFadeIn,

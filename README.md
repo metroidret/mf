@@ -2,9 +2,9 @@
 
 This is a work in progress decompilation of Metroid Fusion.
 
-3526/3607 functions decompiled (97.75%, 81 left)
+3536/3607 functions decompiled (98.03%, 71 left)
 
-0x6f57fc/0x6f9d24 bytes of data not in blobs (99.76%, 0x4528 left)
+0x6f5a46/0x6f9d24 bytes of data not in blobs (99.77%, 0x42de left)
 
 Progress can be seen here: https://docs.google.com/spreadsheets/d/1HvJ-jynb-4P9tfEBVJmkQFpIg6mJRDRUBvDIBiLxQIo/
 

@@ -13,12 +13,32 @@ extern const u32 sFileSelectSecondaryPanelTextTilemap[154];
 
 extern const u16 sFileSelectPal_73dac4[1 * PAL_ROW];
 
+extern const u32 sFileSelectEtankGfx_EmptySingle[8];
+extern const u32 sFileSelectEtankGfx_FullSingle[8];
+extern const u32 sFileSelectEtankGfx_EmptyPair[8];
+extern const u32 sFileSelectEtankGfx_FullEmptyPair[8];
+extern const u32 sFileSelectEtankGfx_FullPair[8];
+
 extern const u16 sFileSelectTextPal[1 * PAL_ROW];
 
-extern const u8 sArray_73dba4[3][4];
-extern const u8 sArray_73dbb0[LANGUAGE_COUNT][2];
-extern const u8 sArray_73dbbe[LANGUAGE_COUNT][2];
-extern const u8 sArray_73dbcc[84];
+extern const u8 sFileSelectOamXFlipOffsets[3][4];
+extern const u8 sFileSelectCopyOverExistingFileCursorXPositions[LANGUAGE_COUNT][2];
+extern const u8 sFileSelectEraseFileCursorXPositions[LANGUAGE_COUNT][2];
+
+extern const u16 sFileSelectTextTileIndent_MenuOptions_Japanese[3];
+extern const u16 sArray_73dbd2[3];
+extern const u16 sFileSelectTextTileIndent_FileOptions_Japanese[3];
+extern const u16 sFileSelectTextTileIndent_CopyErase_Japanese[3];
+extern const u16 sFileSelectTextTileIndent_ContinueStartOver_Japanese[3];
+extern const u16 sFileSelectTextTileIndent_MenuOptions_EnglishGermanItalian[3];
+extern const u16 sArray_73dbf0[3];
+extern const u16 sFileSelectTextTileIndent_FileOptions_Generic[3];
+extern const u16 sFileSelectTextTileIndent_CopyErase_Generic[3];
+extern const u16 sFileSelectTextTileIndent_ContinueStartOver_Generic[3];
+extern const u16 sFileSelectTextTileIndent_MenuOptions_French[3];
+extern const u16 sArray_73dc0e[3];
+extern const u16 sFileSelectTextTileIndent_MenuOptions_Spanish[3];
+extern const u16 sArray_73dc1a[3];
 
 extern const u32 sFileSelectObjGfx[1413];
 
@@ -50,16 +70,16 @@ extern const struct FrameData sFileSelectAudioSelectorOam[5];
 extern const struct FrameData sFileSelectFileActionPanelOam_Opening[5];
 extern const struct FrameData sFileSelectFileActionPanelOam_Open[2];
 extern const struct FrameData sFileSelectFileActionPanelOam_Closing[5];
-extern const struct FrameData sFileSelectCopyFilePanelOam_Opening[5];
-extern const struct FrameData sFileSelectCopyFilePanelOam_Idle[2];
-extern const struct FrameData sFileSelectCopyFilePanelOam_Closing[5];
-extern const struct FrameData sOam_7409d8[2];
-extern const struct FrameData sOam_7409e8[2];
-extern const struct FrameData sOam_7409f8[2];
-extern const struct FrameData sOam_740a08[2];
-extern const struct FrameData sOam_740a18[2];
-extern const struct FrameData sOam_740a28[2];
-extern const struct FrameData sOam_740a38[2];
+extern const struct FrameData sFileSelectSecondaryPanelOam_Opening[5];
+extern const struct FrameData sFileSelectSecondaryPanelOam_Idle[2];
+extern const struct FrameData sFileSelectSecondaryPanelOam_Closing[5];
+extern const struct FrameData sFileSelectAreaOam_Sector1_English[2];
+extern const struct FrameData sFileSelectAreaOam_Sector2_English[2];
+extern const struct FrameData sFileSelectAreaOam_Sector3_English[2];
+extern const struct FrameData sFileSelectAreaOam_Sector4_English[2];
+extern const struct FrameData sFileSelectAreaOam_Sector5_English[2];
+extern const struct FrameData sFileSelectAreaOam_Sector6_English[2];
+extern const struct FrameData sFileSelectAreaOam_MainDeck_English[2];
 extern const struct FrameData sFileSelectSamusHeadOam_Idle[5];
 extern const struct FrameData sFileSelectSamusHeadOam_Turning[9];
 extern const struct FrameData sFileSelectFileOverlayOam_A[2];
@@ -71,28 +91,28 @@ extern const struct FrameData sFileSelectFileOverlayOam_CopyCtoB[4];
 extern const struct FrameData sFileSelectCursorOam[5];
 extern const struct FrameData sFileSelectCursorOam_Confirmed[5];
 extern const struct FrameData sFileSelectMetroidIconOam[2];
-extern const struct FrameData sOam_740ba8[2];
-extern const struct FrameData sOam_740bb8[2];
-extern const struct FrameData sOam_740bc8[2];
-extern const struct FrameData sOam_740bd8[2];
-extern const struct FrameData sOam_740be8[2];
-extern const struct FrameData sOam_740bf8[2];
-extern const struct FrameData sOam_740c08[2];
-extern const struct FrameData sOam_740c18[2];
-extern const struct FrameData sOam_740c28[2];
-extern const struct FrameData sOam_740c38[2];
-extern const struct FrameData sOam_740c48[2];
-extern const struct FrameData sOam_740c58[2];
-extern const struct FrameData sOam_740c68[2];
-extern const struct FrameData sOam_740c78[2];
-extern const struct FrameData sOam_740c88[2];
-extern const struct FrameData sOam_740c98[2];
-extern const struct FrameData sOam_740ca8[2];
-extern const struct FrameData sOam_740cb8[2];
-extern const struct FrameData sOam_740cc8[2];
-extern const struct FrameData sOam_740cd8[2];
-extern const struct FrameData sOam_740ce8[2];
-extern const struct FrameData sOam_740cf8[2];
+extern const struct FrameData sFileSelectAreaOam_Sector1_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector2_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector3_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector4_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector5_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector6_German[2];
+extern const struct FrameData sFileSelectAreaOam_MainDeck_German[2];
+extern const struct FrameData sFileSelectAreaOam_Sector1_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector2_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector3_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector4_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector5_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector6_French[2];
+extern const struct FrameData sFileSelectAreaOam_MainDeck_French[2];
+extern const struct FrameData sFileSelectAreaOam_Sector1_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_Sector2_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_Sector3_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_Sector4_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_Sector5_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_Sector6_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_MainDeck_Italian[2];
+extern const struct FrameData sFileSelectAreaOam_MainDeck_Spanish[2];
 
 extern const u16 sFileSelectObjPal[16 * PAL_ROW];
 
@@ -258,10 +278,11 @@ extern const u16 sMiscText_Spanish_EraseDataConfirmLine1[];
 extern const u16 sMiscText_Spanish_EraseDataConfirmLine2[];
 extern const u16 sMiscText_Spanish_ContinueStartOver[];
 
+extern const u16 sFileSelectEmptyFileText[];
+extern const u16 sFileSelectSectorAbbreviationText_Unused[];
+
 extern const u32 sFileSelectBgGfx[4171];
-
 extern const u32 sFileSelectBgTilemap[368];
-
 extern const u16 sFileSelectBgPal[16 * PAL_ROW];
 
 #endif /* FILE_SELECT_DATA_H */
