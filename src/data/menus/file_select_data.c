@@ -55,19 +55,19 @@ const u8 sFileSelectEraseFileCursorXPositions[LANGUAGE_COUNT][2] = {
     [LANGUAGE_SPANISH] = {119, 159}
 };
 
-const u16 sFileSelectTextTileIndent_MenuOptions_Jp[3] = {10, 0, 0};
+const u16 sFileSelectTextTileIndent_MenuOptions_Japanese[3] = {10, 0, 0};
 const u16 sArray_73dbd2[3] = {0, 3, 3};
-const u16 sFileSelectTextTileIndent_FileOptions_Jp[3] = {3, 3, 3};
-const u16 sFileSelectTextTileIndent_CopyErase_Jp[3] = {13, 13, 15};
-const u16 sFileSelectTextTileIndent_ContinueStartOver_Jp[3] = {13, 13, 15};
-const u16 sFileSelectTextTileIndent_MenuOptions_EnGerIta[3] = {10, 0, 0};
+const u16 sFileSelectTextTileIndent_FileOptions_Japanese[3] = {3, 3, 3};
+const u16 sFileSelectTextTileIndent_CopyErase_Japanese[3] = {13, 13, 15};
+const u16 sFileSelectTextTileIndent_ContinueStartOver_Japanese[3] = {13, 13, 15};
+const u16 sFileSelectTextTileIndent_MenuOptions_EnglishGermanItalian[3] = {10, 0, 0};
 const u16 sArray_73dbf0[3] = {0, 3, 3};
 const u16 sFileSelectTextTileIndent_FileOptions_Generic[3] = {3, 3, 3};
 const u16 sFileSelectTextTileIndent_CopyErase_Generic[3] = {11, 11, 15};
 const u16 sFileSelectTextTileIndent_ContinueStartOver_Generic[3] = {13, 13, 15};
-const u16 sFileSelectTextTileIndent_MenuOptions_Fr[3] = {8, 0, 0};
+const u16 sFileSelectTextTileIndent_MenuOptions_French[3] = {8, 0, 0};
 const u16 sArray_73dc0e[3] = {0, 3, 3};
-const u16 sFileSelectTextTileIndent_MenuOptions_Spa[3] = {9, 0, 0};
+const u16 sFileSelectTextTileIndent_MenuOptions_Spanish[3] = {9, 0, 0};
 const u16 sArray_73dc1a[3] = {0, 3, 3};
 
 const u32 sFileSelectObjGfx[1413] = INCBIN_U32("data/menus/file_select/object.gfx.lz");
@@ -1729,7 +1729,7 @@ const struct FrameData sFileSelectSecondaryPanelOam_Closing[5] = {
     [4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector1[2] = {
+const struct FrameData sFileSelectAreaOam_Sector1_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f6d8,
         .timer = 4
@@ -1737,7 +1737,7 @@ const struct FrameData sFileSelectAreaOam_Sector1[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector2[2] = {
+const struct FrameData sFileSelectAreaOam_Sector2_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f6e6,
         .timer = 4
@@ -1745,7 +1745,7 @@ const struct FrameData sFileSelectAreaOam_Sector2[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector3[2] = {
+const struct FrameData sFileSelectAreaOam_Sector3_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f6f4,
         .timer = 4
@@ -1753,7 +1753,7 @@ const struct FrameData sFileSelectAreaOam_Sector3[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector4[2] = {
+const struct FrameData sFileSelectAreaOam_Sector4_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f702,
         .timer = 4
@@ -1761,7 +1761,7 @@ const struct FrameData sFileSelectAreaOam_Sector4[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector5[2] = {
+const struct FrameData sFileSelectAreaOam_Sector5_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f710,
         .timer = 4
@@ -1769,7 +1769,7 @@ const struct FrameData sFileSelectAreaOam_Sector5[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sector6[2] = {
+const struct FrameData sFileSelectAreaOam_Sector6_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f71e,
         .timer = 4
@@ -1777,7 +1777,7 @@ const struct FrameData sFileSelectAreaOam_Sector6[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_MainDeck[2] = {
+const struct FrameData sFileSelectAreaOam_MainDeck_English[2] = {
     [0] = {
         .pFrame = sOamFrame_73f72c,
         .timer = 4
@@ -1961,7 +1961,7 @@ const struct FrameData sFileSelectMetroidIconOam[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor1[2] = {
+const struct FrameData sFileSelectAreaOam_Sector1_German[2] = {
     [0] = {
         .pFrame = sOamFrame_740570,
         .timer = 4
@@ -1969,7 +1969,7 @@ const struct FrameData sFileSelectAreaOam_Sektor1[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor2[2] = {
+const struct FrameData sFileSelectAreaOam_Sector2_German[2] = {
     [0] = {
         .pFrame = sOamFrame_74057e,
         .timer = 4
@@ -1977,7 +1977,7 @@ const struct FrameData sFileSelectAreaOam_Sektor2[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor3[2] = {
+const struct FrameData sFileSelectAreaOam_Sector3_German[2] = {
     [0] = {
         .pFrame = sOamFrame_74058c,
         .timer = 4
@@ -1985,7 +1985,7 @@ const struct FrameData sFileSelectAreaOam_Sektor3[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor4[2] = {
+const struct FrameData sFileSelectAreaOam_Sector4_German[2] = {
     [0] = {
         .pFrame = sOamFrame_74059a,
         .timer = 4
@@ -1993,7 +1993,7 @@ const struct FrameData sFileSelectAreaOam_Sektor4[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor5[2] = {
+const struct FrameData sFileSelectAreaOam_Sector5_German[2] = {
     [0] = {
         .pFrame = sOamFrame_7405a8,
         .timer = 4
@@ -2001,7 +2001,7 @@ const struct FrameData sFileSelectAreaOam_Sektor5[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Sektor6[2] = {
+const struct FrameData sFileSelectAreaOam_Sector6_German[2] = {
     [0] = {
         .pFrame = sOamFrame_7405b6,
         .timer = 4
@@ -2009,7 +2009,7 @@ const struct FrameData sFileSelectAreaOam_Sektor6[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Hauptdeck[2] = {
+const struct FrameData sFileSelectAreaOam_MainDeck_German[2] = {
     [0] = {
         .pFrame = sOamFrame_7405c4,
         .timer = 4
@@ -2017,7 +2017,7 @@ const struct FrameData sFileSelectAreaOam_Hauptdeck[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur1[2] = {
+const struct FrameData sFileSelectAreaOam_Sector1_French[2] = {
     [0] = {
         .pFrame = sOamFrame_7405d2,
         .timer = 4
@@ -2025,7 +2025,7 @@ const struct FrameData sFileSelectAreaOam_Secteur1[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur2[2] = {
+const struct FrameData sFileSelectAreaOam_Sector2_French[2] = {
     [0] = {
         .pFrame = sOamFrame_7405e6,
         .timer = 4
@@ -2033,7 +2033,7 @@ const struct FrameData sFileSelectAreaOam_Secteur2[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur3[2] = {
+const struct FrameData sFileSelectAreaOam_Sector3_French[2] = {
     [0] = {
         .pFrame = sOamFrame_7405fa,
         .timer = 4
@@ -2041,7 +2041,7 @@ const struct FrameData sFileSelectAreaOam_Secteur3[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur4[2] = {
+const struct FrameData sFileSelectAreaOam_Sector4_French[2] = {
     [0] = {
         .pFrame = sOamFrame_74060e,
         .timer = 4
@@ -2049,7 +2049,7 @@ const struct FrameData sFileSelectAreaOam_Secteur4[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur5[2] = {
+const struct FrameData sFileSelectAreaOam_Sector5_French[2] = {
     [0] = {
         .pFrame = sOamFrame_740622,
         .timer = 4
@@ -2057,7 +2057,7 @@ const struct FrameData sFileSelectAreaOam_Secteur5[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Secteur6[2] = {
+const struct FrameData sFileSelectAreaOam_Sector6_French[2] = {
     [0] = {
         .pFrame = sOamFrame_740636,
         .timer = 4
@@ -2065,7 +2065,7 @@ const struct FrameData sFileSelectAreaOam_Secteur6[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Pont[2] = {
+const struct FrameData sFileSelectAreaOam_MainDeck_French[2] = {
     [0] = {
         .pFrame = sOamFrame_74064a,
         .timer = 4
@@ -2073,7 +2073,7 @@ const struct FrameData sFileSelectAreaOam_Pont[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore1[2] = {
+const struct FrameData sFileSelectAreaOam_Sector1_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_740652,
         .timer = 4
@@ -2081,7 +2081,7 @@ const struct FrameData sFileSelectAreaOam_Settore1[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore2[2] = {
+const struct FrameData sFileSelectAreaOam_Sector2_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_740666,
         .timer = 4
@@ -2089,7 +2089,7 @@ const struct FrameData sFileSelectAreaOam_Settore2[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore3[2] = {
+const struct FrameData sFileSelectAreaOam_Sector3_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_74067a,
         .timer = 4
@@ -2097,7 +2097,7 @@ const struct FrameData sFileSelectAreaOam_Settore3[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore4[2] = {
+const struct FrameData sFileSelectAreaOam_Sector4_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_74068e,
         .timer = 4
@@ -2105,7 +2105,7 @@ const struct FrameData sFileSelectAreaOam_Settore4[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore5[2] = {
+const struct FrameData sFileSelectAreaOam_Sector5_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_7406a2,
         .timer = 4
@@ -2113,7 +2113,7 @@ const struct FrameData sFileSelectAreaOam_Settore5[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Settore6[2] = {
+const struct FrameData sFileSelectAreaOam_Sector6_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_7406b6,
         .timer = 4
@@ -2121,7 +2121,7 @@ const struct FrameData sFileSelectAreaOam_Settore6[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_PontePrinc[2] = {
+const struct FrameData sFileSelectAreaOam_MainDeck_Italian[2] = {
     [0] = {
         .pFrame = sOamFrame_7406ca,
         .timer = 4
@@ -2129,7 +2129,7 @@ const struct FrameData sFileSelectAreaOam_PontePrinc[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sFileSelectAreaOam_Cubierta[2] = {
+const struct FrameData sFileSelectAreaOam_MainDeck_Spanish[2] = {
     [0] = {
         .pFrame = sOamFrame_7406d8,
         .timer = 4

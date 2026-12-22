@@ -10,6 +10,7 @@
 #include "constants/connection.h"
 #include "constants/menus/file_select.h"
 #include "constants/game_state.h"
+#include "constants/samus.h"
 #include "constants/text.h"
 
 #include "structs/save_file.h"
@@ -29,16 +30,16 @@ const struct FrameData* sFileSelectFileCopyOverlayOamPointers[3][3] = {
 };
 
 const u16* sFileSelectTextTileIndentPointers_Japanese[6] = {
-    sFileSelectTextTileIndent_MenuOptions_Jp,
-    sFileSelectTextTileIndent_FileOptions_Jp,
-    sFileSelectTextTileIndent_CopyErase_Jp,
-    sFileSelectTextTileIndent_CopyErase_Jp,
-    sFileSelectTextTileIndent_CopyErase_Jp,
-    sFileSelectTextTileIndent_ContinueStartOver_Jp
+    sFileSelectTextTileIndent_MenuOptions_Japanese,
+    sFileSelectTextTileIndent_FileOptions_Japanese,
+    sFileSelectTextTileIndent_CopyErase_Japanese,
+    sFileSelectTextTileIndent_CopyErase_Japanese,
+    sFileSelectTextTileIndent_CopyErase_Japanese,
+    sFileSelectTextTileIndent_ContinueStartOver_Japanese
 };
 
 const u16* sFileSelectTextTileIndentPointers_EnglishGermanItalian[6] = {
-    sFileSelectTextTileIndent_MenuOptions_EnGerIta,
+    sFileSelectTextTileIndent_MenuOptions_EnglishGermanItalian,
     sFileSelectTextTileIndent_FileOptions_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
@@ -47,7 +48,7 @@ const u16* sFileSelectTextTileIndentPointers_EnglishGermanItalian[6] = {
 };
 
 const u16* sFileSelectTextTileIndentPointers_French[6] = {
-    sFileSelectTextTileIndent_MenuOptions_Fr,
+    sFileSelectTextTileIndent_MenuOptions_French,
     sFileSelectTextTileIndent_FileOptions_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
@@ -56,7 +57,7 @@ const u16* sFileSelectTextTileIndentPointers_French[6] = {
 };
 
 const u16* sFileSelectTextTileIndentPointers_Spanish[6] = {
-    sFileSelectTextTileIndent_MenuOptions_Spa,
+    sFileSelectTextTileIndent_MenuOptions_Spanish,
     sFileSelectTextTileIndent_FileOptions_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
     sFileSelectTextTileIndent_CopyErase_Generic,
@@ -76,67 +77,67 @@ const u16** sFileSelectTextTileIndentPointers[LANGUAGE_COUNT] = {
 
 const struct FrameData* sFileSelectAreaOamPointers[LANGUAGE_COUNT][AREA_NORMAL_COUNT] = {
     [LANGUAGE_JAPANESE] = {
-        sFileSelectAreaOam_MainDeck,
-        sFileSelectAreaOam_Sector1,
-        sFileSelectAreaOam_Sector2,
-        sFileSelectAreaOam_Sector3,
-        sFileSelectAreaOam_Sector4,
-        sFileSelectAreaOam_Sector5,
-        sFileSelectAreaOam_Sector6
+        sFileSelectAreaOam_MainDeck_English,
+        sFileSelectAreaOam_Sector1_English,
+        sFileSelectAreaOam_Sector2_English,
+        sFileSelectAreaOam_Sector3_English,
+        sFileSelectAreaOam_Sector4_English,
+        sFileSelectAreaOam_Sector5_English,
+        sFileSelectAreaOam_Sector6_English
     },
     [LANGUAGE_HIRAGANA] = {
-        sFileSelectAreaOam_MainDeck,
-        sFileSelectAreaOam_Sector1,
-        sFileSelectAreaOam_Sector2,
-        sFileSelectAreaOam_Sector3,
-        sFileSelectAreaOam_Sector4,
-        sFileSelectAreaOam_Sector5,
-        sFileSelectAreaOam_Sector6
+        sFileSelectAreaOam_MainDeck_English,
+        sFileSelectAreaOam_Sector1_English,
+        sFileSelectAreaOam_Sector2_English,
+        sFileSelectAreaOam_Sector3_English,
+        sFileSelectAreaOam_Sector4_English,
+        sFileSelectAreaOam_Sector5_English,
+        sFileSelectAreaOam_Sector6_English
     },
     [LANGUAGE_ENGLISH] = {
-        sFileSelectAreaOam_MainDeck,
-        sFileSelectAreaOam_Sector1,
-        sFileSelectAreaOam_Sector2,
-        sFileSelectAreaOam_Sector3,
-        sFileSelectAreaOam_Sector4,
-        sFileSelectAreaOam_Sector5,
-        sFileSelectAreaOam_Sector6
+        sFileSelectAreaOam_MainDeck_English,
+        sFileSelectAreaOam_Sector1_English,
+        sFileSelectAreaOam_Sector2_English,
+        sFileSelectAreaOam_Sector3_English,
+        sFileSelectAreaOam_Sector4_English,
+        sFileSelectAreaOam_Sector5_English,
+        sFileSelectAreaOam_Sector6_English
     },
     [LANGUAGE_GERMAN] = {
-        sFileSelectAreaOam_Hauptdeck,
-        sFileSelectAreaOam_Sektor1,
-        sFileSelectAreaOam_Sektor2,
-        sFileSelectAreaOam_Sektor3,
-        sFileSelectAreaOam_Sektor4,
-        sFileSelectAreaOam_Sektor5,
-        sFileSelectAreaOam_Sektor6
+        sFileSelectAreaOam_MainDeck_German,
+        sFileSelectAreaOam_Sector1_German,
+        sFileSelectAreaOam_Sector2_German,
+        sFileSelectAreaOam_Sector3_German,
+        sFileSelectAreaOam_Sector4_German,
+        sFileSelectAreaOam_Sector5_German,
+        sFileSelectAreaOam_Sector6_German
     },
     [LANGUAGE_FRENCH] = {
-        sFileSelectAreaOam_Pont,
-        sFileSelectAreaOam_Secteur1,
-        sFileSelectAreaOam_Secteur2,
-        sFileSelectAreaOam_Secteur3,
-        sFileSelectAreaOam_Secteur4,
-        sFileSelectAreaOam_Secteur5,
-        sFileSelectAreaOam_Secteur6
+        sFileSelectAreaOam_MainDeck_French,
+        sFileSelectAreaOam_Sector1_French,
+        sFileSelectAreaOam_Sector2_French,
+        sFileSelectAreaOam_Sector3_French,
+        sFileSelectAreaOam_Sector4_French,
+        sFileSelectAreaOam_Sector5_French,
+        sFileSelectAreaOam_Sector6_French
     },
     [LANGUAGE_ITALIAN] = {
-        sFileSelectAreaOam_PontePrinc,
-        sFileSelectAreaOam_Settore1,
-        sFileSelectAreaOam_Settore2,
-        sFileSelectAreaOam_Settore3,
-        sFileSelectAreaOam_Settore4,
-        sFileSelectAreaOam_Settore5,
-        sFileSelectAreaOam_Settore6
+        sFileSelectAreaOam_MainDeck_Italian,
+        sFileSelectAreaOam_Sector1_Italian,
+        sFileSelectAreaOam_Sector2_Italian,
+        sFileSelectAreaOam_Sector3_Italian,
+        sFileSelectAreaOam_Sector4_Italian,
+        sFileSelectAreaOam_Sector5_Italian,
+        sFileSelectAreaOam_Sector6_Italian
     },
     [LANGUAGE_SPANISH] = {
-        sFileSelectAreaOam_Cubierta,
-        sFileSelectAreaOam_Sector1,
-        sFileSelectAreaOam_Sector2,
-        sFileSelectAreaOam_Sector3,
-        sFileSelectAreaOam_Sector4,
-        sFileSelectAreaOam_Sector5,
-        sFileSelectAreaOam_Sector6
+        sFileSelectAreaOam_MainDeck_Spanish,
+        sFileSelectAreaOam_Sector1_English,
+        sFileSelectAreaOam_Sector2_English,
+        sFileSelectAreaOam_Sector3_English,
+        sFileSelectAreaOam_Sector4_English,
+        sFileSelectAreaOam_Sector5_English,
+        sFileSelectAreaOam_Sector6_English
     }
 };
 
@@ -1907,7 +1908,7 @@ void FileSelectProcessAudioLogos(struct FileSelectOam* pOam)
                 pOam->pOam = sFileSelectAudioLogosOam_SelectingStereo;
                 pOam->animationDurationCounter = 0;
                 pOam->currentAnimationFrame = 0;
-                DoSoundAction(0x02000000);
+                DoSoundAction(SOUND_ACTION_ENABLE_STEREO);
                 SoundPlay(SOUND_206);
             }
         }
@@ -1921,7 +1922,7 @@ void FileSelectProcessAudioLogos(struct FileSelectOam* pOam)
                 pOam->pOam = sFileSelectAudioLogosOam_SelectingMono;
                 pOam->animationDurationCounter = 0;
                 pOam->currentAnimationFrame = 0;
-                DoSoundAction(0x01000000);
+                DoSoundAction(SOUND_ACTION_DISABLE_STEREO);
                 SoundPlay(SOUND_1FA);
             }
         }
@@ -2322,7 +2323,7 @@ void FileSelectDrawFileInfo(u8 file)
     }
     else if (gSaveFilesInfo[file].completedGame == TRUE || gSaveFilesInfo[file].introPlayed == TRUE)
     {
-        FILE_SELECT_DATA.fileInfo.currentEnergy = 99;
+        FILE_SELECT_DATA.fileInfo.currentEnergy = STARTING_ENERGY;
         pFileInfo = &FILE_SELECT_DATA.fileInfo;
         flag = TRUE;
     }
@@ -2411,7 +2412,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sFileSelectEtankGfx_FullPair, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_FullPair, charDst, sizeof(sFileSelectEtankGfx_FullPair) / sizeof(u32));
         }
 
         // If the number of full E-tanks is odd, draw the last full tank
@@ -2423,11 +2424,11 @@ void FileSelectDrawFileInfo(u8 file)
             // If all E-tanks are full
             if (etankInfo[2] == etankInfo[0])
             {
-                DMA3_COPY_32(sFileSelectEtankGfx_FullSingle, charDst, 0x20 / sizeof(u32));
+                DMA3_COPY_32(sFileSelectEtankGfx_FullSingle, charDst, sizeof(sFileSelectEtankGfx_FullSingle) / sizeof(u32));
             }
             else
             {
-                DMA3_COPY_32(sFileSelectEtankGfx_FullEmptyPair, charDst, 0x20 / sizeof(u32));
+                DMA3_COPY_32(sFileSelectEtankGfx_FullEmptyPair, charDst, sizeof(sFileSelectEtankGfx_FullEmptyPair) / sizeof(u32));
             }
 
             i += 2;
@@ -2440,7 +2441,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sFileSelectEtankGfx_EmptyPair, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_EmptyPair, charDst, sizeof(sFileSelectEtankGfx_EmptyPair) / sizeof(u32));
         }
 
         // If the number of empty E-tanks is odd, draw the last empty tank
@@ -2449,7 +2450,7 @@ void FileSelectDrawFileInfo(u8 file)
             if (i == 10) // If bottom row full, switch to top row
                 charDst -= 0x4A0;
 
-            DMA3_COPY_32(sFileSelectEtankGfx_EmptySingle, charDst, 0x20 / sizeof(u32));
+            DMA3_COPY_32(sFileSelectEtankGfx_EmptySingle, charDst, sizeof(sFileSelectEtankGfx_EmptySingle) / sizeof(u32));
         }
 
         charDst = (void*)charSrc + 0xC0;
