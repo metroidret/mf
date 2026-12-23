@@ -86,7 +86,14 @@ static const u16* sIntroSamusMonologueBgPalMonochromePointers[16] = {
     sIntroSamusMonologueBgPal_Monochrome15,
 };
 
-static u8 sBlob_79c394_79c3ac[] = INCBIN_U8("data/Blob_79c394_79c3ac.bin");
+const struct FrameData* sArray_79c394[6] = {
+    sOam_60ac08,
+    sOam_60ac18,
+    sOam_60ac28,
+    sOam_60ac38,
+    sOam_60ac28,
+    sOam_60ac18
+};
 
 const u16** sNavConversationTextPointers_Copy[LANGUAGE_COUNT] = {
     [LANGUAGE_JAPANESE] = sNavConversationTextJapanesePointers,

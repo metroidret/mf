@@ -498,9 +498,6 @@ SECTIONS {
         src/menus/title_screen.o(.text);
         src/new_file_intro.o(.text);
         src/title_intro.o(.text);
-
-        asm/disasm_0x080930C0.o(.text);
-
         src/ending_cutscene.o(.text);
         src/cutscenes/died_from_sr388_collision.o(.text);
         src/cutscenes/special_cutscene.o(.text);

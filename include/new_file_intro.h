@@ -7,7 +7,10 @@
 #include "constants/new_file_intro.h"
 #include "constants/game_state.h"
 
+extern const struct FrameData* sArray_79c394[6];
+
 extern const u16** sNavConversationTextPointers_Copy[LANGUAGE_COUNT];
+
 extern const u32* sIntroSamusSittingBgGfxPointers[5];
 extern const u32* sTitleIntroCollisionWarningBgGfxPointers[5];
 extern const u32* sTitleIntroCollisionWarningObjGfxPointers[6];

@@ -565,10 +565,22 @@ extern const u32 sUnk_658150[198];
 extern const u32 sUnk_658468[248];
 extern const u32 sUnk_658848[230];
 
-extern const u32 sTitleIntroSpaceBgTilemap_Unused[385];
+extern const u32 sTitleIntroSamusSittingTilemap[385];
 extern const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW];
 extern const u32 sTitleIntroCollisionWarningBgTilemap[368];
 extern const u16 sTitleIntroCollisionWarningBgPal[16 * PAL_ROW];
+
+extern const struct FrameData sOam_65bb38[57];
+extern const struct FrameData sOam_65bd00[9];
+extern const struct FrameData sOam_65bd48[3];
+extern const struct FrameData sOam_65bd60[20];
+extern const struct FrameData sOam_65be00[34];
+extern const struct FrameData sOam_65bf10[56];
+extern const struct FrameData sOam_65c0d0[11];
+extern const struct FrameData sOam_65c128[11];
+extern const struct FrameData sOam_65c180[11];
+extern const struct FrameData sOam_65c1d8[11];
+extern const struct FrameData sOam_65c230[7];
 
 extern const u16 sTitleIntroCollisionWarningObjPal[16 * PAL_ROW];
 
