@@ -2,6 +2,8 @@
 #include "new_file_intro.h"
 #include "globals.h"
 
+#include "constants/title_intro.h"
+
 #include "cutscenes/special_cutscene.h"
 
 #include "data/audio.h"
@@ -9,19 +11,13 @@
 #include "data/cutscene_data.h"
 #include "data/sprite_data.h"
 
-// V-blank callbacks
-void unk_93884(void);
-void TitleIntroShipAlertAndDraftingVBlank(void);
-
 /**
  * @brief 9209c | 1a0 | Unused intro setup function
  *
  */
-void unk_9209c(void)
+void TitleIntroInit_Unused(void)
 {
     u16 i;
-    u16* tmp1;
-    u16* tmp2;
 
     WRITE_16(REG_IME, FALSE);
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
@@ -38,7 +34,7 @@ void unk_9209c(void)
     LZ77UncompVram(sTitleIntroSamusSittingTilemap, VRAM_BASE + 0xE800);
     LZ77UncompVram(sIntroSamusShipFlyingTextTilemap, VRAM_BASE + 0xE000);
 
-    DMA3_COPY_32(sTitleIntroSamusSittingBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sTitleIntroSamusSittingBgPal, PALRAM_BASE, PAL_SIZE / sizeof(u32));
 
     WRITE_16(REG_BG0HOFS, 0);
     WRITE_16(REG_BG0VOFS, 0);
@@ -60,13 +56,8 @@ void unk_9209c(void)
     gWrittenToBldy = BLDY_MAX_VALUE;
     WRITE_16(REG_BLDY, BLDY_MAX_VALUE);
 
-    // Doesn't match
-    //gWrittenToBldalpha_Eva = 0;
-    //gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
-    tmp1 = &gWrittenToBldalpha_Eva;
-    tmp2 = &gWrittenToBldalpha_Evb;
-    *tmp1 = 0;
-    *tmp2 = BLDALPHA_MAX_VALUE;
+    gWrittenToBldalpha_Eva = gWrittenToBldalpha_Evb = 0;
+    gWrittenToBldalpha_Evb = BLDALPHA_MAX_VALUE;
 
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
 
@@ -79,7 +70,7 @@ void unk_9209c(void)
 
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG1 | DCNT_OBJ);
 
-    CallbackSetVBlank(unk_93884);
+    CallbackSetVBlank(TitleIntroVBlank_Unused);
 }
 
 /**
@@ -246,7 +237,7 @@ void TitleIntroShipAlertInit(void)
     for (i = 0; i < ARRAY_SIZE(sTitleIntroCollisionWarningObjGfxPointers); i++)
         LZ77UncompVram(sTitleIntroCollisionWarningObjGfxPointers[i], VRAM_OBJ + i * 0x1000);
 
-    DMA3_COPY_32(sTitleIntroCollisionWarningObjPal, PALRAM_OBJ, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sTitleIntroCollisionWarningObjPal, PALRAM_OBJ, PAL_SIZE / sizeof(u32));
 
     for (i = 0; i < ARRAY_SIZE(sTitleIntroCollisionWarningBgGfxPointers); i++)
         LZ77UncompVram(sTitleIntroCollisionWarningBgGfxPointers[i], VRAM_BASE + i * 0x1000);
@@ -280,18 +271,18 @@ void TitleIntroShipAlertInit(void)
     gWrittenToBldalpha_Eva = gWrittenToBldalpha_Evb = 0;
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
 
-    TitleIntroSetupOam(19, 96, 128, FALSE);
-    TitleIntroSetupOam(20, 128, 96, FALSE);
-    TitleIntroSetupOam(21, 128, 128, FALSE);
-    TitleIntroSetupOam(22, 200, 38, FALSE);
-    TitleIntroSetupOam(23, 210, 88, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_TIME_AND_DISTANCE, 96, 128, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_MOVING_GRID_LINES, 128, 96, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SAMUS_SHIPS_AND_WARNING_TEXT, 128, 128, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_ASTERIODS_POP_UP, 200, 38, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_SCROLLING_TEXT_STARTING, 210, 88, FALSE);
 
-    IntroSetupBigNumberOam(24, 210, 88, 210);
-    IntroSetupBigNumberOam(25, 67, 151, 200);
-    IntroSetupBigNumberOam(26, 44, 152, 200);
-    IntroSetupBigNumberOam(27, 37, 152, 200);
-    IntroSetupBigNumberOam(28, 69, 125, 200);
-    IntroSetupBigNumberOam(29, 62, 125, 200);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_SCROLLING_TEXT_RUNNING, 210, 88, 210);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_ONES_AND_FRACTIONALS, 67, 151, 200);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_TENS, 44, 152, 200);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_HUNDREDS, 37, 152, 200);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_TIMER_DIGITS_ONES, 69, 125, 200);
+    TitleIntroSetupDigitsOrScrollingTextOam(TITLE_INTRO_OAM_TYPE_TIMER_DIGITS_TENS, 62, 125, 200);
 
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
@@ -302,7 +293,7 @@ void TitleIntroShipAlertInit(void)
 
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG1 | DCNT_OBJ);
 
-    CallbackSetVBlank(TitleIntroShipAlertAndDraftingVBlank);
+    CallbackSetVBlank(TitleIntroShipAlertAndDriftingVBlank);
 }
 
 /**
@@ -401,13 +392,13 @@ void TitleIntroSamusDriftingOutInit(void)
 
     LZ77UncompVram(sTitleIntroBslObjGfx, VRAM_OBJ);
 
-    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, PAL_SIZE / sizeof(u32));
 
     LZ77UncompVram(sTitleScreenSpaceBackgroundGfx, VRAM_BASE);
     LZ77UncompVram(sTitleScreenSpaceBackgroundTilemap, VRAM_BASE + 0xF800);
     LZ77UncompVram(sIntroSamusShipFlyingTextTilemap, VRAM_BASE + 0xE000);
 
-    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsBgPal, PALRAM_BASE, PAL_SIZE / sizeof(u32));
 
     SET_BACKDROP_COLOR(COLOR_BLACK);
 
@@ -434,8 +425,8 @@ void TitleIntroSamusDriftingOutInit(void)
     gWrittenToBldalpha_Eva = gWrittenToBldalpha_Evb = 0;
     WRITE_16(REG_BLDALPHA, C_16_2_8(gWrittenToBldalpha_Evb, gWrittenToBldalpha_Eva));
 
-    TitleIntroSetupOam(10, 145, 140, FALSE);
-    TitleIntroSetupOam(11, 140, 80, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_SAMUS_SHIP_BACK, 145, 140, FALSE);
+    TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_SPAWNER, 140, 80, FALSE);
 
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
@@ -446,7 +437,7 @@ void TitleIntroSamusDriftingOutInit(void)
 
     WRITE_16(REG_DISPCNT, DCNT_BG3 | DCNT_OBJ);
 
-    CallbackSetVBlank(TitleIntroShipAlertAndDraftingVBlank);
+    CallbackSetVBlank(TitleIntroShipAlertAndDriftingVBlank);
 }
 
 /**
@@ -495,7 +486,7 @@ boolu32 TitleIntroSamusDriftingOutProcess(void)
             {
                 x = SpecialCutsceneGetRandomNumber();
                 y = SpecialCutsceneGetRandomNumber();
-                TitleIntroSetupOam(16, x, y, TRUE);
+                TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_DEPTH_PARTICLE, x, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -510,7 +501,7 @@ boolu32 TitleIntroSamusDriftingOutProcess(void)
             {
                 x = SpecialCutsceneGetRandomNumber();
                 y = SpecialCutsceneGetRandomNumber();
-                TitleIntroSetupOam(16, x, y, TRUE);
+                TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_DEPTH_PARTICLE, x, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -522,7 +513,7 @@ boolu32 TitleIntroSamusDriftingOutProcess(void)
             {
                 x = SpecialCutsceneGetRandomNumber();
                 y = SpecialCutsceneGetRandomNumber();
-                TitleIntroSetupOam(16, x, y, TRUE);
+                TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_DEPTH_PARTICLE, x, y, TRUE);
             }
 
             if (CUTSCENE_DATA.timer == DELTA_TIME)
@@ -644,7 +635,7 @@ boolu32 TitleIntroSamusShipCrashing(void)
  * @brief 92d0c | 148 | Unused, modified variant of NewFileIntroProcessSamusFainting
  *
  */
-void unk_92d0c(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessScreenShake_Unused(struct SpecialCutsceneOam* pOam)
 {
     u8 rng1;
     u8 rng2;
@@ -652,10 +643,10 @@ void unk_92d0c(struct SpecialCutsceneOam* pOam)
     rng1 = sRandomNumberTable[MOD_AND(gFrameCounter16Bit, 32)] / 4;
     rng2 = sRandomNumberTable[MOD_AND(gFrameCounter16Bit + 7, 32)] / 4;
 
-    if (!pOam->unk_8)
+    if (pOam->unk_8 == 0)
     {
-        pOam->timer++;
-        if (pOam->timer)
+        APPLY_DELTA_TIME_INC(pOam->timer);
+        if (pOam->timer != 0)
         {
             pOam->timer = 0;
             if (pOam->yPosition < 16)
@@ -671,8 +662,8 @@ void unk_92d0c(struct SpecialCutsceneOam* pOam)
     }
     else
     {
-        pOam->timer++;
-        if (pOam->timer)
+        APPLY_DELTA_TIME_INC(pOam->timer);
+        if (pOam->timer != 0)
         {
             pOam->timer = 0;
             if (pOam->yPosition > 0)
@@ -687,10 +678,10 @@ void unk_92d0c(struct SpecialCutsceneOam* pOam)
         }
     }
 
-    if (!pOam->unk_4)
+    if (pOam->unk_4 == 0)
     {
         pOam->unk_A++;
-        if (pOam->unk_A)
+        if (pOam->unk_A != 0)
         {
             pOam->unk_A = 0;
             if (pOam->xPosition < 16)
@@ -707,7 +698,7 @@ void unk_92d0c(struct SpecialCutsceneOam* pOam)
     else
     {
         pOam->unk_A++;
-        if (pOam->unk_A)
+        if (pOam->unk_A != 0)
         {
             pOam->unk_A = 0;
             if (pOam->xPosition > 0)
@@ -732,7 +723,7 @@ void unk_92d0c(struct SpecialCutsceneOam* pOam)
         {
             pOam->rotation = 0;
 
-            if (gWrittenToBldalpha_Eva)
+            if (gWrittenToBldalpha_Eva != 0)
                 gWrittenToBldalpha_Eva--;
 
             if (gWrittenToBldalpha_Evb < BLDALPHA_MAX_VALUE)
@@ -886,7 +877,7 @@ void TitleIntroProcessDriftingShip(struct SpecialCutsceneOam* pOam)
             pOam->scaling -= Q_8_8(0.005);
         }
 
-        if (pOam->scaling < 3)
+        if (pOam->scaling < Q_8_8(3.f / 256))
         {
             pOam->unk_8 = 0;
             pOam->unk_A = 0;
@@ -904,7 +895,7 @@ void TitleIntroProcessDriftingShip(struct SpecialCutsceneOam* pOam)
         pOam->animationDurationCounter = 0;
         pOam->currentAnimationFrame = 0;
         pOam->affineMode = OAM_AFFINE_MODE_NORMAL;
-        pOam->pOam = sOam_60ad48;
+        pOam->pOam = sTitleIntroSamusShipExplosionOam;
         pOam->stage = 6;
         SoundPlay_3b1c(SOUND_1F3);
         CUTSCENE_DATA.timer = 0;
@@ -915,72 +906,32 @@ void TitleIntroProcessDriftingShip(struct SpecialCutsceneOam* pOam)
         frame = &pOam->pOam[pOam->currentAnimationFrame];
         if (frame[0].timer == pOam->animationDurationCounter && frame[1].timer == 0)
         {
-            pOam->type = 0;
+            pOam->type = TITLE_INTRO_OAM_TYPE_NONE;
             pOam->isDrawn = FALSE;
         }
     }
 }
 
  /**
- * @brief 930c0 | 64 | To document
+ * @brief 930c0 | 64 | Handles spawning the BSL ship OAMs in the title intro
  */
-NAKED_FUNCTION
-void IntroProcessBslShipSpawning(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessBslShipSpawning(struct SpecialCutsceneOam* pOam)
 {
-    asm(" \n\
-    push {r4, r5, lr} \n\
-    add r4, r0, #0 \n\
-    ldrb r5, [r4, #0x14] \n\
-    cmp r5, #0 \n\
-    bne _0809311C \n\
-    ldrh r1, [r4, #0xc] \n\
-    add r1, #0x7a \n\
-    lsl r1, r1, #0x10 \n\
-    asr r1, r1, #0x10 \n\
-    mov r0, #0xe \n\
-    ldrsh r2, [r4, r0] \n\
-    mov r0, #0xc \n\
-    mov r3, #0 \n\
-    bl TitleIntroSetupOam \n\
-    ldrh r1, [r4, #0xc] \n\
-    add r1, #0x32 \n\
-    lsl r1, r1, #0x10 \n\
-    asr r1, r1, #0x10 \n\
-    ldrh r2, [r4, #0xe] \n\
-    add r2, #1 \n\
-    lsl r2, r2, #0x10 \n\
-    asr r2, r2, #0x10 \n\
-    mov r0, #0xd \n\
-    mov r3, #0 \n\
-    bl TitleIntroSetupOam \n\
-    ldrh r1, [r4, #0xc] \n\
-    add r1, #0x24 \n\
-    lsl r1, r1, #0x10 \n\
-    asr r1, r1, #0x10 \n\
-    mov r0, #0xe \n\
-    ldrsh r2, [r4, r0] \n\
-    mov r0, #0xe \n\
-    mov r3, #0 \n\
-    bl TitleIntroSetupOam \n\
-    mov r0, #0xc \n\
-    ldrsh r1, [r4, r0] \n\
-    mov r0, #0xe \n\
-    ldrsh r2, [r4, r0] \n\
-    mov r0, #0xf \n\
-    mov r3, #0 \n\
-    bl TitleIntroSetupOam \n\
-    strb r5, [r4, #0x10] \n\
-_0809311C: \n\
-    pop {r4, r5} \n\
-    pop {r0} \n\
-    bx r0 \n\
-    ");
+    if (pOam->stage == 0)
+    {
+        TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_0, pOam->xPosition + 122, pOam->yPosition, FALSE);
+        TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_1, pOam->xPosition + 50, pOam->yPosition + 1, FALSE);
+        TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_2, pOam->xPosition + 36, pOam->yPosition, FALSE);
+        TitleIntroSetupOam(TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_3, pOam->xPosition, pOam->yPosition, FALSE);
+
+        pOam->type = TITLE_INTRO_OAM_TYPE_NONE;
+    }
 }
 
  /**
- * @brief 93124 | d4 | To document
+ * @brief 93124 | d4 | Processes the BSL ship viewed from behind in the title intro
  */
-void IntroProcessBslShipBack(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessBslShipBack(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
@@ -1037,9 +988,9 @@ void IntroProcessBslShipBack(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 931f8 | c4 | To document
+ * @brief 931f8 | c4 | Processes a depth particle in the title intro
  */
-void IntroProcessDepthParticle(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessDepthParticle(struct SpecialCutsceneOam* pOam)
 {
     s32 divisor;
     s32 x;
@@ -1058,11 +1009,11 @@ void IntroProcessDepthParticle(struct SpecialCutsceneOam* pOam)
         if (pOam->unk_4 < 100)
         {
             if (pOam->unk_4 == 25)
-                pOam->pOam = sOam_60ac18;
+                pOam->pOam = sTitleIntroDepthParticleOam_1;
             else if (pOam->unk_4 == 50)
-                pOam->pOam = sOam_60ac28;
+                pOam->pOam = sTitleIntroDepthParticleOam_2;
             else if (pOam->unk_4 == 70)
-                pOam->pOam = sOam_60ac38;
+                pOam->pOam = sTitleIntroDepthParticleOam_3;
 
             divisor = -pOam->unk_4 + 100;
             x = pOam->spawnX / divisor;
@@ -1073,13 +1024,13 @@ void IntroProcessDepthParticle(struct SpecialCutsceneOam* pOam)
             if (pOam->xPosition < -8 || pOam->xPosition > SCREEN_SIZE_X + 8 ||
                 pOam->yPosition > SCREEN_SIZE_Y + 8 || pOam->yPosition < -8)
             {
-                pOam->type = 0;
+                pOam->type = TITLE_INTRO_OAM_TYPE_NONE;
                 pOam->isDrawn = FALSE;
             }
         }
         else
         {
-            pOam->type = 0;
+            pOam->type = TITLE_INTRO_OAM_TYPE_NONE;
             pOam->isDrawn = FALSE;
         }
     }
@@ -1088,9 +1039,9 @@ void IntroProcessDepthParticle(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 932bc | 20 | To document
+ * @brief 932bc | 20 | Processes the time and distance display in the title intro
  */
-void IntroProcessTimeAndDistanceOam(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessTimeAndDistance(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0 && pOam->currentAnimationFrame == 1)
     {
@@ -1100,9 +1051,9 @@ void IntroProcessTimeAndDistanceOam(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 932dc | 24 | To document
+ * @brief 932dc | 24 | Processes the asteroids pop-up in the title intro
  */
-void IntroProcessAsteroidsPopUp(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessAsteroidsPopUp(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0 && pOam->currentAnimationFrame == 1)
     {
@@ -1112,9 +1063,9 @@ void IntroProcessAsteroidsPopUp(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 93300 | 34 | To document
+ * @brief 93300 | 34 | Processes the ones and fractionals digits of the distance counter in the title intro
  */
-void unk_93300(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessDistanceDigitsOnesAndFranctionals(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
@@ -1129,9 +1080,9 @@ void unk_93300(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 93334 | 48 | To document
+ * @brief 93334 | 48 | Processes the start of the scrolling text in the title intro
  */
-void unk_93334(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessScrollingTextStarting(struct SpecialCutsceneOam* pOam)
 {
     const struct FrameData* frame;
 
@@ -1141,15 +1092,15 @@ void unk_93334(struct SpecialCutsceneOam* pOam)
     frame = &pOam->pOam[pOam->currentAnimationFrame];
     if (frame[0].timer == pOam->animationDurationCounter && frame[1].timer == 0)
     {
-        pOam->type = 0;
+        pOam->type = TITLE_INTRO_OAM_TYPE_NONE;
         pOam->isDrawn = FALSE;
     }
 }
 
  /**
- * @brief 9337c | 2c | To document
+ * @brief 9337c | 2c | Processes timer and distance digits, and the scrolling text in the title intro
  */
-void IntroOamProcessBigChangingNumber(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessDigitsAndScrollingText(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
@@ -1163,9 +1114,9 @@ void IntroOamProcessBigChangingNumber(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 933a8 | 4a0 | To document
+ * @brief 933a8 | 4a0 | Spawns an OAM for the title intro
  */
-u8 TitleIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
+u8 TitleIntroSetupOam(TitleIntroOamType type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
 {
     s8 slot;
 
@@ -1173,7 +1124,7 @@ u8 TitleIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSe
     {
         for (slot = 0; slot < ARRAY_SIZE(CUTSCENE_DATA.oam); slot++)
         {
-            if (CUTSCENE_DATA.oam[slot].type == 0)
+            if (CUTSCENE_DATA.oam[slot].type == TITLE_INTRO_OAM_TYPE_NONE)
                 break;
         }
 
@@ -1184,7 +1135,7 @@ u8 TitleIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSe
     {
         for (slot = ARRAY_SIZE(CUTSCENE_DATA.oam) - 1; slot >= 0; slot--)
         {
-            if (CUTSCENE_DATA.oam[slot].type == 0)
+            if (CUTSCENE_DATA.oam[slot].type == TITLE_INTRO_OAM_TYPE_NONE)
                 break;
         }
 
@@ -1199,135 +1150,135 @@ u8 TitleIntroSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSe
     CUTSCENE_DATA.oam[slot].type = type;
     CUTSCENE_DATA.oam[slot].isDrawn = TRUE;
 
-    if (type == 1)
+    if (type == TITLE_INTRO_OAM_TYPE_SCREEN_SHAKE_UNUSED)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pFunction = unk_92d0c;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessScreenShake_Unused;
     }
-    else if (type == 10)
+    else if (type == TITLE_INTRO_OAM_TYPE_SAMUS_SHIP_BACK)
     {
         CUTSCENE_DATA.oam[slot].spawnX = xPosition;
         CUTSCENE_DATA.oam[slot].spawnY = yPosition;
         CUTSCENE_DATA.oam[slot].scaling = Q_8_8(1);
         CUTSCENE_DATA.oam[slot].affineMode = OAM_AFFINE_MODE_AFFINE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acd0;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSamusShipOam_Back;
         CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDriftingShip;
     }
-    else if (type == 11)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_SPAWNER)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acd0;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipSpawning;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSamusShipOam_Back;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipSpawning;
     }
-    else if (type == 12)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_0)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -40;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad28;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBack;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart0;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBack;
     }
-    else if (type == 13)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_1)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -30;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad18;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBack;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart1;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBack;
     }
-    else if (type == 14)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_2)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -20;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad08;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBack;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart2;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBack;
     }
-    else if (type == 15)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SHIP_BACK_PART_3)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -10;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acf8;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBack;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart3;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBack;
     }
-    else if (type == 16)
+    else if (type == TITLE_INTRO_OAM_TYPE_DEPTH_PARTICLE)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ac08;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessDepthParticle;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDepthParticleOam_0;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDepthParticle;
     }
-    else if (type == 19)
+    else if (type == TITLE_INTRO_OAM_TYPE_TIME_AND_DISTANCE)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65bb38;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessTimeAndDistanceOam;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroTimeAndDistanceOam;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessTimeAndDistance;
     }
-    else if (type == 20)
+    else if (type == TITLE_INTRO_OAM_TYPE_MOVING_GRID_LINES)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65bd00;
-        CUTSCENE_DATA.oam[slot].pFunction = unk_9397c;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroMovingGridLinesOam;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessOam_Empty;
     }
-    else if (type == 21)
+    else if (type == TITLE_INTRO_OAM_TYPE_BSL_SAMUS_SHIPS_AND_WARNING_TEXT)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65bd48;
-        CUTSCENE_DATA.oam[slot].pFunction = unk_9397c;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslSamusShipsAndWarningTextOam;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessOam_Empty;
     }
-    else if (type == 22)
+    else if (type == TITLE_INTRO_OAM_TYPE_ASTERIODS_POP_UP)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65bd60;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessAsteroidsPopUp;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroAsteroidsPopUpOam;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessAsteroidsPopUp;
     }
-    else if (type == 23)
+    else if (type == TITLE_INTRO_OAM_TYPE_SCROLLING_TEXT_STARTING)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65be00;
-        CUTSCENE_DATA.oam[slot].pFunction = unk_93334;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroScrollingTextOam_Starting;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessScrollingTextStarting;
     }
-    else if (type == 24)
-    {
-        CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65bf10;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroOamProcessBigChangingNumber;
-    }
-    else if (type == 25)
+    else if (type == TITLE_INTRO_OAM_TYPE_SCROLLING_TEXT_RUNNING)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65c0d0;
-        CUTSCENE_DATA.oam[slot].pFunction = unk_93300;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroScrollingTextOam_Running;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDigitsAndScrollingText;
     }
-    else if (type == 26)
+    else if (type == TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_ONES_AND_FRACTIONALS)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65c128;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroOamProcessBigChangingNumber;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDistanceDigitsOam_OnesAndFractionals;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDistanceDigitsOnesAndFranctionals;
     }
-    else if (type == 27)
+    else if (type == TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_TENS)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65c180;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroOamProcessBigChangingNumber;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDistanceDigitsOam_Tens;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDigitsAndScrollingText;
     }
-    else if (type == 28)
+    else if (type == TITLE_INTRO_OAM_TYPE_DISTANCE_DIGITS_HUNDREDS)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65c1d8;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroOamProcessBigChangingNumber;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDistanceDigitsOam_Hundreds;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDigitsAndScrollingText;
     }
-    else if (type == 29)
+    else if (type == TITLE_INTRO_OAM_TYPE_TIMER_DIGITS_ONES)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_65c230;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroOamProcessBigChangingNumber;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroTimerDigitOam_Ones;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDigitsAndScrollingText;
+    }
+    else if (type == TITLE_INTRO_OAM_TYPE_TIMER_DIGITS_TENS)
+    {
+        CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroTimerDigitOam_Tens;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessDigitsAndScrollingText;
     }
 
     return slot;
 }
 
  /**
- * @brief 93848 | 3c | To document
+ * @brief 93848 | 3c | Spawns an OAM for the title intro with a customizable delay before it is drawn
  */
-void IntroSetupBigNumberOam(u8 type, s16 xPosition, s16 yPosition, s16 arg3)
+void TitleIntroSetupDigitsOrScrollingTextOam(TitleIntroOamType type, s16 xPosition, s16 yPosition, s16 drawDelay)
 {
     u8 slot;
 
     slot = TitleIntroSetupOam(type, xPosition, yPosition, FALSE);
-    CUTSCENE_DATA.oam[slot].unk_8 = arg3;
+    CUTSCENE_DATA.oam[slot].unk_8 = drawDelay;
 }
 
  /**
- * @brief 93884 | 7c | To document
+ * @brief 93884 | 7c | Unused V-blank for the title intro
  */
-void unk_93884(void)
+void TitleIntroVBlank_Unused(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
 
@@ -1341,9 +1292,9 @@ void unk_93884(void)
 }
 
  /**
- * @brief 93900 | 7c | To document
+ * @brief 93900 | 7c | V-blank for the ship alert and ship drifting out cutscenes in the title intro
  */
-void TitleIntroShipAlertAndDraftingVBlank(void)
+void TitleIntroShipAlertAndDriftingVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
 
@@ -1357,17 +1308,17 @@ void TitleIntroShipAlertAndDraftingVBlank(void)
 }
 
  /**
- * @brief 9397c | 4 | To document
+ * @brief 9397c | 4 | Empty OAM handler for the title intro
  */
-void unk_9397c(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessOam_Empty(struct SpecialCutsceneOam* pOam)
 {
     return;
 }
 
  /**
- * @brief 93980 | 240 | To document
+ * @brief 93980 | 240 | Setup for the title intro space view cutscene
  */
-void IntroSpaceViewInit(void)
+void TitleIntroSpaceViewInit(void)
 {
     u16 i;
 
@@ -1385,7 +1336,7 @@ void IntroSpaceViewInit(void)
 
     LZ77UncompVram(sTitleIntroBslObjGfx, VRAM_OBJ);
 
-    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, PAL_SIZE / sizeof(u32));
 
     LZ77UncompVram(sIntroBslSpaceBgGfx, VRAM_BASE);
     LZ77UncompWram(sIntroBslTilemap, EWRAM_BASE + 0x10000);
@@ -1395,7 +1346,7 @@ void IntroSpaceViewInit(void)
 
     LZ77UncompVram(sIntroSpaceTilemap, VRAM_BASE + 0xF800);
 
-    DMA3_COPY_32(sIntroBslSpaceBgPal, PALRAM_BASE + 0x100, 8 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroBslSpaceBgPal, PALRAM_BASE + 8 * PAL_ROW_SIZE, 8 * PAL_ROW_SIZE / sizeof(u32));
 
     SET_BACKDROP_COLOR(COLOR_BLACK);
 
@@ -1421,11 +1372,11 @@ void IntroSpaceViewInit(void)
     WRITE_16(REG_BG2CNT, CREATE_BGCNT(0, 29, BGCNT_LOW_MID_PRIORITY, BGCNT_SIZE_512x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(0, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
 
-    IntroSpaceViewSetupOam(1, 0, 0, TRUE);
-    IntroSpaceViewSetupOam(2, -240, -110, TRUE);
+    TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_SCROLLER, 0, 0, TRUE);
+    TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_SIDE, -240, -110, TRUE);
 
     for (i = 0; i < 10; i++)
-        IntroSpaceViewSetupOam(5, SpecialCutsceneGetRandomNumber(), SpecialCutsceneGetRandomNumber(), TRUE);
+        TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE, SpecialCutsceneGetRandomNumber(), SpecialCutsceneGetRandomNumber(), TRUE);
 
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
@@ -1436,15 +1387,15 @@ void IntroSpaceViewInit(void)
 
     WRITE_16(REG_DISPCNT, DCNT_BG2 | DCNT_BG3 | DCNT_OBJ);
 
-    CallbackSetVBlank(IntroSpaceViewVBlank);
+    CallbackSetVBlank(TitleIntroSpaceViewVBlank);
 
     PlayMusic(MUSIC_60, 15);
 }
 
  /**
- * @brief 93bc0 | 38c | To document
+ * @brief 93bc0 | 38c | Processes the first part of the title intro space view cutscene
  */
-boolu32 IntroSpaceViewPartProcess(void)
+boolu32 TitleIntroSpaceViewPartProcess(void)
 {
     boolu32 finished;
     s16 x;
@@ -1471,7 +1422,7 @@ boolu32 IntroSpaceViewPartProcess(void)
             {
                 x = SpecialCutsceneGetRandomNumber();
                 y = SpecialCutsceneGetRandomNumber();
-                IntroSpaceViewSetupOam(5, x, y, TRUE);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE, x, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -1482,14 +1433,14 @@ boolu32 IntroSpaceViewPartProcess(void)
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(.5f))
             {
                 CUTSCENE_DATA.timer = 0;
-                IntroSpaceViewSetupOam(4, SCREEN_X_MIDDLE, 74, FALSE);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_SPLASH_TEXT, SCREEN_X_MIDDLE, 74, FALSE);
                 CUTSCENE_DATA.subStage = 2;
             }
 
             if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 12)
             {
                 y = SpecialCutsceneGetRandomNumber();
-                IntroSpaceViewSetupOam(5, 0, y, TRUE);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE, 0, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -1506,7 +1457,7 @@ boolu32 IntroSpaceViewPartProcess(void)
             if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 12)
             {
                 y = SpecialCutsceneGetRandomNumber();
-                IntroSpaceViewSetupOam(5, 0, y, TRUE);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE, 0, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -1527,7 +1478,7 @@ boolu32 IntroSpaceViewPartProcess(void)
             if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 12)
             {
                 y = SpecialCutsceneGetRandomNumber();
-                IntroSpaceViewSetupOam(5, 0, y, TRUE);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE, 0, y, TRUE);
             }
 
             SpecialCutsceneProcessOam();
@@ -1624,9 +1575,9 @@ boolu32 IntroSpaceViewPartProcess(void)
 }
 
  /**
- * @brief 93F4C | 1c8 | To document
+ * @brief 93F4C | 1c8 | Setup for the ships flying view cutscene in the title intro
  */
-void IntroFlyingViewInit(void)
+void TitleIntroFlyingViewInit(void)
 {
     WRITE_16(REG_IME, FALSE);
     WRITE_16(REG_DISPSTAT, READ_16(REG_DISPSTAT) & ~DSTAT_IF_HBLANK);
@@ -1639,13 +1590,13 @@ void IntroFlyingViewInit(void)
 
     LZ77UncompVram(sTitleIntroBslObjGfx, VRAM_OBJ);
 
-    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsObjPal, PALRAM_OBJ, PAL_SIZE / sizeof(u32));
 
     LZ77UncompVram(sTitleScreenSpaceBackgroundGfx, VRAM_BASE);
     LZ77UncompVram(sTitleScreenSpaceBackgroundTilemap, VRAM_BASE + 0xF800);
     LZ77UncompVram(sIntroSamusShipFlyingTextTilemap, VRAM_BASE + 0xE000);
 
-    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsBgPal, PALRAM_BASE, 16 * PAL_ROW_SIZE / sizeof(u32));
+    DMA3_COPY_32(sIntroSamusDriftingIntoAsteroidsBgPal, PALRAM_BASE, PAL_SIZE / sizeof(u32));
     DMA3_COPY_32(sPal_598a8c, PALRAM_BASE + 15 * PAL_ROW_SIZE, PAL_ROW_SIZE / sizeof(u32));
 
     SET_BACKDROP_COLOR(COLOR_BLACK);
@@ -1669,8 +1620,8 @@ void IntroFlyingViewInit(void)
     WRITE_16(REG_BG0CNT, CREATE_BGCNT(2, 28, BGCNT_HIGH_PRIORITY, BGCNT_SIZE_256x256));
     WRITE_16(REG_BG3CNT, CREATE_BGCNT(0, 31, BGCNT_LOW_PRIORITY, BGCNT_SIZE_256x256));
 
-    IntroSpaceViewSetupOam(10, 145, 140, 0);
-    IntroSpaceViewSetupOam(11, 140, 80, 0);
+    TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_SAMUS_SHIP_BACK, 145, 140, FALSE);
+    TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_SPAWNER, 140, 80, FALSE);
 
     SpecialCutsceneProcessOam();
     SpecialCutsceneDrawAllOam();
@@ -1681,13 +1632,13 @@ void IntroFlyingViewInit(void)
 
     WRITE_16(REG_DISPCNT, DCNT_BG0 | DCNT_BG3 | DCNT_OBJ);
 
-    CallbackSetVBlank(IntroSpaceViewVBlank);
+    CallbackSetVBlank(TitleIntroSpaceViewVBlank);
 }
 
  /**
- * @brief 94114 | f0 | To document
+ * @brief 94114 | f0 | Processes the ships flying view cutscene in the title intro
  */
-boolu32 IntroFlyingViewProcess(void)
+boolu32 TitleIntroFlyingViewProcess(void)
 {
     boolu32 finished;
 
@@ -1720,7 +1671,8 @@ boolu32 IntroFlyingViewProcess(void)
 
         case 1:
             if (SpecialCutsceneGetRandomNumber() < 128 && CUTSCENE_DATA.numberOfProcessedOam < 10)
-                IntroSpaceViewSetupOam(16, SpecialCutsceneGetRandomNumber(), SpecialCutsceneGetRandomNumber(), 0);
+                TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_DEPTH_PARTICLE, SpecialCutsceneGetRandomNumber(),
+                    SpecialCutsceneGetRandomNumber(), FALSE);
 
             if (CUTSCENE_DATA.timer == CONVERT_SECONDS(5))
             {
@@ -1749,9 +1701,9 @@ boolu32 IntroFlyingViewProcess(void)
 }
 
  /**
- * @brief 94204 | 124 | To document
+ * @brief 94204 | 124 | Handler for the title intro space view cutscene
  */
-boolu32 IntroSpaceView(void)
+boolu32 TitleIntroSpaceView(void)
 {
     boolu32 finished;
 
@@ -1760,7 +1712,7 @@ boolu32 IntroSpaceView(void)
     switch (CUTSCENE_DATA.stage)
     {
         case 0:
-            IntroSpaceViewInit();
+            TitleIntroSpaceViewInit();
             CUTSCENE_DATA.stage = 1;
             break;
 
@@ -1772,7 +1724,7 @@ boolu32 IntroSpaceView(void)
             break;
 
         case 2:
-            if (IntroSpaceViewPartProcess())
+            if (TitleIntroSpaceViewPartProcess())
             {
                 CUTSCENE_DATA.subStage = 0;
                 CUTSCENE_DATA.unk_213 = 0;
@@ -1790,7 +1742,7 @@ boolu32 IntroSpaceView(void)
             SpecialCutsceneDrawAllOam();
             /* fallthrough */
         case 4:
-            IntroFlyingViewInit();
+            TitleIntroFlyingViewInit();
             CUTSCENE_DATA.stage = 6;
             break;
 
@@ -1799,7 +1751,7 @@ boolu32 IntroSpaceView(void)
             break;
 
         case 6:
-            if (IntroFlyingViewProcess())
+            if (TitleIntroFlyingViewProcess())
             {
                 CUTSCENE_DATA.subStage = 0;
                 CUTSCENE_DATA.unk_213 = 0;
@@ -1828,9 +1780,9 @@ boolu32 IntroSpaceView(void)
 }
 
  /**
- * @brief 94328 | 28 | To document
+ * @brief 94328 | 28 | Processes the scrolling in the title intro space view cutscene
  */
-void IntroProcessSpaceViewScrolling(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessSpaceViewScrolling(struct SpecialCutsceneOam* pOam)
 {
     APPLY_DELTA_TIME_INC(pOam->animationDurationCounter);
     if (pOam->animationDurationCounter == CONVERT_SECONDS(.5f))
@@ -1841,9 +1793,9 @@ void IntroProcessSpaceViewScrolling(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 94350 | 23c | To document
+ * @brief 94350 | 23c | Processes the sideways BSL ship in the title intro
  */
-void IntroProcessBslShipSideways(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessBslShipSideways(struct SpecialCutsceneOam* pOam)
 {
     s32 cos;
     s32 sin;
@@ -1865,7 +1817,7 @@ void IntroProcessBslShipSideways(struct SpecialCutsceneOam* pOam)
     {
         pOam->unk_A++;
         if (pOam->unk_A == 780)
-            IntroSpaceViewSetupOam(3, 260, 110, FALSE);
+            TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_SAMUS_SHIP_ENTERING, 260, 110, FALSE);
 
         pOam->xPosition = (((60 - pOam->spawnX) * 2 * pOam->unk_A) >> 11) + pOam->spawnX;
         pOam->yPosition = (((10 - pOam->spawnY) * 2 * pOam->unk_A) >> 11) + pOam->spawnY;
@@ -1946,7 +1898,7 @@ void IntroProcessBslShipSideways(struct SpecialCutsceneOam* pOam)
             {
                 pOam->currentAnimationFrame -= 8;
                 tmp2 = pOam->animationDurationCounter * 2;
-                Dma3Transfer16_Unused(EWRAM_BASE + 0x10800 + tmp2, VRAM_BASE + 0xF000 + tmp2, 1, 20);
+                TitleIntroSidewaysBslShipCopyTilemapSlice(EWRAM_BASE + 0x10800 + tmp2, VRAM_BASE + 0xF000 + tmp2, 1, 20);
 
                 pOam->animationDurationCounter++;
                 if (pOam->animationDurationCounter == 32)
@@ -1970,9 +1922,9 @@ void IntroProcessBslShipSideways(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 9458c | 14c | To document
+ * @brief 9458c | 14c | Processes the sideways Samus ship entering the screen in the title intro
  */
-void IntroProcessSamusShipEntering(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessSamusShipEntering(struct SpecialCutsceneOam* pOam)
 {
     s32 rotation;
     s32 cos;
@@ -2041,7 +1993,7 @@ void IntroProcessSamusShipEntering(struct SpecialCutsceneOam* pOam)
         APPLY_DELTA_TIME_INC(pOam->timer);
         if (pOam->timer == 0)
         {
-            pOam->type = 0;
+            pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
             pOam->isDrawn = FALSE;
         }
     }
@@ -2057,30 +2009,30 @@ void IntroProcessSamusShipEntering(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 946d8 | 2c | To document
+ * @brief 946d8 | 2c | Processes the splash text in the title intro
  */
-void IntroProcessSplashText(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessSplashText(struct SpecialCutsceneOam* pOam)
 {
     const struct FrameData* frame;
 
     frame = &pOam->pOam[pOam->currentAnimationFrame];
     if (frame[0].timer == pOam->animationDurationCounter && frame[1].timer == 0)
     {
-        pOam->type = 0;
-        pOam->isDrawn = 0;
+        pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
+        pOam->isDrawn = FALSE;
     }
 }
 
  /**
- * @brief 94704 | b4 | To document
+ * @brief 94704 | b4 | Processes a particle in the title intro space view cutscene
  */
-void IntroProcessSpaceViewParticle(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessSpaceViewParticle(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
         pOam->unk_8 = MOD_AND(SpecialCutsceneGetRandomNumber(), 8) + 1;
         pOam->unk_4 = MOD_AND(SpecialCutsceneGetRandomNumber(), 4);
-        pOam->pOam = sArray_79c394[pOam->unk_4];
+        pOam->pOam = sTitleIntroDepthParticleOamPointers[pOam->unk_4];
         pOam->spawnX = pOam->xPosition;
         pOam->stage = 1;
     }
@@ -2099,7 +2051,7 @@ void IntroProcessSpaceViewParticle(struct SpecialCutsceneOam* pOam)
             else
                 pOam->unk_4 = 0;
 
-            pOam->pOam = sArray_79c394[pOam->unk_4];
+            pOam->pOam = sTitleIntroDepthParticleOamPointers[pOam->unk_4];
             pOam->animationDurationCounter = 0;
             pOam->currentAnimationFrame = 0;
         }
@@ -2107,15 +2059,15 @@ void IntroProcessSpaceViewParticle(struct SpecialCutsceneOam* pOam)
 
     if (pOam->xPosition >= SCREEN_SIZE_X || pOam->yPosition >= SCREEN_SIZE_Y)
     {
-        pOam->type = 0;
+        pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
         pOam->isDrawn = FALSE;
     }
 }
 
  /**
- * @brief 947b8 | 40 | To document
+ * @brief 947b8 | 40 | Processes Samus' idle ship viewed from the back in the title intro
  */
-void IntroProcessIdleShipBackview(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessIdleShipBackView(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
@@ -2132,25 +2084,25 @@ void IntroProcessIdleShipBackview(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 947f8 | 64 | To document
+ * @brief 947f8 | 64 | Handles spawning the BSL ship OAMs in the title intro
  */
-void IntroProcessBslShipSpawning_2(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessBslShipSpawning_2(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
-        IntroSpaceViewSetupOam(12, pOam->xPosition + 122, pOam->yPosition, FALSE);
-        IntroSpaceViewSetupOam(13, pOam->xPosition + 50, pOam->yPosition + 1, FALSE);
-        IntroSpaceViewSetupOam(14, pOam->xPosition + 36, pOam->yPosition, FALSE);
-        IntroSpaceViewSetupOam(15, pOam->xPosition, pOam->yPosition, FALSE);
+        TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_0, pOam->xPosition + 122, pOam->yPosition, FALSE);
+        TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_1, pOam->xPosition + 50, pOam->yPosition + 1, FALSE);
+        TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_2, pOam->xPosition + 36, pOam->yPosition, FALSE);
+        TitleIntroSpaceViewSetupOam(INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_3, pOam->xPosition, pOam->yPosition, FALSE);
 
-        pOam->type = 0;
+        pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
     }
 }
 
  /**
- * @brief 9485c | d8 | To document
+ * @brief 9485c | d8 | Processes the BSL ship viewed from the back in the title intro
  */
-void IntroProcessBslShipBackview(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessBslShipBackView(struct SpecialCutsceneOam* pOam)
 {
     if (pOam->stage == 0)
     {
@@ -2207,9 +2159,9 @@ void IntroProcessBslShipBackview(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 94934 | c4 | To document
+ * @brief 94934 | c4 | Processes an idle depth particle in the title intro
  */
-void IntroProcessIdleDepthParticle(struct SpecialCutsceneOam* pOam)
+void TitleIntroProcessIdleDepthParticle(struct SpecialCutsceneOam* pOam)
 {
     s32 divisor;
     s32 x;
@@ -2228,11 +2180,11 @@ void IntroProcessIdleDepthParticle(struct SpecialCutsceneOam* pOam)
         if (pOam->unk_4 < 100)
         {
             if (pOam->unk_4 == 25)
-                pOam->pOam = sOam_60ac18;
+                pOam->pOam = sTitleIntroDepthParticleOam_1;
             else if (pOam->unk_4 == 50)
-                pOam->pOam = sOam_60ac28;
+                pOam->pOam = sTitleIntroDepthParticleOam_2;
             else if (pOam->unk_4 == 70)
-                pOam->pOam = sOam_60ac38;
+                pOam->pOam = sTitleIntroDepthParticleOam_3;
 
             divisor = -pOam->unk_4 + 100;
             x = pOam->spawnX / divisor;
@@ -2243,13 +2195,13 @@ void IntroProcessIdleDepthParticle(struct SpecialCutsceneOam* pOam)
             if (pOam->xPosition < -8 || pOam->xPosition > SCREEN_SIZE_X + 8 ||
                 pOam->yPosition > SCREEN_SIZE_Y + 8 || pOam->yPosition < -8)
             {
-                pOam->type = 0;
+                pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
                 pOam->isDrawn = FALSE;
             }
         }
         else
         {
-            pOam->type = 0;
+            pOam->type = INTRO_SPACE_VIEW_OAM_TYPE_NONE;
             pOam->isDrawn = FALSE;
         }
     }
@@ -2258,9 +2210,9 @@ void IntroProcessIdleDepthParticle(struct SpecialCutsceneOam* pOam)
 }
 
  /**
- * @brief 949f8 | 3f4 | To document
+ * @brief 949f8 | 3f4 | Spawns an OAM for the title intro space view cutscene
  */
-u8 IntroSpaceViewSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
+u8 TitleIntroSpaceViewSetupOam(IntroSpaceViewOamType type, s16 xPosition, s16 yPosition, boolu8 descendingSearch)
 {
     s8 slot;
 
@@ -2268,7 +2220,7 @@ u8 IntroSpaceViewSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendi
     {
         for (slot = 0; slot < ARRAY_SIZE(CUTSCENE_DATA.oam); slot++)
         {
-            if (CUTSCENE_DATA.oam[slot].type == 0)
+            if (CUTSCENE_DATA.oam[slot].type == INTRO_SPACE_VIEW_OAM_TYPE_NONE)
                 break;
         }
 
@@ -2279,7 +2231,7 @@ u8 IntroSpaceViewSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendi
     {
         for (slot = ARRAY_SIZE(CUTSCENE_DATA.oam) - 1; slot >= 0; slot--)
         {
-            if (CUTSCENE_DATA.oam[slot].type == 0)
+            if (CUTSCENE_DATA.oam[slot].type == INTRO_SPACE_VIEW_OAM_TYPE_NONE)
                 break;
         }
 
@@ -2294,93 +2246,94 @@ u8 IntroSpaceViewSetupOam(u8 type, s16 xPosition, s16 yPosition, boolu8 descendi
     CUTSCENE_DATA.oam[slot].type = type;
     CUTSCENE_DATA.oam[slot].isDrawn = TRUE;
 
-    if (type == 1)
+    if (type == INTRO_SPACE_VIEW_OAM_TYPE_SCROLLER)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessSpaceViewScrolling;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessSpaceViewScrolling;
     }
-    else if (type == 2)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_SIDE)
     {
+        // This OAM is not drawn because the actual BSL ship side graphics are on BG2
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipSideways;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipSideways;
     }
-    else if (type == 3)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_SAMUS_SHIP_ENTERING)
     {
         CUTSCENE_DATA.oam[slot].scaling = Q_8_8(1.5f);
         CUTSCENE_DATA.oam[slot].priority = 1;
         CUTSCENE_DATA.oam[slot].affineMode = OAM_AFFINE_MODE_DOUBLE_SIZED;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ac98;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessSamusShipEntering;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSamusShipOam_Side;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessSamusShipEntering;
     }
-    else if (type == 4)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_SPLASH_TEXT)
     {
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60af10;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessSplashText;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSplashTextOam_Metroid4;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessSplashText;
     }
-    else if (type == 5)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_PARTICLE)
     {
         CUTSCENE_DATA.oam[slot].priority = 3;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ac38;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessSpaceViewParticle;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDepthParticleOam_3;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessSpaceViewParticle;
     }
-    else if (type == 10)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_SAMUS_SHIP_BACK)
     {
         CUTSCENE_DATA.oam[slot].spawnX = xPosition;
         CUTSCENE_DATA.oam[slot].spawnY = yPosition;
         CUTSCENE_DATA.oam[slot].scaling = Q_8_8(1);
         CUTSCENE_DATA.oam[slot].priority = 1;
         CUTSCENE_DATA.oam[slot].affineMode = OAM_AFFINE_MODE_AFFINE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acd0;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessIdleShipBackview;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSamusShipOam_Back;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessIdleShipBackView;
     }
-    else if (type == 11)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_SPAWNER)
     {
         CUTSCENE_DATA.oam[slot].isDrawn = FALSE;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acd0;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipSpawning_2;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroSamusShipOam_Back;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipSpawning_2;
     }
-    else if (type == 12)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_0)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -40;
         CUTSCENE_DATA.oam[slot].priority = 1;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad28;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBackview;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart0;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBackView;
     }
-    else if (type == 13)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_1)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -30;
         CUTSCENE_DATA.oam[slot].priority = 1;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad18;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBackview;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart1;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBackView;
     }
-    else if (type == 14)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_2)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -20;
         CUTSCENE_DATA.oam[slot].priority = 1;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ad08;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBackview;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart2;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBackView;
     }
-    else if (type == 15)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_BSL_SHIP_BACK_PART_3)
     {
         CUTSCENE_DATA.oam[slot].unk_4 = -10;
         CUTSCENE_DATA.oam[slot].priority = 1;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60acf8;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessBslShipBackview;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroBslShipOam_BackPart3;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessBslShipBackView;
     }
-    else if (type == 16)
+    else if (type == INTRO_SPACE_VIEW_OAM_TYPE_DEPTH_PARTICLE)
     {
         CUTSCENE_DATA.oam[slot].priority = 2;
-        CUTSCENE_DATA.oam[slot].pOam = sOam_60ac08;
-        CUTSCENE_DATA.oam[slot].pFunction = IntroProcessIdleDepthParticle;
+        CUTSCENE_DATA.oam[slot].pOam = sTitleIntroDepthParticleOam_0;
+        CUTSCENE_DATA.oam[slot].pFunction = TitleIntroProcessIdleDepthParticle;
     }
 
     return slot;
 }
 
  /**
- * @brief 94dec | 94 | To document
+ * @brief 94dec | 94 | V-blank for the title intro space view cutscene
  */
-void IntroSpaceViewVBlank(void)
+void TitleIntroSpaceViewVBlank(void)
 {
     DMA3_COPY_32(gOamData, OAM_BASE, OAM_SIZE / sizeof(u32));
 
@@ -2396,9 +2349,9 @@ void IntroSpaceViewVBlank(void)
 }
 
  /**
- * @brief 94e80 | 4 | To document
+ * @brief 94e80 | 4 | Empty function, unused
  */
-void unk_94e80(void)
+void TitleIntroEmpty_Unused(void)
 {
     return;
 }

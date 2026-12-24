@@ -713,16 +713,21 @@ void Dma3Transfer32_Unused(void* src, void* dst, u16 transferSize, u16 transferC
 }
 
 /**
- * @brief 98980 | 3c | Unused DMA3 transfer function
+ * @brief 98980 | 3c | Used in the title intro to copy slices of the sideways BSL ship tilemap to VRAM
+ *
+ * @param src Tilemap source address
+ * @param dst Tilemap destination address
+ * @param tilesPerLine Width of the tilemap slice in tiles
+ * @param lineCount Height of the tilemap slice in tiles
  */
-void Dma3Transfer16_Unused(void* src, void* dst, u16 transferSize, u16 transferCount)
+void TitleIntroSidewaysBslShipCopyTilemapSlice(void* src, void* dst, u16 tilesPerLine, u16 lineCount)
 {
     u16 size;
     u16 i;
 
-    size = transferSize * 2;
+    size = tilesPerLine * 2;
 
-    for (i = 0; i < transferCount; i++)
+    for (i = 0; i < lineCount; i++)
     {
         DMA3_COPY_16(src, dst, size / sizeof(u16));
         src += 0x40;

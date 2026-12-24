@@ -23874,7 +23874,7 @@ static const u16 sOamFrame_60abf4[OAM_DATA_SIZE(3)] = {
     OAM_ENTRY(-32, -32, OAM_DIMS_64x64, OAM_NO_FLIP, 16, 1, 0),
 };
 
-const struct FrameData sOam_60ac08[2] = {
+const struct FrameData sTitleIntroDepthParticleOam_0[2] = {
     [0] = {
         .pFrame = sOamFrame_6098a8,
         .timer = 4
@@ -23882,7 +23882,7 @@ const struct FrameData sOam_60ac08[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac18[2] = {
+const struct FrameData sTitleIntroDepthParticleOam_1[2] = {
     [0] = {
         .pFrame = sOamFrame_6098b0,
         .timer = 4
@@ -23890,7 +23890,7 @@ const struct FrameData sOam_60ac18[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac28[2] = {
+const struct FrameData sTitleIntroDepthParticleOam_2[2] = {
     [0] = {
         .pFrame = sOamFrame_6098b8,
         .timer = 4
@@ -23898,7 +23898,7 @@ const struct FrameData sOam_60ac28[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac38[2] = {
+const struct FrameData sTitleIntroDepthParticleOam_3[2] = {
     [0] = {
         .pFrame = sOamFrame_6098c0,
         .timer = 4
@@ -23906,7 +23906,7 @@ const struct FrameData sOam_60ac38[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac48[2] = {
+const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number1[2] = {
     [0] = {
         .pFrame = sOamFrame_6098c8,
         .timer = 255
@@ -23914,7 +23914,7 @@ const struct FrameData sOam_60ac48[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac58[2] = {
+const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number2[2] = {
     [0] = {
         .pFrame = sOamFrame_6098d0,
         .timer = 255
@@ -23922,7 +23922,7 @@ const struct FrameData sOam_60ac58[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac68[2] = {
+const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number3[2] = {
     [0] = {
         .pFrame = sOamFrame_6098d8,
         .timer = 255
@@ -23930,7 +23930,7 @@ const struct FrameData sOam_60ac68[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac78[2] = {
+const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number4[2] = {
     [0] = {
         .pFrame = sOamFrame_6098e0,
         .timer = 255
@@ -23938,7 +23938,7 @@ const struct FrameData sOam_60ac78[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac88[2] = {
+const struct FrameData sTitleIntroAsteroidsWithWritingOam_JapaneseText[2] = {
     [0] = {
         .pFrame = sOamFrame_6098e8,
         .timer = 4
@@ -23946,7 +23946,7 @@ const struct FrameData sOam_60ac88[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ac98[7] = {
+const struct FrameData sTitleIntroSamusShipOam_Side[7] = {
     [0] = {
         .pFrame = sOamFrame_60aba2,
         .timer = 1
@@ -23974,7 +23974,7 @@ const struct FrameData sOam_60ac98[7] = {
     [6] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60acd0[5] = {
+const struct FrameData sTitleIntroSamusShipOam_Back[5] = {
     [0] = {
         .pFrame = sOamFrame_60abd8,
         .timer = 1
@@ -23994,7 +23994,7 @@ const struct FrameData sOam_60acd0[5] = {
     [4] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60acf8[2] = {
+const struct FrameData sTitleIntroBslShipOam_BackPart3[2] = {
     [0] = {
         .pFrame = sOamFrame_609944,
         .timer = 4
@@ -24002,7 +24002,7 @@ const struct FrameData sOam_60acf8[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ad08[2] = {
+const struct FrameData sTitleIntroBslShipOam_BackPart2[2] = {
     [0] = {
         .pFrame = sOamFrame_609952,
         .timer = 4
@@ -24010,7 +24010,7 @@ const struct FrameData sOam_60ad08[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ad18[2] = {
+const struct FrameData sTitleIntroBslShipOam_BackPart1[2] = {
     [0] = {
         .pFrame = sOamFrame_609978,
         .timer = 4
@@ -24018,7 +24018,7 @@ const struct FrameData sOam_60ad18[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ad28[2] = {
+const struct FrameData sTitleIntroBslShipOam_BackPart0[2] = {
     [0] = {
         .pFrame = sOamFrame_609992,
         .timer = 4
@@ -24026,7 +24026,7 @@ const struct FrameData sOam_60ad28[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ad38[2] = {
+const struct FrameData sTitleIntroBslShipOam_BackWhole[2] = {
     [0] = {
         .pFrame = sOamFrame_6099a0,
         .timer = 4
@@ -24034,7 +24034,7 @@ const struct FrameData sOam_60ad38[2] = {
     [1] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ad48[12] = {
+const struct FrameData sTitleIntroSamusShipExplosionOam[12] = {
     [0] = {
         .pFrame = sOamFrame_609daa,
         .timer = 4
@@ -24138,7 +24138,7 @@ const struct FrameData sOam_60adf8[4] = {
     [3] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60ae18[31] = {
+const struct FrameData sTitleIntroSplashTextOam_MetroidFusion[31] = {
     [0] = {
         .pFrame = sOamFrame_60a02e,
         .timer = 4
@@ -24262,7 +24262,7 @@ const struct FrameData sOam_60ae18[31] = {
     [30] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_60af10[26] = {
+const struct FrameData sTitleIntroSplashTextOam_Metroid4[26] = {
     [0] = {
         .pFrame = sOamFrame_60a02e,
         .timer = 4
@@ -33696,7 +33696,7 @@ static const u16 sOamFrame_65bb2e[OAM_DATA_SIZE(1)] = {
     OAM_ENTRY(-4, -4, OAM_DIMS_8x8, OAM_NO_FLIP, 2, 0, 0),
 };
 
-const struct FrameData sOam_65bb38[57] = {
+const struct FrameData sTitleIntroTimeAndDistanceOam[57] = {
     [0] = {
         .pFrame = sOamFrame_65bb2e,
         .timer = 80
@@ -33924,7 +33924,7 @@ const struct FrameData sOam_65bb38[57] = {
     [56] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65bd00[9] = {
+const struct FrameData sTitleIntroMovingGridLinesOam[9] = {
     [0] = {
         .pFrame = sOamFrame_659bf0,
         .timer = 8
@@ -33960,7 +33960,7 @@ const struct FrameData sOam_65bd00[9] = {
     [8] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65bd48[3] = {
+const struct FrameData sTitleIntroBslSamusShipsAndWarningTextOam[3] = {
     [0] = {
         .pFrame = sOamFrame_659ba4,
         .timer = 30
@@ -33972,7 +33972,7 @@ const struct FrameData sOam_65bd48[3] = {
     [2] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65bd60[20] = {
+const struct FrameData sTitleIntroAsteroidsPopUpOam[20] = {
     [0] = {
         .pFrame = sOamFrame_65bb2e,
         .timer = 60
@@ -34052,7 +34052,7 @@ const struct FrameData sOam_65bd60[20] = {
     [19] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65be00[34] = {
+const struct FrameData sTitleIntroScrollingTextOam_Starting[34] = {
     [0] = {
         .pFrame = sOamFrame_65bb2e,
         .timer = 114
@@ -34188,7 +34188,7 @@ const struct FrameData sOam_65be00[34] = {
     [33] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65bf10[56] = {
+const struct FrameData sTitleIntroScrollingTextOam_Running[56] = {
     [0] = {
         .pFrame = sOamFrame_65b600,
         .timer = 3
@@ -34412,7 +34412,7 @@ const struct FrameData sOam_65bf10[56] = {
     [55] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65c0d0[11] = {
+const struct FrameData sTitleIntroDistanceDigitsOam_OnesAndFractionals[11] = {
     [0] = {
         .pFrame = sOamFrame_65a080,
         .timer = 1
@@ -34456,7 +34456,7 @@ const struct FrameData sOam_65c0d0[11] = {
     [10] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65c128[11] = {
+const struct FrameData sTitleIntroDistanceDigitsOam_Tens[11] = {
     [0] = {
         .pFrame = sOamFrame_65a1ac,
         .timer = 8
@@ -34500,7 +34500,7 @@ const struct FrameData sOam_65c128[11] = {
     [10] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65c180[11] = {
+const struct FrameData sTitleIntroDistanceDigitsOam_Hundreds[11] = {
     [0] = {
         .pFrame = sOamFrame_65a1cc,
         .timer = 80
@@ -34544,7 +34544,7 @@ const struct FrameData sOam_65c180[11] = {
     [10] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65c1d8[11] = {
+const struct FrameData sTitleIntroTimerDigitOam_Ones[11] = {
     [0] = {
         .pFrame = sOamFrame_65a1b4,
         .timer = 60
@@ -34588,7 +34588,7 @@ const struct FrameData sOam_65c1d8[11] = {
     [10] = FRAME_DATA_TERMINATOR
 };
 
-const struct FrameData sOam_65c230[7] = {
+const struct FrameData sTitleIntroTimerDigitOam_Tens[7] = {
     [0] = {
         .pFrame = sOamFrame_65a1a4,
         .timer = 200
@@ -34615,8 +34615,6 @@ const struct FrameData sOam_65c230[7] = {
     },
     [6] = FRAME_DATA_TERMINATOR
 };
-
-//static const u8 sBlob_659ba4_65c268[] = INCBIN_U8("data/Blob_659ba4_65c268.bin");
 
 const u16 sTitleIntroCollisionWarningObjPal[16 * PAL_ROW] = INCBIN_U16("data/title_intro/collision_warning_obj.pal");
 
