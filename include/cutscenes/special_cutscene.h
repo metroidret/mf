@@ -13,7 +13,7 @@ boolu32 EndingProcessAdamText(void);
 boolu32 IntroProcessText(void);
 boolu32 NewFileIntroProcessAdamText(void);
 void Dma3Transfer32_Unused(void* src, void* dst, u16 transferSize, u16 transferCount);
-void Dma3Transfer16_Unused(void* src, void* dst, u16 transferSize, u16 transferCount);
+void TitleIntroSidewaysBslShipCopyTilemapSlice(void* src, void* dst, u16 transferSize, u16 transferCount);
 void Dma3Clear_Unused(void* dst, u16 size, u16 count);
 void unk_98a04(void);
 void NewFileIntroSamusGettingCuredSetupWindow(void);

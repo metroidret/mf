@@ -375,28 +375,28 @@ extern const u16 sTitleScreenSpaceBackgroundPal[8 * PAL_ROW];
 
 extern const u32 sTitleScreenSpaceBackgroundTilemap[418];
 
-extern const struct FrameData sOam_60ac08[2];
-extern const struct FrameData sOam_60ac18[2];
-extern const struct FrameData sOam_60ac28[2];
-extern const struct FrameData sOam_60ac38[2];
-extern const struct FrameData sOam_60ac48[2];
-extern const struct FrameData sOam_60ac58[2];
-extern const struct FrameData sOam_60ac68[2];
-extern const struct FrameData sOam_60ac78[2];
-extern const struct FrameData sOam_60ac88[2];
-extern const struct FrameData sOam_60ac98[7];
-extern const struct FrameData sOam_60acd0[5];
-extern const struct FrameData sOam_60acf8[2];
-extern const struct FrameData sOam_60ad08[2];
-extern const struct FrameData sOam_60ad18[2];
-extern const struct FrameData sOam_60ad28[2];
-extern const struct FrameData sOam_60ad38[2];
-extern const struct FrameData sOam_60ad48[12];
+extern const struct FrameData sTitleIntroDepthParticleOam_0[2];
+extern const struct FrameData sTitleIntroDepthParticleOam_1[2];
+extern const struct FrameData sTitleIntroDepthParticleOam_2[2];
+extern const struct FrameData sTitleIntroDepthParticleOam_3[2];
+extern const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number1[2];
+extern const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number2[2];
+extern const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number3[2];
+extern const struct FrameData sTitleIntroAsteroidsWithWritingOam_Number4[2];
+extern const struct FrameData sTitleIntroAsteroidsWithWritingOam_JapaneseText[2];
+extern const struct FrameData sTitleIntroSamusShipOam_Side[7];
+extern const struct FrameData sTitleIntroSamusShipOam_Back[5];
+extern const struct FrameData sTitleIntroBslShipOam_BackPart3[2];
+extern const struct FrameData sTitleIntroBslShipOam_BackPart2[2];
+extern const struct FrameData sTitleIntroBslShipOam_BackPart1[2];
+extern const struct FrameData sTitleIntroBslShipOam_BackPart0[2];
+extern const struct FrameData sTitleIntroBslShipOam_BackWhole[2];
+extern const struct FrameData sTitleIntroSamusShipExplosionOam[12];
 extern const struct FrameData sOam_60ada8[5];
 extern const struct FrameData sOam_60add0[5];
 extern const struct FrameData sOam_60adf8[4];
-extern const struct FrameData sOam_60ae18[31];
-extern const struct FrameData sOam_60af10[26];
+extern const struct FrameData sTitleIntroSplashTextOam_MetroidFusion[31];
+extern const struct FrameData sTitleIntroSplashTextOam_Metroid4[26];
 extern const struct FrameData sOam_60afe0[45];
 
 extern const u8 sIntroSpaceTilemap[1320];
@@ -565,10 +565,22 @@ extern const u32 sUnk_658150[198];
 extern const u32 sUnk_658468[248];
 extern const u32 sUnk_658848[230];
 
-extern const u32 sTitleIntroSpaceBgTilemap_Unused[385];
+extern const u32 sTitleIntroSamusSittingTilemap[385];
 extern const u16 sTitleIntroSamusSittingBgPal[16 * PAL_ROW];
 extern const u32 sTitleIntroCollisionWarningBgTilemap[368];
 extern const u16 sTitleIntroCollisionWarningBgPal[16 * PAL_ROW];
+
+extern const struct FrameData sTitleIntroTimeAndDistanceOam[57];
+extern const struct FrameData sTitleIntroMovingGridLinesOam[9];
+extern const struct FrameData sTitleIntroBslSamusShipsAndWarningTextOam[3];
+extern const struct FrameData sTitleIntroAsteroidsPopUpOam[20];
+extern const struct FrameData sTitleIntroScrollingTextOam_Starting[34];
+extern const struct FrameData sTitleIntroScrollingTextOam_Running[56];
+extern const struct FrameData sTitleIntroDistanceDigitsOam_OnesAndFractionals[11];
+extern const struct FrameData sTitleIntroDistanceDigitsOam_Tens[11];
+extern const struct FrameData sTitleIntroDistanceDigitsOam_Hundreds[11];
+extern const struct FrameData sTitleIntroTimerDigitOam_Ones[11];
+extern const struct FrameData sTitleIntroTimerDigitOam_Tens[7];
 
 extern const u16 sTitleIntroCollisionWarningObjPal[16 * PAL_ROW];
 

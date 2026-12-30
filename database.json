@@ -28409,14 +28409,6 @@
     "size": 2
   },
   {
-    "path": "Blob_659ba4_65c268.bin",
-    "count": "0x26C4",
-    "addr": {
-      "us": "0x659BA4"
-    },
-    "size": 1
-  },
-  {
     "path": "title_intro/collision_warning_obj.pal",
     "count": "0x100",
     "addr": {
@@ -29597,14 +29589,6 @@
     "count": "0x100",
     "addr": {
       "us": "0x79A19C"
-    },
-    "size": 1
-  },
-  {
-    "path": "Blob_79c394_79c3ac.bin",
-    "count": "0x18",
-    "addr": {
-      "us": "0x79C394"
     },
     "size": 1
   }

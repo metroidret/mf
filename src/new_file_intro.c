@@ -86,7 +86,14 @@ static const u16* sIntroSamusMonologueBgPalMonochromePointers[16] = {
     sIntroSamusMonologueBgPal_Monochrome15,
 };
 
-static u8 sBlob_79c394_79c3ac[] = INCBIN_U8("data/Blob_79c394_79c3ac.bin");
+const struct FrameData* sTitleIntroDepthParticleOamPointers[6] = {
+    sTitleIntroDepthParticleOam_0,
+    sTitleIntroDepthParticleOam_1,
+    sTitleIntroDepthParticleOam_2,
+    sTitleIntroDepthParticleOam_3,
+    sTitleIntroDepthParticleOam_2,
+    sTitleIntroDepthParticleOam_1
+};
 
 const u16** sNavConversationTextPointers_Copy[LANGUAGE_COUNT] = {
     [LANGUAGE_JAPANESE] = sNavConversationTextJapanesePointers,
@@ -305,7 +312,7 @@ boolu32 TitleIntroHandler(void)
             break;
 
         case 1:
-            if (IntroSpaceView())
+            if (TitleIntroSpaceView())
                 gSubGameMode1 = 2;
             break;
 
