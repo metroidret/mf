@@ -11,7 +11,7 @@ const u32 sFileSelectFileOverlayTextTilemap[245] = INCBIN_U32("data/menus/file_s
 const u32 sFileSelectFileActionPanelTextTilemap[155] = INCBIN_U32("data/menus/file_select/file_action_panel_text.tm.lz");
 const u32 sFileSelectSecondaryPanelTextTilemap[154] = INCBIN_U32("data/menus/file_select/secondary_panel_text.tm.lz");
 
-static const u8 sBlob_73d854_73dac4[] = INCBIN_U8("data/Blob_73d854_73dac4.bin");
+static const u32 sFileSelectTilemap_73d854[156] = INCBIN_U32("data/menus/file_select/73d854.tm.lz");
 
 const u16 sFileSelectPal_73dac4[1 * PAL_ROW] = INCBIN_U16("data/menus/file_select/73dac4.pal");
 
